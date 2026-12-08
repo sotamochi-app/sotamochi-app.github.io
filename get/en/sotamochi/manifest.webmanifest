@@ -1,0 +1,47 @@
+{
+ "name": "Sotamochi",
+ "short_name": "Sotamochi",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/get/en/sotamochi/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/en/sotamochi-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/sotamochi-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/sotamochi-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Share",
+   "short_name": "Share",
+   "description": "Share",
+   "url": "/get/share/?p=sotamochi",
+   "icons": [
+    {
+     "src": "/get/icons/sotamochi-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

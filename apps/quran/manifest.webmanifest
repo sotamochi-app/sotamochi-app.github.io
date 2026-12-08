@@ -1,0 +1,52 @@
+{
+ "name": "قرآن كريم · Quran Kareem",
+ "short_name": "قرآن كريم",
+ "description": "موقع قرآن كريم - تحفيظ وتجويد ولغة عربية مع معلمين معتمدين",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/apps/quran/",
+ "start_url": "/apps/quran/",
+ "scope": "/apps/quran/",
+ "display": "standalone",
+ "background_color": "#0F1222",
+ "theme_color": "#4A30C4",
+ "icons": [
+  {
+   "src": "/apps/quran/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/apps/quran/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/apps/quran/assets/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/apps/quran/assets/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة رابط التثبيت",
+   "url": "/share/?p=quran",
+   "icons": [
+    {
+     "src": "/apps/quran/assets/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

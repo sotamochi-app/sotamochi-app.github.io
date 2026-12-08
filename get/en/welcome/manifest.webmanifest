@@ -1,0 +1,47 @@
+{
+ "name": "Welcome",
+ "short_name": "Welcome",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/get/en/welcome/",
+ "start_url": "/welcome/",
+ "scope": "/welcome/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/en/welcome-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/welcome-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/welcome-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Share",
+   "short_name": "Share",
+   "description": "Share",
+   "url": "/welcome/share/?p=welcome",
+   "icons": [
+    {
+     "src": "/get/icons/welcome-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

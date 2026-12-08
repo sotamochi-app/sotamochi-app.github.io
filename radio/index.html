@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="/smt-links.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إذاعة سوتاموتشي - مضيف ذكاء اصطناعي</title><meta name="description" content="مضيف ذكاء اصطناعي يقرأ لك مواضيع تعريفية عن خدماتنا.">
+<link rel="canonical" href="https://sotamochi-app.github.io/radio/">
+<style>body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f4f7f8;color:#14323a}header{background:#0e5a68;color:#fff;padding:16px}h1{margin:0;font-size:20px}.ai{display:inline-block;background:#f1c40f;color:#222;border-radius:8px;padding:2px 8px;font-size:13px;margin-top:6px}main{padding:14px;max-width:560px;margin:auto}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}button{font:inherit;border:0;border-radius:10px;padding:12px;background:#0e5a68;color:#fff;width:100%;margin:6px 0}button.alt{background:#6c3fc5}a{color:#0e5a68}#now{min-height:60px;line-height:1.9;font-size:17px}.n{font-size:13px;color:#555}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "RadioStation", "name": "إذاعة سوتاموتشي", "url": "https://sotamochi-app.github.io/radio/", "description": "إذاعة بمضيف ذكاء اصطناعي (محتوى مُنشأ بالذكاء الاصطناعي ومُعلَّم بذلك)."}</script><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><h1 id="h1">🎙️ إذاعة سوتاموتشي</h1><span class="ai" id="ai">المضيف ذكاء اصطناعي وليس إنساناً</span><select id="lg" style="margin:8px 0 0;padding:6px;border-radius:8px"></select></header>
+<main><div class="card"><div id="now">اختر موضوعاً ثم اضغط استمع.</div><button id="stop" class="alt" type="button">⏹ إيقاف</button><button id="all" type="button">▶ استمع لكل المواضيع</button></div>
+<div id="list"></div>
+<p class="n" id="n"><span></span><a id="home" href="/">.</a></p></main>
+<script>
+(function(){var D,S=[],run=false,lg='ar',$=function(i){return document.getElementById(i)};
+var LC={ar:'ar-SA',en:'en-US',fr:'fr-FR',it:'it-IT',de:'de-DE',ja:'ja-JP',zh:'zh-CN'};
+function voice(){var v=speechSynthesis.getVoices().filter(function(x){return x.lang.toLowerCase().indexOf(lg)===0});return v[0]||null}
+function say(i){speechSynthesis.cancel();var s=S[i];$('now').textContent=s[0]+': '+s[1];var u=new SpeechSynthesisUtterance(s[1]);u.lang=LC[lg];var v=voice();if(v)u.voice=v;u.rate=.95;u.onend=function(){if(run&&i+1<S.length)say(i+1);else run=false};speechSynthesis.speak(u)}
+function paint(){var d=D[lg];S=d.s;document.documentElement.lang=lg;document.documentElement.dir=(lg==='ar')?'rtl':'ltr';document.title=d.title+' - '+d.ai;
+$('h1').textContent='🎙️ '+d.title;$('ai').textContent=d.ai;$('now').textContent=d.pick;$('all').textContent=d.all;$('stop').textContent=d.stop;$('n').firstChild.textContent=d.note+' ';$('home').textContent=d.home;
+$('list').innerHTML='';S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent='🔊 '+s[0];b.onclick=function(){run=false;say(i)};var c=document.createElement('div');c.className='card';c.appendChild(b);$('list').appendChild(c)})}
+fetch('i18n.json?x='+Date.now()).then(function(r){return r.json()}).then(function(d){D=d;var sel=$('lg');Object.keys(d).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=d[k].name;sel.appendChild(o)});
+var saved=null;try{saved=localStorage.getItem('7t_rlg')}catch(e){}var nl=((navigator.language||'ar')+'').slice(0,2).toLowerCase();lg=d[saved]?saved:(d[nl]?nl:'en');sel.value=lg;sel.onchange=function(){lg=sel.value;try{localStorage.setItem('7t_rlg',lg)}catch(e){}run=false;speechSynthesis.cancel();paint()};paint()});
+$('stop').onclick=function(){run=false;speechSynthesis.cancel()};
+$('all').onclick=function(){if(S.length){run=true;say(0)}};
+if(!('speechSynthesis' in window))$('now').textContent='Text only: your browser has no speech.';
+})();
+</script><script src="/menu.js?v=12" defer></script><script>window.SEVEN_APP='radio'</script><script src="/stats.js?v=4" defer></script>
+<script src="/smt-label.js?v=1" defer></script></body></html>

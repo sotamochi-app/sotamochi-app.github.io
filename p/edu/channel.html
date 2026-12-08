@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ffd97a%27/%3E%3C/svg%3E">
+<title>SMT تعليمي | Sotamochi</title>
+<style>
+body{margin:0;background:#0b1426;color:#f5edd9;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 44px;box-sizing:border-box}
+a.back{color:#8fa3c4;font-size:13px;text-decoration:none}
+h1{font-size:21px;margin:10px 0 2px;color:#ffd97a}
+.sub{color:#b8c4d8;font-size:14px;margin-bottom:16px}
+.prog{background:#131f38;border:1px solid #2a3a5c;border-radius:14px;padding:16px;margin-bottom:12px}
+.phead{display:flex;align-items:center;gap:12px}
+.phead img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #2a3a5c;background:#1d3a2f}
+.phead .t{flex:1}
+.phead b{color:#ffd97a;font-size:16px}
+.tag{display:inline-block;font-size:11px;color:#0b1426;background:#ffd97a;border-radius:8px;padding:1px 8px;margin-right:6px}
+.time{font-size:13px;color:#b8c4d8;margin-top:6px}
+.note{font-size:12px;color:#8fa3c4;margin-top:8px}
+.btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+a.watch{display:inline-block;background:#ffd97a;color:#0b1426;text-decoration:none;border-radius:10px;padding:6px 16px;font-size:14px;font-weight:bold}
+a.replay{background:transparent;color:#ffd97a;border:1px solid #ffd97a}
+a.off{background:#2a3a5c;color:#8fa3c4;pointer-events:none;border:none}
+</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body><div class="wrap">
+<a class='back' href='/p/edu/'>‹ كل القنوات</a>
+<h1 id="chname"></h1>
+<div class="sub" id="chsub"></div>
+<div id="progs"></div>
+<script>
+const avatars={"بابا شار":"bs-avatar-256.png","محمد":"muhammad-avatar.svg"};
+fetch("edu.json").then(r=>r.json()).then(d=>{
+ const id=new URLSearchParams(location.search).get("ch")||"e1";
+ const chan=d.channels.find(x=>x.id===id)||d.channels[0];
+ document.title=chan.name+" · "+chan.stage+" | Sotamochi";
+ document.getElementById("chname").textContent=chan.name+" · "+chan.stage;
+ document.getElementById("chsub").textContent="على نهج المنهج المصري · "+chan.stage+" · جدول اليوم · كل درس تقدر تعيده من الأول في أي وقت · تقدمك محفوظ على جهازك فقط";
+ let html="";
+ chan.subjects.forEach((s,k)=>{
+  const av=avatars[s.teacher]||"muhammad-avatar.svg",base=d.teachBase+s.track;
+  html+='<div class="prog"><div class="phead"><img src="'+av+'" alt="'+s.teacher+'"><div class="t"><b>'+s.name+'</b> · '+s.teacher+'<span class="tag">معلم افتراضي</span><div class="time">'+s.time+' · '+s.rerun+'</div></div></div>';
+  if(s.note)html+='<div class="note">'+s.note+'</div>';
+  html+='<div class="btns">';
+  if(s.ready){
+   html+='<a class="watch" href="'+base+'">ابدأ الجلسة</a><a class="watch replay" href="'+base+'&from=1">أعدها من الأول</a></div>';
+   if(s.count>0){
+    html+='<div class="note" style="margin-top:10px">أعد أي درس لوحده: اختار الدرس ودوس تشغيل، هيشتغل من أوله.</div><div class="btns"><select id="lsn'+k+'" style="padding:7px 10px;border-radius:10px;border:1px solid #2a3a5c;background:#131f38;color:#f5edd9;font-family:inherit">';
+    for(let i=1;i<=s.count;i++)html+='<option value="'+i+'">الدرس '+i+'</option>';
+    html+='</select><a class="watch replay" href="'+base+'&from=1" onclick="this.href=\''+base+'&from=\'+document.getElementById(\'lsn'+k+'\').value">▶ شغّل الدرس من أوله</a></div>';
+   }
+  }else{html+='<a class="watch off">يُضاف قريبًا</a></div>'}
+  html+='</div>';
+ });
+ document.getElementById("progs").innerHTML=html;
+});
+</script>
+</div><script src="/smt-label.js?v=1" defer></script></body></html>

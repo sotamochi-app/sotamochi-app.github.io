@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="/smt-links.js"></script><link rel="manifest" href="/manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sotamochi Studio | سوتاموتشي ستوديو</title><meta name="description" content="خدمات رقمية وخدمات ذكية: موقع ذكي للشركاء، إعلانات، تعليم، سياحة، ألعاب أطفال ومساعد آلي. تواصل معنا أو انضم كشريك.">
+<link rel="canonical" href="https://sotamochi-app.github.io/group/">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#eef2f7;color:#14232f;line-height:1.7}header{background:#0f3d5c;color:#fff;padding:22px 14px;text-align:center}h1{margin:0;font-size:24px}h2{font-size:19px;margin:0 0 6px}
+main{max-width:680px;margin:auto;padding:10px}.c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}.m{font-size:14px;color:#566}.hid{display:none}
+input,select,textarea{width:100%;padding:11px;margin:4px 0;border:1px solid #ccc;border-radius:10px;font:16px inherit}.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;margin:6px 0;font:700 16px system-ui,Tahoma,sans-serif;background:#0f3d5c;color:#fff;text-align:center;text-decoration:none}.btn.g{background:#27ae60}.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sv{border-right:4px solid #0f3d5c;padding-right:10px;margin:10px 0}.tag{display:inline-block;background:#e8eef7;border-radius:8px;padding:1px 8px;font-size:12px}</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><h1 id="bn">Sotamochi Studio</h1><div id="tl" style="opacity:.9;margin-top:4px"></div></header><main>
+<div class="c"><h2>من نحن</h2><div id="ab"></div></div>
+<div class="c"><h2>خدماتنا</h2><div id="sv"></div></div>
+<div class="c"><h2 id="dh">الأقسام الإلكترونية (ذكاء اصطناعي)</h2><div class="m" id="dn"></div><div id="dp"></div></div>
+<div class="c"><h2>الرسوم</h2><div id="fe"></div></div>
+<div class="c hid" id="lg"><h2>البيانات الرسمية</h2><div id="lgl"></div></div>
+<div class="c"><h2>تواصل معنا</h2><div class="m">أرسل استفسارك وسنرد عليك. يلزم تسجيل الدخول حتى لا تصلنا رسائل مزعجة.</div>
+<div id="au"><button class="btn" id="gg" type="button">الدخول بحساب جوجل</button><input id="em" type="email" placeholder="البريد"><input id="pw" type="password" placeholder="كلمة السر"><div class="row"><button class="btn g" id="li" type="button">دخول</button><button class="btn" id="su" type="button" style="background:#7f8c8d">حساب جديد</button></div></div><div id="am" class="m"></div>
+<div id="fm" class="hid"><div class="tag">استفسار</div><input id="qn" maxlength="80" placeholder="اسمك"><input id="qe" maxlength="120" type="email" placeholder="بريدك للرد"><input id="qp" maxlength="30" placeholder="رقم للتواصل (اختياري)" inputmode="tel"><select id="qt"><option>استفسار عام</option><option>شراكة</option><option>إعلان</option><option>تعليم</option><option>سياحة</option><option>أخرى</option></select><textarea id="qm" maxlength="1000" rows="4" placeholder="رسالتك"></textarea><button class="btn g" id="qs" type="button">أرسل الاستفسار</button><div id="qr" class="m"></div></div></div>
+<div class="c hid" id="pf"><h2>انضم كشريك</h2><div class="m">نراجع كل طلب قبل الظهور.</div><input id="pn" maxlength="80" placeholder="اسمك"><input id="pc" maxlength="80" placeholder="اسم النشاط أو الشركة"><div class="row"><input id="pk" maxlength="40" placeholder="الدولة"><input id="pd" maxlength="60" placeholder="المجال"></div><input id="pl" maxlength="300" placeholder="رابط موقعك https:// (اختياري)" inputmode="url"><textarea id="pm" maxlength="800" rows="3" placeholder="عرّفنا بنشاطك"></textarea><button class="btn g" id="ps" type="button">أرسل طلب الشراكة</button><div id="pr" class="m"></div></div>
+<p class="m"><a href="/">الصفحة الرئيسية</a> · <a href="/tourism/">السياحة</a> · <a href="/place/">المكان</a></p></main>
+<script type="module">
+import {initializeApp} from "/fbshim/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup} from "/fbshim/firebase-auth.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "/fbshim/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyC5jA1VOL9TjyMBGOatZKe7mg06LA_Z5rc",authDomain:"orbest-5c34a.web.app",projectId:"orbest-5c34a",appId:"1:71661559278:web:ae5469f87a4a7c37f642ff"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);let U=null;
+const T=(id,t)=>{$(id).textContent=t};
+fetch('/group/profile.json?x='+Math.floor(Date.now()/600000)).then(r=>r.json()).then(p=>{T('bn',p.brand||'Sotamochi Studio');T('tl',p.brandAr?p.brandAr+' · '+(p.tagline||''):(p.tagline||''));T('ab',p.about||'');T('fe',p.fees||'');
+ $('sv').innerHTML='';(p.services||[]).forEach(s=>{const d=document.createElement('div');d.className='sv';const b=document.createElement('b');b.textContent=s.t;const x=document.createElement('div');x.textContent=s.d;d.appendChild(b);d.appendChild(x);$('sv').appendChild(d)});
+$('dp').innerHTML='';T('dh',(p.departments||[]).length+' قسماً إلكترونياً (ذكاء اصطناعي)');T('dn',p.deptNote||'');(p.departments||[]).forEach((d,i)=>{const r=document.createElement('div');r.className='sv';const b=document.createElement('b');b.textContent=(i+1)+'. '+d[0]+' ';const g=document.createElement('span');g.className='tag';g.textContent='ذكاء اصطناعي';b.appendChild(g);const x=document.createElement('div');x.textContent=d[1];r.appendChild(b);r.appendChild(x);$('dp').appendChild(r)});
+ const L=p.legal||{},lab={companyName:'اسم الشركة',registrationNo:'رقم التسجيل',taxNo:'الرقم الضريبي',license:'الترخيص',jurisdiction:'جهة التسجيل'};let any=false;$('lgl').innerHTML='';
+ Object.keys(lab).forEach(k=>{if(L[k]){any=true;const d=document.createElement('div');d.textContent=lab[k]+': '+L[k];$('lgl').appendChild(d)}});$('lg').classList.toggle('hid',!any)}).catch(()=>{});
+const AM=e=>{const c=e&&e.code||'';return c.includes('wrong')||c.includes('invalid')?'البريد أو كلمة السر غير صحيحة.':c.includes('email-already')?'البريد مسجّل. اضغط دخول.':c.includes('weak')?'كلمة السر ضعيفة.':'تعذر الدخول الآن.'};
+$('gg').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){T('am',AM(e))}};
+$('li').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){T('am',AM(e))}};
+$('su').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){T('am',AM(e))}};
+onAuthStateChanged(auth,u=>{U=u;$('au').classList.toggle('hid',!!u);$('fm').classList.toggle('hid',!u);$('pf').classList.toggle('hid',!u)});
+$('qs').onclick=async()=>{const m=$('qr');const n=$('qn').value.trim(),e=$('qe').value.trim(),t=$('qm').value.trim();if(n.length<2||t.length<5||e.indexOf('@')<1){m.textContent='اكتب الاسم والبريد والرسالة.';return}
+ try{await addDoc(collection(db,'groupInquiries'),{uid:U.uid,name:n,email:e,phone:$('qp').value.trim().slice(0,30),topic:$('qt').value,message:t.slice(0,1000),status:'new',createdAt:serverTimestamp()});m.textContent='وصل استفسارك. سنرد عليك.';$('qm').value=''}catch(x){m.textContent='تعذر الإرسال الآن. حاول لاحقاً.'}};
+$('ps').onclick=async()=>{const m=$('pr');const n=$('pn').value.trim(),c=$('pc').value.trim(),l=$('pl').value.trim();if(n.length<2||c.length<2){m.textContent='اكتب اسمك واسم النشاط.';return}
+ try{await addDoc(collection(db,'groupPartners'),{uid:U.uid,name:n,company:c,country:$('pk').value.trim().slice(0,40),field:$('pd').value.trim().slice(0,60),link:l,message:$('pm').value.slice(0,800),status:'new',createdAt:serverTimestamp()});m.textContent='وصل طلبك. نراجعه ونرد عليك.'}catch(x){m.textContent='تعذر الإرسال. الرابط يجب أن يبدأ بـ https:// أو اتركه فارغاً.'}};
+</script><script>window.SEVEN_APP='group'</script><script src="/stats.js?v=4"></script>
+<script src="/menu.js?v=12" defer></script><script src="/smt-label.js?v=1" defer></script></body></html>

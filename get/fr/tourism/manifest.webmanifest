@@ -1,0 +1,47 @@
+{
+ "name": "Tourisme",
+ "short_name": "Tourisme",
+ "lang": "fr",
+ "dir": "ltr",
+ "id": "/get/fr/tourism/",
+ "start_url": "/tourism/",
+ "scope": "/tourism/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/fr/tourism-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/fr/tourism-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/fr/tourism-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Partager",
+   "short_name": "Partager",
+   "description": "Partager",
+   "url": "/tourism/share/?p=tourism",
+   "icons": [
+    {
+     "src": "/get/icons/tourism-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

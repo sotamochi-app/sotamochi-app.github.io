@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Competitors | Achieve Your Dream Establishment</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:"Noto Kufi Arabic",Tajawal,system-ui,sans-serif;padding:0 0 40px}
+header{padding:calc(env(safe-area-inset-top) + 14px) 14px 10px;background:linear-gradient(#020f0c,#06241f)}header a{color:#22d3ee;font-weight:800;text-decoration:none;font-size:15px}h1{font-size:22px;margin:8px 0 2px}h1 span{color:#22d3ee}.sub{color:#9fe8dc;font-size:14px}
+main{padding:12px;max-width:760px;margin:auto}h2{font-size:18px;margin:18px 0 8px;color:#5fd8cf}.note{font-size:13px;color:#cfe9e5;background:#0b1f1c;border:1px solid #1d4a43;border-radius:12px;padding:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #2fd0c0;background:#06241f;color:#fff;font:800 15px inherit;font-family:inherit}.tabs button.on{background:#22d3ee;color:#00201c}
+.card{background:#0b1512;border:1px solid #1d3a35;border-radius:14px;padding:12px;margin:10px 0}.card.me{border-color:#22d3ee;box-shadow:0 0 0 1px #22d3ee66}.rk{display:inline-block;min-width:34px;text-align:center;background:#22d3ee;color:#00201c;font-weight:900;border-radius:10px;padding:2px 8px;margin-inline-end:8px}.rk.u{background:#33423f;color:#cfe9e5}
+.nm{font-size:17px;font-weight:900}.row{font-size:14px;color:#d6e6e3;margin-top:5px;line-height:1.5}.row b{color:#9fe8dc}.row a{color:#22d3ee;word-break:break-all;display:inline-block;min-height:28px}.sr{font-size:12px;color:#9fb0ad}
+svg{width:100%;height:auto;display:block}.cap{font-size:12px;color:#9fb0ad;margin-top:4px}</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><a href="/shabab/">&larr; Sadaa Tok</a><h1>Competitors <span>· المنافسون</span></h1><div class="sub">Achieve Your Dream Establishment</div></header>
+<main><div class="note" id="note"></div>
+<h2>Chart: ranking by stated years <span style="font-size:13px;color:#9fb0ad">· self-reported</span></h2><div class="card"><div id="chart" aria-label="Ranking chart"></div><div class="cap">Bars are drawn from competitors.json. When that file changes, the chart and the lists change by themselves.</div></div>
+<h2>Ranking</h2><div class="tabs" id="tabs"></div><div id="list"></div>
+<h2>Not ranked (no stated years)</h2><div id="unr"></div></main>
+<script>
+(function(){var D,by={},scope='national';
+function E(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+function card(c,rank){var d=E('div',{'class':'card'+(c.id==='achieve-your-dream'?' me':'')});var t=E('div',{'class':'nm'});t.appendChild(E('span',{'class':'rk'+(rank?'':' u')},rank?('#'+rank):'-'));t.appendChild(document.createTextNode(c.name));d.appendChild(t);
+function row(l,v){if(!v)return;var r=E('div',{'class':'row'});r.appendChild(E('b',0,l+': '));r.appendChild(document.createTextNode(v));d.appendChild(r)}
+row('Years (self-reported)',c.years_stated!=null?(c.years_stated+' · '+(c.years_basis||'')):'not stated');
+row('Projects (self-reported)',c.projects_stated!=null?String(c.projects_stated):'');
+row('City',c.base_city||'');
+row('Address',c.address||'not verified');
+row('Achievements',c.achievements);
+if(c.links&&c.links.length){var r=E('div',{'class':'row'});r.appendChild(E('b',0,'Links: '));c.links.forEach(function(u){if(!/^https:\/\//.test(u))return;var a=E('a',{href:u,target:'_blank',rel:'noopener'},u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''));r.appendChild(a);r.appendChild(document.createTextNode('  '))});d.appendChild(r)}
+return d}
+function chart(){var ids=D.ranking_national.slice(),el=document.getElementById('chart');el.textContent='';var rows=ids.map(function(id,i){return by[id]&&{c:by[id],n:i+1}}).filter(Boolean);var max=Math.max.apply(null,rows.map(function(r){return r.c.years_stated||0}).concat([1]));var H=rows.length*48+10,ns='http://www.w3.org/2000/svg';var s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 360 '+H);
+rows.forEach(function(r,i){var y=i*48+6,w=Math.max(3,(r.c.years_stated||0)/max*230),me=r.c.id==='achieve-your-dream';
+function T(x,y,txt,fill,fs,anc){var t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('fill',fill);t.setAttribute('font-size',fs);t.setAttribute('font-weight','700');if(anc)t.setAttribute('text-anchor',anc);t.textContent=txt;s.appendChild(t)}
+var nm=r.c.name.replace(/^مؤسسة تحقيق حلمك \(|\)$/g,'');if(nm.length>34)nm=nm.slice(0,33)+'…';
+T(4,y+12,'#'+r.n+'  '+(me?'You: ':'')+nm,me?'#f5b041':'#fff',12);
+var rc=document.createElementNS(ns,'rect');rc.setAttribute('x',4);rc.setAttribute('y',y+18);rc.setAttribute('width',w);rc.setAttribute('height',18);rc.setAttribute('rx',6);rc.setAttribute('fill',me?'#f5b041':'#22d3ee');s.appendChild(rc);
+T(4+w+6,y+32,String(r.c.years_stated==null?'-':r.c.years_stated)+' y (self-reported)','#9fe8dc',11)});
+el.appendChild(s)}
+function list(){var L=document.getElementById('list');L.textContent='';var ids=scope==='national'?D.ranking_national:(D.ranking_by_city[scope]||[]);ids.forEach(function(id,i){if(by[id])L.appendChild(card(by[id],i+1))})}
+function tabs(){var T=document.getElementById('tabs');T.textContent='';['national'].concat(Object.keys(D.ranking_by_city)).forEach(function(k){var b=E('button',{'class':k===scope?'on':'',type:'button'},k==='national'?'National':k);b.onclick=function(){scope=k;tabs();list()};T.appendChild(b)})}
+fetch('/shabab/competitors.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){D=d;D.competitors.forEach(function(c){by[c.id]=c});document.getElementById('note').textContent=D.note+' Updated: '+D.generated+'.';chart();tabs();list();var U=document.getElementById('unr');D.unranked.forEach(function(id){if(by[id])U.appendChild(card(by[id],0))})}).catch(function(){document.getElementById('note').textContent='Could not load the competitors list.'})
+})();
+</script></body></html>

@@ -1,0 +1,85 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدخول بالصوت أو بهزّة الرأس | Sotamochi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0b1020;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+main{width:min(94vw,640px);padding:20px}
+h1{font-size:clamp(26px,6vw,40px);margin:.2em 0}.sub{opacity:.7;letter-spacing:.2em;font-size:13px}
+#say{font-size:clamp(24px,6.5vw,38px);font-weight:700;min-height:3.4em;margin:18px 0;line-height:1.5}
+button{font:inherit;font-size:clamp(20px,5vw,28px);padding:16px 28px;margin:8px;border-radius:16px;border:0;background:#22c55e;color:#04210f;font-weight:700;min-width:220px;min-height:64px;cursor:pointer}
+button.alt{background:#1f2a4a;color:#fff}button:focus-visible{outline:4px solid #fde047}
+#cam{display:none;margin:10px auto;width:min(80vw,320px);aspect-ratio:4/3;border-radius:16px;background:#000;transform:scaleX(-1);object-fit:cover}
+#st{font-size:16px;opacity:.85;min-height:1.6em}
+#note{font-size:14px;opacity:.65;margin-top:18px;line-height:1.7}
+#dcdbg{display:none;font:12px monospace;direction:ltr;text-align:left;opacity:.8;margin-top:10px;white-space:pre-wrap}
+.acc{display:inline-block;width:1.6em;height:1.6em;vertical-align:middle}
+</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body><main>
+<div class="sub">SOTAMOCHI</div>
+<h1>أهلاً بك</h1>
+<div id="say" role="status" aria-live="assertive">اضغط للبدء، أو انتظر قليلاً وسأسمعك.</div>
+<video id="cam" playsinline muted aria-hidden="true"></video>
+<div id="st" role="status" aria-live="polite"></div>
+<div id="btns"><button id="go">اضغط للبدء</button><button class="alt" id="cm">استخدم الكاميرا (هزّ رأسك)</button></div>
+<div id="note">للمكفوفين وكبار السن ولمن لا يستطيع اللمس أو الكلام. كل شيء يعمل على جهازك فقط: الكاميرا تُحلَّل على الجهاز، ولا تُحفظ صورة ولا يُرسل شيء. تُحفظ فقط أرقام بصمة وجه على جهازك إن وافقت، ويمكنك مسحها. هذا للراحة وليس قفل أمان.
+<div style="margin-top:8px"><button class="alt" id="wipe" style="font-size:16px;min-height:44px;padding:8px 16px">امسح بياناتي من هذا الجهاز</button></div></div>
+<div id="dcdbg"></div>
+</main>
+<script src="gesture.js"></script>
+<script>
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var DBG=/[?&]debug=1/.test(location.search); if(DBG)$("dcdbg").style.display="block";
+var T={wait:window.DCFAST?500:4500, voice:window.DCFAST?1500:8000};
+var state="welcome", touched=false, timers=[], stream=null, lm=null, series=[], voiceHeard=false;
+window.__dc={log:[],get state(){return state}};
+function log(m){window.__dc.log.push(m); if(DBG)$("dcdbg").textContent=window.__dc.log.slice(-12).join("\n");}
+function say(s){ $("say").textContent=s; log("say:"+s);
+  try{ if("speechSynthesis" in window){ var u=new SpeechSynthesisUtterance(s); u.lang="ar-EG"; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){}
+  try{ if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)) navigator.vibrate(120);}catch(e){} }
+function clr(){timers.forEach(clearTimeout);timers=[];}
+function later(f,ms){timers.push(setTimeout(f,ms));}
+function enter(how){ state="done"; clr(); stopCam(); say("أهلاً بك. تم الدخول."); $("st").textContent="الدخول: "+how;
+  $("btns").innerHTML='<button id="open">افتح سطح المكتب</button>'; $("open").onclick=function(){location.href="/dor/";}; log("entered:"+how); }
+function stopCam(){ try{ if(stream) stream.getTracks().forEach(function(t){t.stop()}); }catch(e){} stream=null; $("cam").style.display="none"; }
+/* step 1: welcome */
+function start(){ say("أهلاً بك في سوتاموتشي. اضغط في أي مكان، أو انتظر وسأسمعك."); log("start");
+  later(noTouch,T.wait); }
+document.addEventListener("pointerdown",function(){ touched=true; },true);
+$("go").onclick=function(){ touched=true; clr(); enter("بالضغط"); };
+$("cm").onclick=function(){ touched=true; clr(); startCamera("زر"); };
+/* step 2: voice (if no touch) */
+function noTouch(){ if(touched||state!=="welcome") return; state="voice"; say("أنا أسمعك. قل أي كلمة للدخول.");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){ try{ var r=new SR(); r.lang="ar-EG"; r.onresult=function(e){ voiceHeard=true; var w=(e.results[0][0].transcript||"").trim();
+        if(state==="voice"){ try{ localStorage.setItem("dc_voice",String(w.length)+":"+w.split("").reduce(function(a,c){return(a*31+c.charCodeAt(0))|0},7)); }catch(x){} enter("بالصوت"); } };
+      r.onerror=function(e){log("sr-error:"+e.error)}; r.start(); window._sr=r; }catch(e){ log("sr-fail"); } }
+  else log("sr-unsupported");
+  later(function(){ if(state==="voice"&&!voiceHeard){ try{window._sr&&window._sr.stop()}catch(e){} startCamera("لم يتكلم"); } },T.voice); }
+/* step 3: camera + head gesture */
+function startCamera(why){ if(state==="cam"||state==="done") return; state="cam"; log("camera:"+why);
+  say("سأفتح الكاميرا. هزّ رأسك لأعلى وأسفل لتقول نعم."); $("st").textContent="جارٍ تجهيز الكاميرا…";
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:320,height:240},audio:false}).then(function(s){
+    stream=s; var v=$("cam"); v.srcObject=s; v.style.display="block"; return v.play(); })
+  .then(function(){ $("st").textContent="جارٍ تحميل النموذج على جهازك…"; return loadModel(); })
+  .then(function(){ $("st").textContent="الكاميرا جاهزة. هزّ رأسك: نعم (لأعلى وأسفل) أو لا (يمين ويسار)."; loop(); })
+  .catch(function(err){ log("cam-error:"+(err&&err.name)+" "+(err&&String(err.message).slice(0,160))); state="welcome";
+    var d=(err&&err.name==="NotAllowedError"||err&&err.name==="SecurityError");
+    $("st").textContent=d?"لم يُسمح باستخدام الكاميرا. اسمح بها من إعدادات المتصفح، أو اضغط للدخول.":"تعذّر تشغيل الكاميرا أو النموذج. اضغط للدخول."; say(d?"الكاميرا غير مسموحة. اضغط للدخول.":"تعذّر تشغيل الكاميرا. اضغط للدخول."); }); }
+function loadModel(){ if(lm) return Promise.resolve(lm); var t0=performance.now();
+  return import("./lib/vision_bundle.mjs").then(function(V){ return V.FilesetResolver.forVisionTasks("./lib/wasm").then(function(fs){
+    return V.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"./lib/face_landmarker.task",delegate:"CPU"},runningMode:"VIDEO",numFaces:1}); }); })
+  .then(function(m){ lm=m; log("model-ms:"+Math.round(performance.now()-t0)); return m; }); }
+var cool=0, lastV=-1, noFace=0, started=0;
+function loop(){ if(state!=="cam") return; var v=$("cam"); started=started||Date.now();
+  if(v.readyState>=2&&v.currentTime!==lastV){ lastV=v.currentTime; var res; try{ res=lm.detectForVideo(v,performance.now()); }catch(e){ log("detect-err"); }
+    if(res&&res.faceLandmarks&&res.faceLandmarks[0]){ noFace=0; var L=res.faceLandmarks[0], p=headPose(L); series.push({yaw:p.yaw,pitch:p.pitch,t:Date.now()});
+      if(series.length>36) series.shift(); window.__dc.last=p; window.__dc.faces=(window.__dc.faces||0)+1; window.__dc.vec=faceVector(L);
+      var d=detectGesture(series); if(DBG) $("st").textContent="yaw "+p.yaw.toFixed(3)+" pitch "+p.pitch.toFixed(3)+" "+(d.g||"");
+      if(Date.now()>cool){ if(d.g==="yes"){ gesture("yes"); return; } if(d.g==="no"){ gesture("no"); } }
+    } else { noFace++; if(noFace===60) $("st").textContent="لا أرى وجهك. قرّب وجهك من الكاميرا وحسّن الإضاءة."; } }
+  requestAnimationFrame(loop); }
+function gesture(g){ log("gesture:"+g); series=[]; cool=Date.now()+2500;
+  if(g==="yes"){ try{ if(window.__dc.vec) localStorage.setItem("dc_face",JSON.stringify(window.__dc.vec)); }catch(e){} enter("بهزّة الرأس (نعم)"); }
+  else { say("حسناً. لن أدخل. اهزّ رأسك بنعم عندما تريد."); } }
+$("wipe").onclick=function(){ try{ localStorage.removeItem("dc_face"); localStorage.removeItem("dc_voice"); }catch(e){} $("st").textContent="تم مسح بياناتك من هذا الجهاز."; };
+if(document.readyState!=="loading") start(); else document.addEventListener("DOMContentLoaded",start);
+</script></body></html>

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /go/
+Disallow: /join/
+Disallow: /invite/
+Disallow: /products/cart/
+Disallow: /get/share/
+Disallow: /sso.html
+Disallow: /live-auth.html
+
+Sitemap: https://sotamochi.pages.dev/sitemap.xml

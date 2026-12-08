@@ -1,0 +1,457 @@
+{
+ "1": {
+  "label": "طرب · Music",
+  "items": [
+   {
+    "yt": "AuJ_rir9izw",
+    "title": "عليكي عيون"
+   },
+   {
+    "yt": "ng5n2jP5h_8",
+    "title": "زحمة يا دنيا زحمة"
+   },
+   {
+    "yt": "uDlBfxSrA_4",
+    "title": "قلبي سلمان"
+   },
+   {
+    "yt": "jTqttZXpNCU",
+    "title": "أنا إنساااان أنا الحب أنا السلاااام"
+   },
+   {
+    "yt": "vBqiFHHnzLo",
+    "title": "قلبك ظالم"
+   },
+   {
+    "yt": "aoo3YSJ3-NI",
+    "title": "برنامج الدنيا ريشة في هوا"
+   },
+   {
+    "yt": "_gwJiuQFa_I",
+    "title": "ناس قلوبها بقت غريبا"
+   },
+   {
+    "yt": "RFPIkCAEiA8",
+    "title": "إحنا فوق فوق  فوووووق"
+   },
+   {
+    "yt": "rnXViXr1Ki0",
+    "title": "يا نفسية مريضة"
+   },
+   {
+    "yt": "3ZWn5HJUOk0",
+    "title": "هتقول إية لربنا  لما تعادي أخوك"
+   },
+   {
+    "yt": "LDq5Y5NgcvU",
+    "title": "سلمان قلبي"
+   },
+   {
+    "yt": "bXYw8WZ0Ecc",
+    "title": "مصطفي يا مصطفي"
+   },
+   {
+    "yt": "3jXPpkHCg4E",
+    "title": "عاش أبو حسين عز الزمن"
+   },
+   {
+    "yt": "EBF8PMjn3Ac",
+    "title": "يا عبد الله يا بن حسين"
+   },
+   {
+    "yt": "a8cMKx5gc6Y",
+    "title": "يا أردن"
+   }
+  ],
+  "no": 1
+ },
+ "7": {
+  "label": "من إنتاجنا · Originals",
+  "items": [
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   }
+  ],
+  "no": 7
+ },
+ "p2": {
+  "label": "كرتون أطفال · Kids Cartoons",
+  "items": [
+   {
+    "yt": "YE7VzlLtp-4",
+    "title": "Big Buck Bunny · Blender Foundation, CC BY, edited by Sotamochi"
+   },
+   {
+    "yt": "JOhiWY7XmoY",
+    "title": "Caminandes: Llama Drama · Blender Foundation, CC BY, edited by Sotamochi"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   }
+  ],
+  "no": 2
+ },
+ "p5": {
+  "label": "تعليم · Education",
+  "items": [
+   {
+    "yt": "M3HKLzjvKPc",
+    "title": "NASA ISS Live · NASA, educational use, edited by Sotamochi"
+   },
+   {
+    "yt": "PHapE1hyxJ8",
+    "title": "NPTEL Lectures · NPTEL, CC BY-SA, edited by Sotamochi"
+   }
+  ],
+  "no": 5
+ },
+ "n1": {
+  "label": "1001 ليلة وليلة · كبار",
+  "tab": "1001 ليلة · كبار",
+  "items": [
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   }
+  ],
+  "no": 8
+ },
+ "n2": {
+  "label": "1001 ليلة وليلة · أطفال",
+  "tab": "1001 ليلة · أطفال",
+  "items": [
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   }
+  ],
+  "no": 9
+ },
+ "bs": {
+  "label": "بابا شار TV",
+  "tab": "بابا شار TV",
+  "items": [
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   },
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   }
+  ],
+  "no": 10,
+  "img": "/tv/bs-256.png",
+  "imgfit": "cover"
+ },
+ "st": {
+  "label": "سوتاموتشي TV",
+  "tab": "سوتاموتشي TV",
+  "items": [
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   }
+  ],
+  "no": 11
+ },
+ "ab": {
+  "label": "Abbas Ahmed Saleh TV",
+  "tab": "Abbas TV",
+  "items": [
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   },
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   }
+  ],
+  "img": "/tv/abbas.jpg",
+  "bstyle": "direction:ltr;text-align:left",
+  "lines": [
+   "Abbas TV",
+   "Abbas Ahmed Saleh"
+  ],
+  "no": 12,
+  "layout": "brand"
+ },
+ "qm": {
+  "label": "قرآن المعلم الصغير",
+  "tab": "قرآن المعلم الصغير",
+  "items": [
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   },
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   }
+  ],
+  "no": 13
+ },
+ "tj": {
+  "label": "أحكام التجويد",
+  "tab": "أحكام التجويد",
+  "items": [
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   },
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   }
+  ],
+  "no": 14
+ },
+ "e1": {
+  "label": "SMT تعليمي 1 · الصف الأول الابتدائي",
+  "tab": "SMT تعليمي 1",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e1",
+  "no": 15
+ },
+ "e2": {
+  "label": "SMT تعليمي 2 · الصف الثاني الابتدائي",
+  "tab": "SMT تعليمي 2",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e2",
+  "no": 16
+ },
+ "e3": {
+  "label": "SMT تعليمي 3 · الصف الثالث الابتدائي",
+  "tab": "SMT تعليمي 3",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e3",
+  "no": 17
+ },
+ "e4": {
+  "label": "SMT تعليمي 4 · الصف الرابع الابتدائي",
+  "tab": "SMT تعليمي 4",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e4",
+  "no": 18
+ },
+ "e5": {
+  "label": "SMT تعليمي 5 · الصف الخامس الابتدائي",
+  "tab": "SMT تعليمي 5",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e5",
+  "no": 19
+ },
+ "e6": {
+  "label": "SMT تعليمي 6 · الصف السادس الابتدائي",
+  "tab": "SMT تعليمي 6",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e6",
+  "no": 20
+ },
+ "e7": {
+  "label": "SMT تعليمي 7 · الصف الأول الإعدادي",
+  "tab": "SMT تعليمي 7",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e7",
+  "no": 21
+ },
+ "e8": {
+  "label": "SMT تعليمي 8 · الصف الثاني الإعدادي",
+  "tab": "SMT تعليمي 8",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e8",
+  "no": 22
+ },
+ "e9": {
+  "label": "SMT تعليمي 9 · الصف الثالث الإعدادي",
+  "tab": "SMT تعليمي 9",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e9",
+  "no": 23
+ },
+ "e10": {
+  "label": "SMT تعليمي 10 · الصف الأول الثانوي",
+  "tab": "SMT تعليمي 10",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e10",
+  "no": 24
+ },
+ "e11": {
+  "label": "SMT تعليمي 11 · الصف الثاني الثانوي",
+  "tab": "SMT تعليمي 11",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e11",
+  "no": 25
+ },
+ "e12": {
+  "label": "SMT تعليمي 12 · الصف الثالث الثانوي",
+  "tab": "SMT تعليمي 12",
+  "items": [],
+  "link": "/p/edu/channel.html?ch=e12",
+  "no": 26
+ },
+ "p3": {
+  "label": "رسوم متحركة قصيرة · Animated Shorts",
+  "tab": "SMT 3",
+  "no": 3,
+  "items": [
+   {
+    "yt": "PVGeM40dABA",
+    "title": "Coffee Run · Blender Studio, CC BY 4.0"
+   },
+   {
+    "yt": "Y-rmzh0PI3c",
+    "title": "Cosmos Laundromat · Blender Foundation, CC BY"
+   },
+   {
+    "yt": "TLkA0RELQ1g",
+    "title": "Elephants Dream · Blender Foundation, CC BY"
+   }
+  ]
+ },
+ "p4": {
+  "label": "SMT 4",
+  "tab": "SMT 4",
+  "items": [
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   }
+  ],
+  "no": 4
+ },
+ "p6": {
+  "label": "SMT 6",
+  "tab": "SMT 6",
+  "items": [
+   {
+    "src": "/clips/clip-dance1.mp4",
+    "title": "Dance 1"
+   },
+   {
+    "src": "/clips/clip-names1-v1.mp4",
+    "title": "Names 1 · version 1"
+   },
+   {
+    "src": "/clips/clip-names1-v2.mp4",
+    "title": "Names 1 · version 2"
+   },
+   {
+    "src": "/clips/clip-names1.mp4?v=3",
+    "title": "Names 1 · version 3"
+   },
+   {
+    "src": "/kids/mochi-tale2.mp4",
+    "title": "Mochi tale 2 · hedgehog girls (Sotamochi original)"
+   }
+  ],
+  "no": 6
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "name": "بابا شار",
+ "short_name": "بابا شار",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/get/baba-shar/",
+ "start_url": "/baba-shar/",
+ "scope": "/baba-shar/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/baba-shar-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/baba-shar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/baba-shar-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة",
+   "url": "/baba-shar/share/?p=baba-shar",
+   "icons": [
+    {
+     "src": "/get/icons/baba-shar-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "منصة سيفن تاتش للإعلانات",
+ "short_name": "منصة الإعلانات",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/apps/ads/",
+ "start_url": "/apps/ads/",
+ "scope": "/apps/ads/",
+ "display": "standalone",
+ "background_color": "#fff7f1",
+ "theme_color": "#d9480f",
+ "icons": [
+  {
+   "src": "/apps/ads/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/ads/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/ads/icons/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/apps/ads/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة رابط التثبيت",
+   "url": "/share/?p=ads",
+   "icons": [
+    {
+     "src": "/apps/ads/icons/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

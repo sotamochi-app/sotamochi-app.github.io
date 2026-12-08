@@ -1,0 +1,47 @@
+{
+ "name": "الترحيب",
+ "short_name": "الترحيب",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/get/welcome/",
+ "start_url": "/welcome/",
+ "scope": "/welcome/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/welcome-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/welcome-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/welcome-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة",
+   "url": "/welcome/share/?p=welcome",
+   "icons": [
+    {
+     "src": "/get/icons/welcome-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

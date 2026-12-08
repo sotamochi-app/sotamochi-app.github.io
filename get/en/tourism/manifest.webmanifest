@@ -1,0 +1,47 @@
+{
+ "name": "Tourism",
+ "short_name": "Tourism",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/get/en/tourism/",
+ "start_url": "/tourism/",
+ "scope": "/tourism/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/en/tourism-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/tourism-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/tourism-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Share",
+   "short_name": "Share",
+   "description": "Share",
+   "url": "/tourism/share/?p=tourism",
+   "icons": [
+    {
+     "src": "/get/icons/tourism-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

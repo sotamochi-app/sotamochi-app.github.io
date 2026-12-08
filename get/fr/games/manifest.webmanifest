@@ -1,0 +1,47 @@
+{
+ "name": "Jeux",
+ "short_name": "Jeux",
+ "lang": "fr",
+ "dir": "ltr",
+ "id": "/get/fr/games/",
+ "start_url": "/games/",
+ "scope": "/games/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/fr/games-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/fr/games-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/fr/games-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Partager",
+   "short_name": "Partager",
+   "description": "Partager",
+   "url": "/games/share/?p=games",
+   "icons": [
+    {
+     "src": "/get/icons/games-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

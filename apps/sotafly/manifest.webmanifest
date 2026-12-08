@@ -1,0 +1,51 @@
+{
+ "name": "منصة سوتافلاي",
+ "short_name": "منصة سوتافلاي",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/apps/sotafly/",
+ "start_url": "/apps/sotafly/?v=8",
+ "scope": "/apps/sotafly/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/apps/sotafly/icons/sotafly-any-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/sotafly/icons/sotafly-any-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/sotafly/icons/sotafly-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/apps/sotafly/icons/sotafly-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "url": "/?share=1",
+   "icons": [
+    {
+     "src": "/apps/sotafly/icons/sotafly-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

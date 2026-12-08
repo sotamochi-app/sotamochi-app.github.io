@@ -1,0 +1,56 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="/smt-links.js"></script><link rel="manifest" href="/manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السياحة والفنادق: ابحث واحجز عبر الشركاء</title><meta name="description" content="دليل الفنادق والقرى السياحية والأماكن. تصفية وخريطة وتقييمات وعروض. الحجز عند الشريك مباشرة.">
+<link rel="canonical" href="https://sotamochi-app.github.io/tourism/">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#eef5f6;color:#14323a}header{background:#0e5a68;color:#fff;padding:14px}h1{margin:0;font-size:20px}
+main{max-width:640px;margin:auto;padding:10px}.c{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0002}
+input,select,textarea{width:100%;padding:10px;margin:4px 0;border:1px solid #ccc;border-radius:10px;font:16px inherit}.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:12px;margin:6px 0;font:700 16px system-ui,Tahoma,sans-serif;background:#0e5a68;color:#fff;text-align:center;text-decoration:none}.btn.g{background:#27ae60}.btn.s{background:#6c3fc5}
+#map{height:260px;border-radius:12px;margin:8px 0}.tag{display:inline-block;background:#e8f8ee;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-end:4px}.deal{background:#f1c40f;color:#222}
+.m{font-size:13px;color:#566}.ph{width:100%;max-height:180px;object-fit:cover;border-radius:10px}.hid{display:none}.st{color:#e67e22}
+</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><h1>🏨 السياحة والفنادق</h1><div style="font-size:13px;opacity:.9">دليل الفنادق والقرى السياحية والأماكن التي تنضم إلينا. الحجز يتم عند الشريك مباشرة.</div></header>
+<main>
+<div class="c"><input id="q" placeholder="ابحث باسم فندق أو مكان أو مدينة"><div class="row"><select id="ft"><option value="">كل الأنواع</option><option value="hotel">فنادق</option><option value="village">قرى سياحية</option><option value="place">أماكن</option><option value="activity">أنشطة</option></select><select id="fs"><option value="">الترتيب: الأحدث</option><option value="deal">العروض أولاً</option><option value="rate">الأعلى تقييماً</option></select></div>
+<div class="row"><input id="fc" placeholder="الدولة"><input id="fy" placeholder="المدينة"></div><label class="m"><input id="fd" type="checkbox" style="width:auto"> العروض فقط</label></div>
+<div id="map"></div><div id="list"><div class="c m">جارٍ التحميل...</div></div>
+<p class="m">تُعلن تفاصيل الرسوم قبل أي تحصيل.</p>
+<div class="c" id="join"><b>انضم كشريك (فندق، قرية، مكان، نشاط)</b><div class="m">يظهر نشاطك بعد مراجعة الإدارة. ضع رابط الحجز أو رابط الخصم الخاص بك ليحجز الزائر عندك.</div>
+<div id="au"><button class="btn" id="gg" type="button">الدخول بحساب جوجل</button><input id="em" type="email" placeholder="البريد"><input id="pw" type="password" placeholder="كلمة السر"><div class="row"><button class="btn g" id="li" type="button">دخول</button><button class="btn s" id="su" type="button">حساب جديد</button></div></div>
+<div id="fm" class="hid"><input id="n" maxlength="80" placeholder="اسم النشاط"><select id="t"><option value="hotel">فندق</option><option value="village">قرية سياحية</option><option value="place">مكان</option><option value="activity">نشاط</option></select><div class="row"><input id="co" maxlength="40" placeholder="الدولة"><input id="ci" maxlength="40" placeholder="المدينة"></div>
+<textarea id="d" maxlength="400" rows="3" placeholder="وصف قصير"></textarea><input id="pf" maxlength="40" placeholder="السعر يبدأ من (نص يكتبه الشريك، مثال: من 40 دولاراً)"><input id="dl" maxlength="100" placeholder="العرض الحالي (اختياري)"><div class="row"><input id="la" placeholder="خط العرض مثال 24.71" inputmode="decimal"><input id="lo" placeholder="خط الطول مثال 46.67" inputmode="decimal"></div>
+<input id="lk" placeholder="رابط موقعك https://" inputmode="url"><input id="af" placeholder="رابط الحجز أو الخصم https://" inputmode="url"><input id="ph" placeholder="رابط صورة https:// (اختياري)" inputmode="url"><button class="btn g" id="sv" type="button">أرسل للمراجعة</button></div><div id="jm" class="m"></div></div>
+<p class="m"><a href="/">الصفحة الرئيسية</a> · <a href="/place/">المكان</a></p></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import {initializeApp} from "/fbshim/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup} from "/fbshim/firebase-auth.js";
+import {getFirestore,collection,query,where,limit,getDocs,addDoc,serverTimestamp} from "/fbshim/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyC5jA1VOL9TjyMBGOatZKe7mg06LA_Z5rc",authDomain:"orbest-5c34a.web.app",projectId:"orbest-5c34a",appId:"1:71661559278:web:ae5469f87a4a7c37f642ff"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let U=null,L=[],R={},map=null,mk=[];
+const TY={hotel:'فندق',village:'قرية سياحية',place:'مكان',activity:'نشاط'};
+function stars(a){return a?('★'.repeat(Math.round(a))+'☆'.repeat(5-Math.round(a))+' '+a.toFixed(1)):'بلا تقييم'}
+function view(){const q=$('q').value.trim().toLowerCase(),t=$('ft').value,co=$('fc').value.trim().toLowerCase(),ci=$('fy').value.trim().toLowerCase(),od=$('fd').checked,so=$('fs').value;
+ let a=L.filter(x=>(!t||x.type===t)&&(!co||(x.country||'').toLowerCase().includes(co))&&(!ci||(x.city||'').toLowerCase().includes(ci))&&(!od||x.deal)&&(!q||[x.name,x.city,x.country,x.desc].join(' ').toLowerCase().includes(q)));
+ const av=x=>R[x.id]?R[x.id].s/R[x.id].n:0;if(so==='deal')a.sort((x,y)=>(y.deal?1:0)-(x.deal?1:0));if(so==='rate')a.sort((x,y)=>av(y)-av(x));
+ $('list').innerHTML=a.length?a.map(x=>'<div class="c">'+(x.photo?'<img class="ph" loading="lazy" alt="" src="'+esc(x.photo)+'">':'')+'<b>'+esc(x.name)+'</b> <span class="tag">'+(TY[x.type]||'')+'</span>'+(x.deal?'<span class="tag deal">'+esc(x.deal)+'</span>':'')+'<div class="m">'+esc([x.city,x.country].filter(Boolean).join('، '))+'</div><div class="st">'+stars(av(x))+(R[x.id]?' ('+R[x.id].n+')':'')+'</div><div>'+esc(x.desc)+'</div>'+(x.priceFrom?'<div class="m">'+esc(x.priceFrom)+' (كما كتبه الشريك)</div>':'')+((x.affiliate||x.link)?'<a class="btn g" target="_blank" rel="sponsored nofollow noopener" href="'+esc(x.affiliate||x.link)+'">احجز عند الشريك</a>':'')+'<button class="btn" data-rv="'+x.id+'" type="button">قيّم هذا المكان</button></div>').join(''):'<div class="c m">لا نتائج بعد. كن أول من ينضم كشريك من النموذج أسفل الصفحة.</div>';
+ if(window.L&&!map&&$('map')){try{map=L.map('map').setView([25,30],3);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map)}catch(e){}}
+ if(map){mk.forEach(m=>m.remove());mk=[];a.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number').forEach(x=>mk.push(L.marker([x.lat,x.lng]).addTo(map).bindPopup(esc(x.name))));if(mk.length)map.fitBounds(L.featureGroup(mk).getBounds().pad(.3),{maxZoom:12})}}
+['q','ft','fs','fc','fy','fd'].forEach(i=>$(i).oninput=view);
+async function load(){try{let ok=false;try{const j=await (await fetch('https://sota-helper.safwatbenali.workers.dev/data/tourListings')).json();if(j&&j.t){L=j.items;ok=true}}catch(e){}if(!ok){const s=await Promise.race([getDocs(query(collection(db,'tourListings'),where('status','==','ok'),limit(100))),new Promise((_,j)=>setTimeout(j,9000))]);L=s.docs.map(d=>({id:d.id,...d.data()}))}
+ try{let rv=null;try{const j=await (await fetch('https://sota-helper.safwatbenali.workers.dev/data/tourReviews')).json();if(j&&j.t)rv=j.items}catch(e){}if(!rv){const r=await getDocs(query(collection(db,'tourReviews'),where('status','==','ok'),limit(300)));rv=r.docs.map(d=>d.data())}rv.forEach(v=>{R[v.lid]=R[v.lid]||{s:0,n:0};R[v.lid].s+=v.stars;R[v.lid].n++})}catch(e){}
+ }catch(e){$('list').innerHTML='<div class="c m">الخدمة مزدحمة الآن. حاول بعد قليل.</div>';return}view()}
+$('list').onclick=async e=>{const id=e.target.dataset&&e.target.dataset.rv;if(!id)return;if(!U){alert('سجّل الدخول من نموذج الانضمام أسفل الصفحة أولاً');$('join').scrollIntoView();return}
+ const s=parseInt(prompt('كم تقيّم؟ من 1 إلى 5'),10);if(!(s>=1&&s<=5))return;const t=prompt('تعليق قصير (اختياري)')||'';try{await addDoc(collection(db,'tourReviews'),{uid:U.uid,name:(U.displayName||'زائر').slice(0,40),lid:id,stars:s,text:t.slice(0,300),status:'pending',createdAt:serverTimestamp()});alert('وصل تقييمك. يظهر بعد المراجعة.')}catch(x){alert('تعذر الإرسال الآن')}};
+const AM=e=>{const c=e&&e.code||'';return c.includes('wrong')||c.includes('invalid')?'البريد أو كلمة السر غير صحيحة.':c.includes('email-already')?'البريد مسجّل. اضغط دخول.':c.includes('weak')?'كلمة السر ضعيفة.':'تعذر الدخول الآن.'};
+$('gg').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('jm').textContent=AM(e)}};
+$('li').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('jm').textContent=AM(e)}};
+$('su').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('jm').textContent=AM(e)}};
+onAuthStateChanged(auth,u=>{U=u;$('au').classList.toggle('hid',!!u);$('fm').classList.toggle('hid',!u)});
+$('sv').onclick=async()=>{const m=$('jm'),n=$('n').value.trim();if(n.length<2){m.textContent='اكتب اسم النشاط.';return}const o={uid:U.uid,name:n,type:$('t').value,country:$('co').value.trim().slice(0,40),city:$('ci').value.trim().slice(0,40),desc:$('d').value.slice(0,400),priceFrom:$('pf').value.slice(0,40),deal:$('dl').value.slice(0,100),link:$('lk').value.trim(),affiliate:$('af').value.trim(),photo:$('ph').value.trim(),status:'pending',createdAt:serverTimestamp()};
+ const la=parseFloat($('la').value),lo=parseFloat($('lo').value);if(!isNaN(la)&&!isNaN(lo)){o.lat=la;o.lng=lo}
+ try{await addDoc(collection(db,'tourListings'),o);m.textContent='وصل طلبك. يظهر بعد مراجعة الإدارة.'}catch(e){m.textContent='تعذر الإرسال. الروابط يجب أن تبدأ بـ https:// والإحداثيات أرقام صحيحة.'}};
+load();
+</script><script>window.SEVEN_APP='tourism'</script><script src="/stats.js?v=4"></script>
+<script src="/menu.js?v=12" defer></script><script src="/smt-label.js?v=1" defer></script></body></html>

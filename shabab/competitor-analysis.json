@@ -1,0 +1,647 @@
+{
+ "generated": "2026-12-08",
+ "rule": "Every point has a public source. Figures are the firms' own claims.",
+ "competitors": [
+  {
+   "id": "edge-designs",
+   "name": "EDGE DESIGNS",
+   "links": [
+    "https://edgesa.net/",
+    "https://linkedin.com/company/edge-designs-sa"
+   ],
+   "advantages": [
+    {
+     "text": "Longest stated history: 24 years",
+     "source": "https://edgesa.net/"
+    },
+    {
+     "text": "Own 2,500 sqm production house in Jeddah plus workshops in main cities",
+     "source": "https://edgesa.net/"
+    },
+    {
+     "text": "Clients shown: Al Rajhi Bank, Saudi National Bank, Ministries of Tourism, Sport, Health, Hajj and Umrah, Culture",
+     "source": "https://edgesa.net/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Its two sites disagree on age (24 vs 23 years)",
+     "source": "https://edgesa.net/ and https://edgedesigns-sa.com/"
+    },
+    {
+     "text": "Base is Jeddah; Riyadh presence not verified",
+     "source": "https://edgesa.net/"
+    }
+   ],
+   "stats": {
+    "years": 24,
+    "projects": null,
+    "sectors": [
+     "stands",
+     "fit-out",
+     "brand production",
+     "shows"
+    ],
+    "clients_named": 7,
+    "city": "Jeddah",
+    "channels": [
+     "website",
+     "LinkedIn"
+    ]
+   }
+  },
+  {
+   "id": "aml",
+   "name": "AML",
+   "links": [
+    "https://aml.com.sa/"
+   ],
+   "advantages": [
+    {
+     "text": "20+ years and 500+ projects stated",
+     "source": "https://aml.com.sa/"
+    },
+    {
+     "text": "Riyadh HQ and Jeddah facilities; works with Tahaluf, DMG Events, DXBLive, Spiro",
+     "source": "https://aml.com.sa/"
+    },
+    {
+     "text": "Portfolio: World Defense Show 2026, SWPC Forum 2025",
+     "source": "https://aml.com.sa/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Figures are self-reported, no audit or reviews found",
+     "source": "https://aml.com.sa/"
+    }
+   ],
+   "stats": {
+    "years": 20,
+    "projects": 500,
+    "sectors": [
+     "branding",
+     "events",
+     "exhibition production",
+     "fit-out"
+    ],
+    "clients_named": 4,
+    "city": "Riyadh (+Jeddah facility)",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "masaahaat",
+   "name": "Masaahaat",
+   "links": [
+    "https://masaahaat.com/"
+   ],
+   "advantages": [
+    {
+     "text": "Operating since 2006",
+     "source": "https://masaahaat.com/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Few verifiable numbers read: no project count or client names found by me",
+     "source": "https://masaahaat.com/"
+    }
+   ],
+   "stats": {
+    "years": 20,
+    "projects": null,
+    "sectors": [
+     "live events",
+     "experiential marketing",
+     "exhibition and production"
+    ],
+    "clients_named": 0,
+    "city": "not verified",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "er-event",
+   "name": "ER Event",
+   "links": [
+    "https://erevent.sa/"
+   ],
+   "advantages": [
+    {
+     "text": "Saudi company 'since 2008'",
+     "source": "https://erevent.sa/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "No client names or project counts found by me",
+     "source": "https://erevent.sa/"
+    }
+   ],
+   "stats": {
+    "years": 18,
+    "projects": null,
+    "sectors": [
+     "exhibitions",
+     "conferences",
+     "festivals",
+     "concerts"
+    ],
+    "clients_named": 0,
+    "city": "not verified",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "eventa",
+   "name": "Eventa",
+   "links": [
+    "https://eventa.com.sa/"
+   ],
+   "advantages": [
+    {
+     "text": "15+ years, 500+ projects, 150+ clients stated",
+     "source": "https://eventa.com.sa/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "No client names on the page I read",
+     "source": "https://eventa.com.sa/"
+    }
+   ],
+   "stats": {
+    "years": 15,
+    "projects": 500,
+    "sectors": [
+     "stand design and build",
+     "conference production"
+    ],
+    "clients_named": 0,
+    "city": "Riyadh",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "the-touch",
+   "name": "The Touch",
+   "links": [
+    "https://thetouch.sa/"
+   ],
+   "advantages": [
+    {
+     "text": "In Saudi Arabia since 2011, 350+ projects, own factory",
+     "source": "https://thetouch.sa/"
+    },
+    {
+     "text": "Clients: Jeddah Season, KAEC, Abdul Latif Jameel, BMW, Unilever",
+     "source": "https://thetouch.sa/"
+    },
+    {
+     "text": "Covers Jeddah, Riyadh, Abha, Tabuk, Jubail",
+     "source": "https://thetouch.sa/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Figures self-reported, no reviews found",
+     "source": "https://thetouch.sa/"
+    }
+   ],
+   "stats": {
+    "years": 15,
+    "projects": 350,
+    "sectors": [
+     "exhibitions",
+     "activations",
+     "printing",
+     "fabrication",
+     "digital"
+    ],
+    "clients_named": 5,
+    "city": "Jeddah (+Riyadh)",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "events-window",
+   "name": "Events Window",
+   "links": [
+    "https://eventswindow.com/"
+   ],
+   "advantages": [
+    {
+     "text": "Since 2012; 5 awards, 38 specialists, 62 partners",
+     "source": "https://eventswindow.com/"
+    },
+    {
+     "text": "Government clients: Ministry of Health, Capital Market Authority, Royal Commission for Riyadh City, GOSI and others",
+     "source": "https://eventswindow.com/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Site gives two age statements: since 2012 and 'over 15 years'",
+     "source": "https://eventswindow.com/"
+    }
+   ],
+   "stats": {
+    "years": 14,
+    "projects": null,
+    "sectors": [
+     "stands",
+     "events",
+     "interior design",
+     "3D",
+     "contracting",
+     "marketing"
+    ],
+    "clients_named": 8,
+    "city": "Riyadh",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "go-expo",
+   "name": "Go Expo",
+   "links": [
+    "https://goexpo-sa.com/"
+   ],
+   "advantages": [
+    {
+     "text": "'Over a decade' across Saudi Arabia, Bahrain and Syria",
+     "source": "https://goexpo-sa.com/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "No client names or counts read",
+     "source": "https://goexpo-sa.com/"
+    }
+   ],
+   "stats": {
+    "years": 10,
+    "projects": null,
+    "sectors": [
+     "events",
+     "exhibitions"
+    ],
+    "clients_named": 0,
+    "city": "not verified",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "awj",
+   "name": "AWJ Exhibitions & Conferences",
+   "links": [
+    "https://awjevent.com/en/"
+   ],
+   "advantages": [
+    {
+     "text": "Clients: Ministry of Education, Agricultural Development Fund, Savvy Games Group, Al Rajhi Takaful, Dar Al Arkan",
+     "source": "https://awjevent.com/en/"
+    },
+    {
+     "text": "Permit handling (GEA, SCEGA, Civil Defence) offered in-house; 3,000+ sqm and 3,000+ visitors in one event",
+     "source": "https://awjevent.com/en/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Company age not stated (12+ years is gifting arm only)",
+     "source": "https://awjevent.com/en/"
+    }
+   ],
+   "stats": {
+    "years": null,
+    "projects": null,
+    "sectors": [
+     "exhibitions",
+     "conferences",
+     "galas",
+     "hospitality",
+     "gifting"
+    ],
+    "clients_named": 6,
+    "city": "Riyadh",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "nahtam",
+   "name": "NAHTAM",
+   "links": [
+    "https://nahtamsa.com/"
+   ],
+   "advantages": [
+    {
+     "text": "Longest named client list found: Aramco, Ministry of Investment, Al Rajhi Bank, HSBC, Pfizer, Lilly and more (21 names)",
+     "source": "https://nahtamsa.com/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Age not stated; portfolio on page is labelled concept visualization",
+     "source": "https://nahtamsa.com/"
+    }
+   ],
+   "stats": {
+    "years": null,
+    "projects": null,
+    "sectors": [
+     "stands",
+     "corporate events",
+     "360 virtual",
+     "media relations"
+    ],
+    "clients_named": 21,
+    "city": "Riyadh",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "zcubes",
+   "name": "Zcubes",
+   "links": [
+    "https://www.zcubes.sa/service"
+   ],
+   "advantages": [
+    {
+     "text": "End-to-end agency offer, Riyadh address (Sahafa)",
+     "source": "https://www.zcubes.sa/service"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "No age, project or client facts read",
+     "source": "https://www.zcubes.sa/service"
+    }
+   ],
+   "stats": {
+    "years": null,
+    "projects": null,
+    "sectors": [
+     "exhibitions",
+     "events"
+    ],
+    "clients_named": 0,
+    "city": "Riyadh",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "proda",
+   "name": "PRODA",
+   "links": [
+    "https://proda-sa.com/"
+   ],
+   "advantages": [
+    {
+     "text": "Offers stands and events; IENA 2026 stand shown",
+     "source": "https://proda-sa.com/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "Stat counters on the page read 0+ (not readable)",
+     "source": "https://proda-sa.com/"
+    }
+   ],
+   "stats": {
+    "years": null,
+    "projects": null,
+    "sectors": [
+     "stands",
+     "events"
+    ],
+    "clients_named": 0,
+    "city": "not verified",
+    "channels": [
+     "website"
+    ]
+   }
+  },
+  {
+   "id": "anmo",
+   "name": "Anmo",
+   "links": [
+    "https://anmo.com.sa/"
+   ],
+   "advantages": [
+    {
+     "text": "Stand design and build with several client projects shown",
+     "source": "https://anmo.com.sa/ar/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/"
+    }
+   ],
+   "disadvantages": [
+    {
+     "text": "No age or counts read",
+     "source": "https://anmo.com.sa/"
+    }
+   ],
+   "stats": {
+    "years": null,
+    "projects": null,
+    "sectors": [
+     "stands",
+     "tents"
+    ],
+    "clients_named": 0,
+    "city": "not verified",
+    "channels": [
+     "website"
+    ]
+   }
+  }
+ ],
+ "achieve_your_dream": {
+  "name": "Achieve Your Dream",
+  "advantages": [
+   {
+    "text": "Offers photography, animation, 3D, AR/VR and cinematic video together with events (per their posts)",
+    "source": "https://linkedin.com/company/achieveydream"
+   }
+  ],
+  "disadvantages": [
+   {
+    "text": "Founded 2022, 3 staff, 28 followers, one named client (own claim), no posts found after Jan 2024",
+    "source": "https://linkedin.com/company/achieveydream"
+   }
+  ],
+  "stats": {
+   "years": 4,
+   "projects": null,
+   "sectors": [
+    "events",
+    "exhibitions",
+    "booth",
+    "3D",
+    "AR/VR",
+    "animation",
+    "photo",
+    "video"
+   ],
+   "clients_named": 1,
+   "city": "Riyadh",
+   "channels": [
+    "LinkedIn"
+   ]
+  }
+ },
+ "comparison_table": [
+  {
+   "name": "EDGE DESIGNS",
+   "years": 24,
+   "projects": null,
+   "clients_named": 7,
+   "city": "Jeddah",
+   "channels": "website, LinkedIn"
+  },
+  {
+   "name": "AML",
+   "years": 20,
+   "projects": 500,
+   "clients_named": 4,
+   "city": "Riyadh (+Jeddah facility)",
+   "channels": "website"
+  },
+  {
+   "name": "Masaahaat",
+   "years": 20,
+   "projects": null,
+   "clients_named": 0,
+   "city": "not verified",
+   "channels": "website"
+  },
+  {
+   "name": "ER Event",
+   "years": 18,
+   "projects": null,
+   "clients_named": 0,
+   "city": "not verified",
+   "channels": "website"
+  },
+  {
+   "name": "Eventa",
+   "years": 15,
+   "projects": 500,
+   "clients_named": 0,
+   "city": "Riyadh",
+   "channels": "website"
+  },
+  {
+   "name": "The Touch",
+   "years": 15,
+   "projects": 350,
+   "clients_named": 5,
+   "city": "Jeddah (+Riyadh)",
+   "channels": "website"
+  },
+  {
+   "name": "Events Window",
+   "years": 14,
+   "projects": null,
+   "clients_named": 8,
+   "city": "Riyadh",
+   "channels": "website"
+  },
+  {
+   "name": "Go Expo",
+   "years": 10,
+   "projects": null,
+   "clients_named": 0,
+   "city": "not verified",
+   "channels": "website"
+  },
+  {
+   "name": "AWJ Exhibitions & Conferences",
+   "years": null,
+   "projects": null,
+   "clients_named": 6,
+   "city": "Riyadh",
+   "channels": "website"
+  },
+  {
+   "name": "NAHTAM",
+   "years": null,
+   "projects": null,
+   "clients_named": 21,
+   "city": "Riyadh",
+   "channels": "website"
+  },
+  {
+   "name": "Zcubes",
+   "years": null,
+   "projects": null,
+   "clients_named": 0,
+   "city": "Riyadh",
+   "channels": "website"
+  },
+  {
+   "name": "PRODA",
+   "years": null,
+   "projects": null,
+   "clients_named": 0,
+   "city": "not verified",
+   "channels": "website"
+  },
+  {
+   "name": "Anmo",
+   "years": null,
+   "projects": null,
+   "clients_named": 0,
+   "city": "not verified",
+   "channels": "website"
+  },
+  {
+   "name": "Achieve Your Dream",
+   "years": 4,
+   "projects": null,
+   "clients_named": 1,
+   "city": "Riyadh",
+   "channels": "LinkedIn"
+  }
+ ],
+ "conclusion": [
+  "Established firms state 10 to 24 years and 350 to 500+ projects; they are bigger and older than AYD (4 years, 3 staff).",
+  "Seven of the 13 list named clients; NAHTAM (21), Events Window (8) and Edge (7) show the most. AYD has one, unconfirmed.",
+  "All competitors use websites; AYD is on LinkedIn only and its last post found is Jan 2024.",
+  "Only AYD's own posts show photo, animation, AR/VR and video bundled with events; several rivals focus on stands and build."
+ ],
+ "proposals": [
+  "Show real past work: put the Nespresso project and each real job on the page only with the client's written ok.",
+  "Bundle event plus video/photo/animation in one offer; competitors lead with stands and fit-out.",
+  "Be easy to reach: a request form with quote, reply and meeting requests (platform does this) and a one-day reply promise, only if she can keep it.",
+  "Fill the visible gaps: a website, regular posts (weekly), the registration number once read from the stamp, a client list with permission.",
+  "Win small and mid clients first (new brands, associations) where big firms advertise less, then reference those jobs.",
+  "No price claims until the owner sets them; compare on service and speed, not unverified numbers."
+ ],
+ "follow_up": {
+  "proposal": "Weekly, free: read each competitor's site and LinkedIn page for new items, append new items to news.json, mark unchanged as quiet.",
+  "cadence": "weekly (e.g. Sunday morning Riyadh time)",
+  "cost": "0 (free web search and page fetch only; one short run per week)",
+  "status": "NOT STARTED, waiting for owner ok on cadence and cost"
+ }
+}

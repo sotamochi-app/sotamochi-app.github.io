@@ -1,0 +1,47 @@
+{
+ "name": "مورا",
+ "short_name": "مورا",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/get/mora/",
+ "start_url": "/mora/",
+ "scope": "/mora/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/mora-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/mora-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/mora-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة",
+   "url": "/mora/share/?p=mora",
+   "icons": [
+    {
+     "src": "/get/icons/mora-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

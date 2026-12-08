@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ffd97a%27/%3E%3C/svg%3E">
+<title>SMT تعليمي | Sotamochi</title>
+<style>
+body{margin:0;background:#0b1426;color:#f5edd9;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 44px;box-sizing:border-box}
+h1{font-size:22px;margin:8px 0 2px;color:#ffd97a}
+.sub{color:#b8c4d8;font-size:14px;margin-bottom:18px}
+h2{font-size:17px;color:#ffd97a;margin:20px 0 4px;border-bottom:1px solid #2a3a5c;padding-bottom:4px}
+.steacher{font-size:12px;color:#8fa3c4;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.card{display:block;background:#131f38;border:1px solid #2a3a5c;border-radius:14px;padding:12px;text-decoration:none;color:#f5edd9;font-size:14px}
+.card:hover{border-color:#ffd97a}
+.card b{display:block;color:#ffd97a;font-size:14px}
+</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body><div class="wrap">
+<h1 id="g">SMT تعليمي</h1>
+<div class="sub">قناة لكل صف: «SMT تعليمي» بأرقامها، وفي كل قناة اسم الصف والمواد على نهج المنهج المصري. معلمنا بابا شار يقدم المواد، ومعلمنا محمد يقدم القرآن الكريم بتلاوة حقيقية. كل درس تقدر تعيده من الأول في أي وقت.</div>
+<div class="grid" id="list"></div>
+<script>
+fetch("edu.json").then(r=>r.json()).then(d=>{
+ let h="";
+ d.channels.forEach(c=>{h+='<a class="card" href="channel.html?ch='+c.id+'"><b>'+c.name+'</b>'+c.stage+'<br><small>'+c.subjects.map(s=>s.name).join(" · ")+'</small></a>'});
+ document.getElementById("list").innerHTML=h;
+});
+</script>
+</div><script src="/smt-label.js?v=1" defer></script></body></html>

@@ -1,0 +1,194 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMT Record | سيمتي تسجيل</title>
+<style>
+body{margin:0;font-family:system-ui,"Noto Naskh Arabic",Tahoma,sans-serif;background:#13201d;color:#f3efe3}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:4px 0}
+.card{background:#1b3530;border-radius:14px;padding:14px;margin:12px 0}
+button,.btn{font:inherit;padding:11px 18px;border-radius:10px;border:0;background:#e8c76a;color:#222;cursor:pointer;margin:4px}
+button.sec{background:#2d554c;color:#f3efe3}button.rec{background:#d44;color:#fff}button:disabled{opacity:.5}
+select,textarea{font:inherit;background:#0e1d19;color:#f3efe3;border:1px solid #456;border-radius:8px;padding:8px}
+textarea{width:100%;min-height:260px;box-sizing:border-box;line-height:1.7}
+#timer{font-size:44px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.small{font-size:13px;opacity:.75}
+#prog{height:8px;background:#2d554c;border-radius:4px;display:none}#bar{height:8px;width:0;background:#e8c76a;border-radius:4px}
+.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2d554c;padding:8px 0;flex-wrap:wrap}
+#modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:9}
+#modal .box{background:#1b3530;border-radius:16px;padding:22px;max-width:480px;width:90%}
+#modal button{display:block;width:100%;margin:8px 0}
+#print{display:none}
+@media print{body>*{display:none!important}#print{display:block!important;color:#000;background:#fff;padding:20px;direction:rtl}}
+</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10231f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سيمتي تسجيل">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body><main>
+<h1>SMT Record: سيمتي تسجيل</h1>
+<div class="small" dir="ltr">SMT-APP-2612-0003-P</div>
+<div class="card"><div id="timer">00:00:00</div>
+<div style="text-align:center"><button id="rec" class="rec">ابدأ التسجيل</button><button id="stop" class="sec" disabled>إيقاف</button></div>
+<div class="small" id="net"></div>
+<div style="text-align:center;font-size:18px" id="total"></div></div>
+<div class="card"><b>التسجيلات</b><div id="list"></div></div>
+<div class="card" id="sumcard" style="display:none"><b>النص المكتوب</b> <span class="small">(كل ما قيل، مرتّب. يمكنك تعديله وإضافة ما تشاء)</span>
+<div id="prog"><div id="bar"></div></div><div class="small" id="pmsg"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><div style="flex:2;min-width:260px"><b class="small">النص الكامل (كل ما قيل)</b><textarea id="sum"></textarea></div><div style="flex:1;min-width:200px"><b class="small">التلخيص (يظهر عند الضغط على «تلخيص»)</b><div id="org" style="white-space:pre-wrap;background:#0e1d19;border:1px solid #456;border-radius:8px;padding:8px;line-height:1.7;min-height:260px;font-size:15px"></div></div></div>
+<div><button id="sumbtn" class="sec">تلخيص</button></div>
+<div style="margin-top:8px">الحفظ في: <select id="dest"></select></div>
+<div><button id="print_btn">طباعة</button><button id="share_btn">مشاركة</button><button id="savetxt_btn" class="sec">حفظ النص</button><button id="savesum_btn" class="sec" disabled>حفظ التلخيص</button><button id="saveaud_btn" class="sec" disabled>حفظ الصوت</button></div><div class="small" id="smsg"></div></div>
+<div class="card" id="trcard"><b>الترجمة</b> <span class="small">(ترجم النص المكتوب أو التلخيص إلى لغة بلدك، عبر الإنترنت)</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">إلى: <select id="trLang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="id">Bahasa Indonesia</option><option value="ms">Melayu</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="fa">فارسی</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="pt">Português</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="he">עברית</option><option value="sw">Kiswahili</option><option value="uk">Українська</option><option value="pl">Polski</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="ar">العربية</option></select>
+<button id="trText" class="sec">ترجم النص الكامل</button><button id="trSum" class="sec">ترجم التلخيص</button></div>
+<div class="small" id="trmsg"></div>
+<textarea id="trOut" style="min-height:200px;margin-top:8px" placeholder="تظهر الترجمة هنا" dir="auto"></textarea>
+<div class="small">الترجمة آلية عبر الإنترنت وتحتاج اتصالًا، وهي مجانية بحد يومي؛ راجع النص قبل الاعتماد عليه.</div></div>
+<div class="card small"><div>لغة التفريغ: <select id="lang"><option value="arabic">العربية</option><option value="english">English</option><option value="french">Français</option><option value="spanish">Español</option><option value="turkish">Türkçe</option><option value="urdu">اردو</option><option value="indonesian">Bahasa Indonesia</option><option value="hindi">हिन्दी</option><option value="german">Deutsch</option><option value="russian">Русский</option><option value="portuguese">Português</option><option value="swahili">Kiswahili</option></select>
+ النموذج: <select id="model"><option value="onnx-community/whisper-base" selected>أخف (أقل دقة)</option></select></div>
+<div id="stor"></div>
+<p>التفريغ والتلخيص يتمان على جهازك. أول مرة يحتاجان تنزيل النموذج مرة واحدة (حوالي 250 ميغابايت للأدق)، وبعدها يعملان بدون إنترنت. النص هو كل ما سمعه البرنامج، دون حذف ولا اختصار، لكن دقته تتأثر بوضوح الصوت واللهجة، فراجعه وصحّحه قبل الاعتماد عليه.</p></div>
+<div id="modal"><div class="box"><h2>ربط السحابة</h2><p class="small">الربط يعني أن تسمح لهذا البرنامج بحفظ ملفاتك داخل حسابك أنت في السحابة، فتُخزَّن خارج جهازك ولا تملأه. لا نرى كلمة سرك، وتستطيع إلغاء الإذن من حسابك في أي وقت. وعند كل حفظ تختار: السحابة أم هذا الجهاز.</p>
+<div id="provs"></div><button id="linkall">ربط الثلاثة معاً</button><button class="sec" id="closem">إغلاق (أستخدم الجهاز الآن)</button><div id="mmsg" class="small"></div></div></div>
+<div id="print"></div>
+</main>
+<script src="config.js"></script><script src="cloud.js"></script><script src="summarize.js"></script>
+<script type="module">
+import {pipeline,env} from './vendor/transformers.js';
+var _wr=await fetch('vendor/ort-wasm-simd-threaded.asyncify.wasm');var _wb=await _wr.arrayBuffer();var _wu=new Uint8Array(_wb);if(_wu[0]===31&&_wu[1]===139){_wb=await new Response(new Blob([_wu]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();}env.backends.onnx.wasm.wasmPaths={'ort-wasm-simd-threaded.asyncify.wasm':URL.createObjectURL(new Blob([_wb],{type:'application/wasm'})),'ort-wasm-simd-threaded.asyncify.mjs':new URL('vendor/ort-wasm-simd-threaded.asyncify.mjs',location.href).href};env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=true;env.remoteHost='https://sotamochi-app.github.io/sotamochi-mirror/smt-models';env.remotePathTemplate='{model}/resolve/main';
+const $=id=>document.getElementById(id);
+// ---------- storage (IndexedDB, chunks saved every 5 s so a crash loses little) ----------
+const db=await new Promise((res,rej)=>{const r=indexedDB.open('smtrec',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('rec',{keyPath:'id'});d.createObjectStore('chunk',{keyPath:['rid','seq']});d.createObjectStore('meta',{keyPath:'k'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const tx=(s,m='readonly')=>db.transaction(s,m);
+const idb=(req)=>new Promise((res,rej)=>{req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});
+const put=(s,v)=>idb(tx(s,'readwrite').objectStore(s).put(v));const getAll=s=>idb(tx(s).objectStore(s).getAll());const get=(s,k)=>idb(tx(s).objectStore(s).get(k));
+async function blobOf(id){const all=await getAll('chunk');return new Blob(all.filter(c=>c.rid===id).sort((a,b)=>a.seq-b.seq).map(c=>c.data),{type:(await get('rec',id)).mime});}
+const fmt=s=>[Math.floor(s/3600),Math.floor(s%3600/60),Math.floor(s%60)].map(x=>String(x).padStart(2,'0')).join(':');
+async function totalSec(){const m=await get('meta','total');return m?m.v:0;}
+async function renderTotal(){const t=await totalSec();$('total').textContent='مجموع ما سُجّل: '+(t/3600).toFixed(2)+' ساعة ('+fmt(t)+')';}
+function netUI(){$('net').textContent=navigator.onLine?'متصل بالإنترنت':'بدون إنترنت: التسجيل يعمل ويُحفظ على الجهاز';}
+addEventListener('online',netUI);addEventListener('offline',netUI);netUI();
+// ---------- recording ----------
+let mr=null,stream=null,rid=null,t0=0,seq=0,tick=null;
+$('rec').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,channelCount:1}});}catch(e){alert('اسمح للمتصفح بالميكروفون');return;}
+ const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ rid='r'+Date.now();seq=0;t0=Date.now();const name=new Date().toLocaleString('ar-EG');await put('rec',{id:rid,name,created:Date.now(),sec:0,mime:mime||'audio/webm',state:'recording'});
+ mr=new MediaRecorder(stream,{mimeType:mime,audioBitsPerSecond:32000});
+ mr.ondataavailable=async e=>{if(e.data.size)await put('chunk',{rid:rid,seq:seq++,data:e.data});};
+ mr.onstop=async()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());const sec=Math.round((Date.now()-t0)/1000);const r=await get('rec',rid);r.sec=sec;r.state='saved';await put('rec',r);
+  const tot=await totalSec();await put('meta',{k:'total',v:tot+sec});$('rec').disabled=false;$('stop').disabled=true;$('timer').textContent='00:00:00';await renderTotal();await renderList();};
+ mr.start(5000);$('rec').disabled=true;$('stop').disabled=false;tick=setInterval(()=>$('timer').textContent=fmt((Date.now()-t0)/1000),500);};
+$('stop').onclick=()=>{if(mr&&mr.state!=='inactive')mr.stop();};
+// recover recordings interrupted by a crash/power loss
+for(const r of await getAll('rec')){if(r.state==='recording'){const ch=(await getAll('chunk')).filter(c=>c.rid===r.id).length;r.sec=ch*5;r.state='saved';await put('rec',r);const tot=await totalSec();await put('meta',{k:'total',v:tot+r.sec});}}
+// ---------- list ----------
+async function renderList(){const rs=(await getAll('rec')).sort((a,b)=>b.created-a.created);$('list').innerHTML='';
+ if(!rs.length)$('list').textContent='لا توجد تسجيلات بعد';
+ rs.forEach(r=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span>${r.name} · ${fmt(r.sec)} ${r.uploaded?'· ☁ محفوظ':''}</span><span></span>`;const s=d.lastChild;
+  const b=(t,f,c)=>{const x=document.createElement('button');x.textContent=t;if(c)x.className=c;x.onclick=f;s.appendChild(x);};
+  b('تشغيل',async()=>{const a=new Audio(URL.createObjectURL(await blobOf(r.id)));a.play();},'sec');
+  b('تحويل إلى نص',()=>transcribe(r.id));
+  b('حذف',async()=>{if(!confirm('حذف التسجيل من الجهاز؟'))return;const cs=(await getAll('chunk')).filter(c=>c.rid===r.id);const t=tx(['chunk','rec'],'readwrite');cs.forEach(c=>t.objectStore('chunk').delete([c.rid,c.seq]));t.objectStore('rec').delete(r.id);t.oncomplete=renderList;},'sec');
+  $('list').appendChild(d);});}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+// ---------- transcribe + summarize (on device) ----------
+let asr=null,asrModel=null;window._org='';
+async function decode16k(blob){const buf=await blob.arrayBuffer();const ac=new (window.AudioContext||window.webkitAudioContext)();const ab=await ac.decodeAudioData(buf);ac.close();
+ const off=new OfflineAudioContext(1,Math.ceil(ab.duration*16000),16000);const src=off.createBufferSource();src.buffer=ab;src.connect(off.destination);src.start();return (await off.startRendering()).getChannelData(0);}
+async function transcribe(id){window._rid=id;$('saveaud_btn').disabled=false;$('sumcard').style.display='block';$('prog').style.display='block';$('bar').style.width='2%';$('sum').value='';$('org').textContent='';window._org='';window._S=null;$('savesum_btn').disabled=true;
+ try{const model=$('model').value;if(!asr||asrModel!==model){$('pmsg').textContent='تحميل النموذج (مرة واحدة)...';asr=await pipeline('automatic-speech-recognition',model,{dtype:'q8',progress_callback:p=>{if(p.status==='progress')$('bar').style.width=Math.min(40,p.progress*0.4)+'%';}});asrModel=model;}
+  $('pmsg').textContent='جاري تحليل الصوت...';const pcm=await decode16k(await blobOf(id));const SEG=30*16000,segs=[];const n=Math.ceil(pcm.length/SEG);
+  for(let i=0;i<n;i++){const r=await asr(pcm.slice(i*SEG,(i+1)*SEG),{language:$('lang').value,task:'transcribe'});segs.push({start:i*30,text:r.text.trim()});$('bar').style.width=(40+60*(i+1)/n)+'%';$('pmsg').textContent='التفريغ '+(i+1)+' من '+n;}
+  const rec=await get('rec',id);const S=summarize(segs);  let out='نص التسجيل: '+rec.name+'\nالمدة: '+fmt(rec.sec)+'\n';
+  if(S.empty){out+='\nلم يُلتقط كلام واضح في هذا التسجيل.';}else{
+   out+='\n'+segs.filter(g=>g.text).map(g=>'['+fmtT(g.start)+']\n'+g.text).join('\n\n');
+   window._S=S;window._segs=segs;}
+  $('sum').value=out;$('pmsg').textContent='تم. راجع النص وصحّحه إن أردت.';$('prog').style.display='none';
+ }catch(e){$('pmsg').textContent='تعذّر التفريغ: '+(e&&e.message||e)+' . تأكد من الاتصال عند أول مرة لتنزيل النموذج.';}}
+window._transcribe=transcribe;window._blobOf=blobOf;window.idb=idb;window.tx=tx;window.blobOf=blobOf;
+// ---------- print + PDF share ----------
+$('print_btn').onclick=()=>{$('print').textContent='';const pre=document.createElement('div');pre.style.whiteSpace='pre-wrap';pre.style.fontSize='14pt';pre.textContent=printDoc();$('print').appendChild(pre);window.print();};
+function makePDF(text){const W=1240,H=1754,M=100,LH=44,pages=[];let c,x,y;const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.font='30px "Noto Naskh Arabic",Tahoma,sans-serif';x.direction='rtl';x.textAlign='right';y=M;pages.push(c);};np();
+ for(const para of text.split('\n')){let line='';const words=para.split(' ');if(!para){y+=LH/2;continue;}for(const w of words){const t=line?line+' '+w:w;if(x.measureText(t).width>W-2*M&&line){x.fillText(line,W-M,y);y+=LH;if(y>H-M)np();line=w;}else line=t;}x.fillText(line,W-M,y);y+=LH;if(y>H-M)np();}
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);len+=b.length;};
+ const objs=[];const jpgs=pages.map(p=>{const d=atob(p.toDataURL('image/jpeg',0.82).split(',')[1]);return Uint8Array.from(d,ch=>ch.charCodeAt(0));});
+ add('%PDF-1.4\n');const np2=pages.length;const kids=[];for(let i=0;i<np2;i++)kids.push((4+i*3)+' 0 R');
+ const o=(n,b)=>{offs[n]=len;add(n+' 0 obj\n');add(b);add('\nendobj\n');};
+ o(1,'<</Type/Catalog/Pages 2 0 R>>');o(2,'<</Type/Pages/Kids['+kids.join(' ')+']/Count '+np2+'>>');o(3,'<<>>');
+ for(let i=0;i<np2;i++){const pn=4+i*3,im=pn+1,ct=pn+2;o(pn,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I'+i+' '+im+' 0 R>>>>/Contents '+ct+' 0 R>>');
+  offs[im]=len;add(im+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpgs[i].length+'>>\nstream\n');add(jpgs[i]);add('\nendstream\nendobj\n');
+  const cs='q 595 0 0 842 0 0 cm /I'+i+' Do Q';o(ct,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');}
+ const total=3+np2*3;const xr=len;add('xref\n0 '+(total+1)+'\n0000000000 65535 f \n');for(let n=1;n<=total;n++)add(String(offs[n]).padStart(10,'0')+' 00000 n \n');add('trailer\n<</Size '+(total+1)+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'});}
+window._makePDF=makePDF;
+$('share_btn').onclick=async()=>{const pdf=makePDF(printDoc());const f=new File([pdf],'recording-text.pdf',{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'نص التسجيل'});return;}catch(e){if(e.name==='AbortError')return;}}dl(pdf,'recording-text.pdf');};
+const NAMES={google:'Google Drive',dropbox:'Dropbox',onedrive:'OneDrive'};
+const linkedP=p=>!!tokenOf(p);
+function buildDest(){const d=$('dest'),keep=d.value;d.innerHTML='<option value="local">هذا الجهاز</option>'+(CLOUD_READY()?'<option value="auto">السحابة تلقائياً (أول سحابة بها مساحة)</option>':'');Object.keys(NAMES).filter(p=>CLOUD_READY()&&(linkedP(p)||(window.SMT_CLOUD[p]||{}).clientId)).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=NAMES[p]+(linkedP(p)?' (سحابة)':' (غير مربوط)');d.appendChild(o);});d.value=keep||localStorage.getItem('smt_dest')||'local';if(!d.value)d.value='local';}
+$('dest').onchange=()=>localStorage.setItem('smt_dest',$('dest').value);
+const CLOUD_READY=()=>Object.keys(NAMES).some(p=>(window.SMT_CLOUD[p]||{}).clientId);
+function provUI(){$('provs').innerHTML='';Object.keys(NAMES).forEach(p=>{const cfg=(window.SMT_CLOUD[p]||{}).clientId;const r=document.createElement('div');r.className='row';r.innerHTML='<span>'+NAMES[p]+'</span>';const b=document.createElement('button');b.style.width='auto';b.className=linkedP(p)?'sec':'';b.textContent=linkedP(p)?'مربوط':(cfg?'ربط':'يحتاج إعداداً');b.onclick=async()=>{const x=await startLink(p);if(x.needsSetup)$('mmsg').textContent='ربط '+NAMES[p]+' يحتاج تسجيل التطبيق لديهم مرة واحدة (مجاني). لم يُربط شيء بعد.';};r.appendChild(b);$('provs').appendChild(r);});}
+$('linkall').onclick=async()=>{const todo=Object.keys(NAMES).filter(p=>!linkedP(p)&&(window.SMT_CLOUD[p]||{}).clientId);if(!todo.length){$('mmsg').textContent='لا يمكن ربط شيء الآن: كل سحابة تحتاج تسجيل التطبيق لديها مرة واحدة (مجاني). التسجيلات تبقى على الجهاز حتى ذلك الحين.';return;}sessionStorage.setItem('smt_chain',JSON.stringify(todo.slice(1)));await startLink(todo[0]);};
+$('closem').onclick=()=>{$('modal').style.display='none';localStorage.setItem('smt_seen','1');};
+function storUI(){if(!CLOUD_READY()){$('stor').innerHTML='الحفظ: على هذا الجهاز';buildDest();return}$('stor').innerHTML='السحابة: '+Object.keys(NAMES).map(p=>NAMES[p]+' '+(linkedP(p)?'✓ مربوط':'✗ غير مربوط')).join(' · ')+' <button class="sec" id="chg">ربط السحابة</button>';$('chg').onclick=()=>{provUI();$('modal').style.display='flex';};buildDest();}
+// sum + save
+const sumDoc=()=>window._org||'';
+function fullDoc(){return $('sum').value;}
+function printDoc(){return fullDoc()+(window._org?'\n\n----------\n\n'+window._org:'');}
+$('sumbtn').onclick=()=>{if(!window._S||window._S.empty){$('smsg').textContent='حوّل التسجيل إلى نص أولاً.';return;}const S=window._S;
+ window._org='التلخيص\n\nالكلمات المفتاحية: '+S.keywords.join('، ')+'\n\nأهم النقاط:\n'+S.key.map(k=>'- '+k).join('\n')+'\n\nالمحاور حسب الوقت:\n'+S.sections.map(x=>'['+fmtT(x.from)+'] '+x.head).join('\n');
+ $('org').textContent=window._org;$('savesum_btn').disabled=false;$('smsg').textContent='تم التلخيص. هو مقتطفات من النص وليس إعادة صياغة.';};
+async function saveItems(items){const d=$('dest').value;localStorage.setItem('smt_dest',d);
+ if(d==='local'){items.forEach((it,i)=>setTimeout(()=>dl(it.blob,it.name),i*600));$('smsg').textContent='تم الحفظ على هذا الجهاز (مجلد التنزيلات): '+items.map(i=>i.name).join('، ');return;}
+ const order=d==='auto'?Object.keys(NAMES).filter(linkedP):[d];
+ if(!order.length||(d!=='auto'&&!linkedP(d))){$('smsg').textContent=(d==='auto'?'لا توجد سحابة مربوطة':NAMES[d]+' غير مربوطة')+' بعد، فلم يُحفظ شيء في السحابة. اختر «هذا الجهاز» أو اربط السحابة أولاً.';return;}
+ const used=[];const failed=[];
+ for(const it of items){let ok=false;for(const p of order){try{await upload(p,tokenOf(p),it.name,it.blob);used.push(it.name+' ← '+NAMES[p]);ok=true;break;}catch(e){failed.push(NAMES[p]+': '+(e&&e.message||e));}}if(!ok){$('smsg').textContent='فشل حفظ '+it.name+' في كل السحابات المربوطة ('+failed.join('، ')+'). لم يُحفظ. جرّب «هذا الجهاز».';return;}}
+ $('smsg').textContent='تم الحفظ في السحابة: '+used.join('، ');}
+const textItems=(t,base)=>[{name:base+'.txt',blob:new Blob([t],{type:'text/plain;charset=utf-8'})},{name:base+'.pdf',blob:makePDF(t)}];
+$('savetxt_btn').onclick=()=>saveItems(textItems(fullDoc(),'recording-text'));
+$('savesum_btn').onclick=()=>saveItems(textItems(window._org,'recording-summary'));
+$('saveaud_btn').onclick=async()=>{if(!window._rid)return;const r=await get('rec',window._rid);saveItems([{name:'recording-'+window._rid+(r.mime.includes('mp4')?'.m4a':'.webm'),blob:await blobOf(window._rid)}]);};
+async function queueUpload(){} 
+try{await finishLink();const ch=JSON.parse(sessionStorage.getItem('smt_chain')||'[]');if(ch.length){sessionStorage.setItem('smt_chain',JSON.stringify(ch.slice(1)));await startLink(ch[0]);}}catch(e){}
+if(!localStorage.getItem('smt_seen')&&CLOUD_READY()){provUI();$('modal').style.display='flex';}
+storUI();await renderTotal();await renderList();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function chunks(t){
+  t=t.replace(/\r/g,'');
+  var parts=[],cur='';
+  t.split(/(?<=[.!؟?؛:\n])/u).forEach(function(p){
+    if((cur+p).length>260){if(cur)parts.push(cur);while(p.length>260){parts.push(p.slice(0,260));p=p.slice(260);}cur=p;}
+    else cur+=p;
+  });
+  if(cur.trim())parts.push(cur);
+  return parts.filter(function(x){return x.trim().length});
+}
+async function trGo(src){
+  var txt=(src==='sum'?($('org').textContent||''):($('sum').value||'')).trim();
+  if(!txt){$('trmsg').textContent='لا يوجد نص للترجمة بعد.';return}
+  var to=$('trLang').value;
+  $('trText').disabled=true;$('trSum').disabled=true;$('trmsg').textContent='جارٍ الترجمة…';$('trOut').value='';
+  try{
+    var ps=chunks(txt),done=[];
+    for(var i=0;i<ps.length;i+=20){
+      var r=await fetch('https://sota-helper.safwatbenali.workers.dev/tr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({to:to,texts:ps.slice(i,i+20)})});
+      var j=await r.json();
+      if(!j||!j.ok||!j.out){$('trmsg').textContent='تعذّرت الترجمة الآن — جرّب بعد قليل (حد يومي مجاني).';break}
+      j.out.forEach(function(t2,k){done[i+k]=t2||ps[i+k]});
+      $('trmsg').textContent='جارٍ الترجمة… '+Math.min(i+20,ps.length)+'/'+ps.length;
+    }
+    $('trOut').value=done.join('');
+    if(done.length===ps.length)$('trmsg').textContent='تمت الترجمة ('+ps.length+' جزءًا).';
+  }catch(e){$('trmsg').textContent='الترجمة تحتاج اتصالًا بالإنترنت.'}
+  $('trText').disabled=false;$('trSum').disabled=false;
+}
+$('trText').onclick=function(){trGo('text')};
+$('trSum').onclick=function(){trGo('sum')};
+})();
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+{
+ "name": "منصة سيفن تاتش",
+ "short_name": "منصة سيفن تاتش",
+ "description": "سيفن تاتش",
+ "start_url": "/apps/7tach/",
+ "display": "standalone",
+ "background_color": "#071426",
+ "theme_color": "#071426",
+ "lang": "ar",
+ "scope": "/apps/7tach/",
+ "id": "/apps/7tach/",
+ "icons": [
+  {
+   "src": "/apps/7tach/icons/7tach-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/7tach/icons/7tach-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/apps/7tach/icons/7tach-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/apps/7tach/icons/7tach-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة رابط التثبيت",
+   "url": "/share/?p=market",
+   "icons": [
+    {
+     "src": "/apps/7tach/icons/7tach-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

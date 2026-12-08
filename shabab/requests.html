@@ -1,0 +1,28 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Requests | Achieve Your Dream Establishment</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#000;color:#fff;font-family:"Noto Kufi Arabic",Tajawal,system-ui,sans-serif;padding-bottom:40px}
+header{padding:calc(env(safe-area-inset-top) + 14px) 14px 10px;background:linear-gradient(#020f0c,#06241f)}header a{color:#22d3ee;font-weight:800;text-decoration:none;font-size:15px}h1{font-size:22px;margin:8px 0 2px}h1 span{color:#22d3ee}.sub{color:#9fe8dc;font-size:14px}
+main{padding:12px;max-width:760px;margin:auto}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.tabs button{min-height:46px;padding:0 14px;border-radius:23px;border:1px solid #2fd0c0;background:#06241f;color:#fff;font:800 14px inherit;font-family:inherit}.tabs button.on{background:#22d3ee;color:#00201c}
+form{background:#0b1512;border:1px solid #1d3a35;border-radius:14px;padding:14px}.fit{font-size:13px;color:#cfe9e5;margin-bottom:10px}label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px;color:#9fe8dc}input,textarea{width:100%;min-height:46px;background:#000;color:#fff;border:1px solid #2a4a44;border-radius:10px;padding:10px;font:16px inherit;font-family:inherit}textarea{min-height:90px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.act button{min-height:48px;padding:0 18px;border-radius:24px;border:0;font:800 15px inherit;font-family:inherit;background:#22d3ee;color:#00201c}.act button.g{background:#06241f;color:#fff;border:1px solid #2fd0c0}
+.out{margin-top:14px;background:#06241f;border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;display:none}.priv{font-size:12px;color:#9fb0ad;margin-top:10px}h2{font-size:17px;margin:20px 0 8px;color:#5fd8cf}.it{background:#0b1512;border:1px solid #1d3a35;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;white-space:pre-wrap}</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><a href="/shabab/">&larr; Sadaa Tok</a><h1>Requests <span>· الطلبات</span></h1><div class="sub">Achieve Your Dream Establishment</div></header>
+<main><div class="tabs" id="tabs"></div><form id="f" autocomplete="off"></form><div class="priv">Requests stay on this device. Nothing is sent from this page. Copy or share the text yourself.</div><h2>Saved on this device</h2><div id="saved"></div></main>
+<script>
+(function(){var T=[
+{k:'incoming_request',l:'Incoming service request',a:'طلب خدمة وارد',fit:'A client asks for booth design, event or conference organization, 3D, AR/VR, photo, animation or film.',f:['Name','Phone or email','Service','City','Event date','Notes']},
+{k:'quote_request',l:'Quote request',a:'طلب عرض',fit:'A client asks for an offer for a defined event or booth.',f:['Service','Size or visitors','Date','City','Deliverables']},
+{k:'outgoing_request',l:'Outgoing request / proposal',a:'طلب صادر / مقترح',fit:'Send a proposal to a prospective client, or ask a supplier for printing, construction or hire.',f:['Recipient','Subject','Scope','Timeline']},
+{k:'reply',l:'Reply',a:'رد',fit:'Answer an incoming or quote request, kept in one thread.',f:['Thread','Message','Attachments (names)']},
+{k:'booking_visit',l:'Meeting / site visit',a:'اجتماع / زيارة موقع',fit:'Ask for a meeting or a venue visit.',f:['Date options','Place','Attendees']}];
+var cur=0,F=document.getElementById('f'),KEY='sadaa_requests_v1';
+function E(t,a,h){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e}
+function tabs(){var B=document.getElementById('tabs');B.textContent='';T.forEach(function(t,i){var b=E('button',{type:'button','class':i===cur?'on':''},t.l+' · '+t.a);b.onclick=function(){cur=i;tabs();form()};B.appendChild(b)})}
+function form(){var t=T[cur];F.textContent='';F.appendChild(E('div',{'class':'fit'},t.fit));t.f.forEach(function(n,i){F.appendChild(E('label',{'for':'x'+i},n));var big=/Notes|Message|Scope|Deliverables/.test(n);F.appendChild(E(big?'textarea':'input',{id:'x'+i,name:n}))});
+var a=E('div',{'class':'act'});var s=E('button',{type:'submit'},'Save here');var c=E('button',{type:'button','class':'g'},'Copy text');var sh=E('button',{type:'button','class':'g'},'Share');a.appendChild(s);a.appendChild(c);a.appendChild(sh);F.appendChild(a);F.appendChild(E('div',{'class':'out',id:'out'}));
+function txt(){var o=t.l+'\n';t.f.forEach(function(n,i){var v=document.getElementById('x'+i).value.trim();if(v)o+=n+': '+v+'\n'});return o.trim()}
+c.onclick=function(){var o=document.getElementById('out');o.style.display='block';o.textContent=txt();try{navigator.clipboard.writeText(txt()).then(function(){o.textContent='Copied.\n\n'+txt()})}catch(e){}};
+sh.onclick=function(){var x=txt();if(navigator.share)navigator.share({title:t.l,text:x}).catch(function(){});else c.onclick()};
+F.onsubmit=function(e){e.preventDefault();var L=[];try{L=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){}L.unshift({t:Date.now(),x:txt()});localStorage.setItem(KEY,JSON.stringify(L.slice(0,50)));var o=document.getElementById('out');o.style.display='block';o.textContent='Saved on this device.';saved()}}
+function saved(){var S=document.getElementById('saved');S.textContent='';var L=[];try{L=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){}if(!L.length)S.appendChild(E('div',{'class':'sub'},'Nothing saved yet.'));L.forEach(function(r){S.appendChild(E('div',{'class':'it'},new Date(r.t).toLocaleString()+'\n'+r.x))})}
+tabs();form();saved()})();
+</script></body></html>

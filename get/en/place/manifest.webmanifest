@@ -1,0 +1,47 @@
+{
+ "name": "Places",
+ "short_name": "Places",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/get/en/place/",
+ "start_url": "/place/",
+ "scope": "/place/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/en/place-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/place-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/place-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Share",
+   "short_name": "Share",
+   "description": "Share",
+   "url": "/place/share/?p=place",
+   "icons": [
+    {
+     "src": "/get/icons/place-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "name": "Radio",
+ "short_name": "Radio",
+ "lang": "en",
+ "dir": "ltr",
+ "id": "/get/en/radio/",
+ "start_url": "/radio/",
+ "scope": "/radio/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/en/radio-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/radio-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/en/radio-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Share",
+   "short_name": "Share",
+   "description": "Share",
+   "url": "/radio/share/?p=radio",
+   "icons": [
+    {
+     "src": "/get/icons/radio-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

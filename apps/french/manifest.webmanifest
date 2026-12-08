@@ -1,0 +1,52 @@
+{
+ "name": "Français by Seven Touch",
+ "short_name": "Français",
+ "description": "Apprenez le français facilement : enseignants certifiés, cours planifiés et services de traduction.",
+ "lang": "fr",
+ "dir": "ltr",
+ "id": "/apps/french/",
+ "start_url": "/apps/french/",
+ "scope": "/apps/french/",
+ "display": "standalone",
+ "background_color": "#0F1222",
+ "theme_color": "#4A30C4",
+ "icons": [
+  {
+   "src": "/apps/french/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/apps/french/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/apps/french/assets/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/apps/french/assets/icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Partager",
+   "short_name": "Partager",
+   "description": "Partager le lien d'installation",
+   "url": "/share/?p=french",
+   "icons": [
+    {
+     "src": "/apps/french/assets/icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

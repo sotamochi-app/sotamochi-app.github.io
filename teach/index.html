@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sotamochi 1 &amp; 2 | معلّما اللغات</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#04201f;--card:#0b3433;--card2:#0f4442;--ink:#f3fffd;--mut:#9fd3cc;--acc:#3fd6c0;--gold:#e8c46a;--bad:#ff8a80;--ok:#7be0a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 system-ui,Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:14px 14px 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 85%,transparent);z-index:5}
+.disc{font-size:12.5px;color:var(--mut);background:#0a2d2c;border:1px solid #1b5552;border-radius:10px;padding:6px 10px;margin-bottom:10px}
+.tabs{display:flex;gap:8px}
+.tbtn{flex:1;border:1px solid #1b5552;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 8px;font:inherit;cursor:pointer;text-align:center;min-height:56px}
+.tbtn b{display:block;font-size:16px}.tbtn span{font-size:12px;color:var(--mut)}
+.tbtn.on{background:var(--acc);color:#04201f;border-color:var(--acc)}.tbtn.on span{color:#04332e}
+main{padding:6px 14px 60px;max-width:760px;margin:0 auto}
+.bub{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.av{flex:0 0 38px;height:38px;border-radius:50%;background:var(--gold);color:#04201f;font-weight:800;display:flex;align-items:center;justify-content:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid #1b5552;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
+.chip.on{background:var(--acc);color:#04201f;border-color:var(--acc);font-weight:700}
+select{background:var(--card);color:var(--ink);border:1px solid #1b5552;border-radius:10px;padding:8px;font:inherit;min-height:40px;max-width:100%}
+label{font-size:13px;color:var(--mut)}
+.item{background:var(--card);border-radius:14px;padding:12px;margin:8px 0;display:flex;gap:10px;align-items:center}
+.item .tx{flex:1}
+.t{font-size:20px;font-weight:700}
+.g{font-size:14px;color:var(--mut)}
+.play{flex:0 0 46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#04201f;font-size:18px;cursor:pointer}
+.play:active{transform:scale(.94)}
+.q{background:var(--card2);border-radius:16px;padding:14px;margin:12px 0}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;border:1px solid #1b5552;background:var(--card);color:var(--ink);border-radius:12px;padding:12px;font:inherit;cursor:pointer;min-height:46px}
+.opt.ok{background:#14532d;border-color:var(--ok)}.opt.no{background:#5b1f1f;border-color:var(--bad)}
+.ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",system-ui,serif;direction:rtl}
+.ay{font-size:24px;line-height:2.1}
+.ay.cur{background:#0f4442;border-radius:12px}
+.num{flex:0 0 auto;font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;min-width:30px;text-align:center;padding:0 6px}
+.note{font-size:12.5px;color:var(--mut);margin-top:6px}
+a{color:var(--acc)}
+footer{padding:14px;font-size:12.5px;color:var(--mut);text-align:center;border-top:1px solid #12403e}
+.hide{display:none!important}
+.score{color:var(--gold);font-weight:700}
+</style>
+<style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body>
+<header>
+  <div class="disc" id="disc">دروس معدّة مسبقًا، تُقرأ بصوت المتصفح، ويديرها صاحب الفكرة.</div>
+  <div class="tabs">
+    <button class="tbtn on" id="tb1" data-t="1"><b>سوتاموتشي 1</b><span>معلّم الفرنسية</span></button>
+    <button class="tbtn" id="tb2" data-t="2"><b>سوتاموتشي 2</b><span>معلّم العربية</span></button>
+  </div>
+</header>
+<main>
+  <div class="bub"><div class="av" id="av">1</div><div id="hello"></div></div>
+  <div class="row" id="courses"></div>
+  <div class="row" id="opts">
+    <div><label for="ul">لغتي</label><br><select id="ul"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+    <div id="vwrap"><label for="vs" id="vlab">الصوت</label><br><select id="vs"></select></div>
+    <div id="rwrap"><label for="rt">السرعة</label><br><select id="rt"><option value="0.7">بطيئة</option><option value="0.9" selected>عادية</option><option value="1.1">سريعة</option></select></div>
+  </div>
+  <div id="vnote" class="note"></div>
+
+  <section id="lessonSec">
+    <div class="row" id="lessons"></div>
+    <div id="items"></div>
+    <div class="q" id="quiz"></div>
+  </section>
+
+  <section id="quranSec" class="hide">
+    <div class="row">
+      <div><label for="sura">السورة</label><br><select id="sura"></select></div>
+    </div>
+    <div class="row">
+      <button class="chip" id="playAll">▶ تشغيل السورة</button>
+      <button class="chip" id="stopAll">■ إيقاف</button>
+    </div>
+    <div id="ayat"></div>
+    <button class="chip hide" id="more">عرض المزيد</button>
+    <div class="note" id="qnote"></div>
+  </section>
+</main>
+<footer>
+  نص المصحف: <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل (tanzil.net)</a>، النص العثماني دون تعديل.
+  التلاوة: <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.
+</footer>
+<audio id="au" preload="none"></audio>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+/* [target, ar, fr, en] */
+var LES={
+fr:{code:'fr',tts:'fr',name:'الفرنسية',L:[
+ {n:'التحية',i:[["Bonjour","صباح الخير / مرحبًا","Bonjour","Hello / Good morning"],["Bonsoir","مساء الخير","Bonsoir","Good evening"],["Salut","مرحبًا (بين الأصدقاء)","Salut","Hi"],["Au revoir","إلى اللقاء","Au revoir","Goodbye"],["Merci","شكرًا","Merci","Thank you"],["S'il vous plaît","من فضلك","S'il vous plaît","Please"]]},
+ {n:'التعارف',i:[["Comment vous appelez-vous ?","ما اسمك؟","","What is your name?"],["Je m'appelle Sami.","اسمي سامي.","","My name is Sami."],["Enchanté.","تشرفت بمعرفتك.","","Nice to meet you."],["Comment allez-vous ?","كيف حالك؟","","How are you?"],["Je vais bien, merci.","أنا بخير، شكرًا.","","I am fine, thank you."],["Et vous ?","وأنت؟","","And you?"]]},
+ {n:'الأرقام من 1 إلى 10',i:[["un","واحد (1)","","one (1)"],["deux","اثنان (2)","","two (2)"],["trois","ثلاثة (3)","","three (3)"],["quatre","أربعة (4)","","four (4)"],["cinq","خمسة (5)","","five (5)"],["six","ستة (6)","","six (6)"],["sept","سبعة (7)","","seven (7)"],["huit","ثمانية (8)","","eight (8)"],["neuf","تسعة (9)","","nine (9)"],["dix","عشرة (10)","","ten (10)"]]},
+ {n:'عبارات مفيدة',i:[["Je ne comprends pas.","لا أفهم.","","I don't understand."],["Pouvez-vous répéter, s'il vous plaît ?","هل يمكنك أن تعيد من فضلك؟","","Can you repeat, please?"],["Parlez plus lentement, s'il vous plaît.","تكلّم أبطأ من فضلك.","","Please speak more slowly."],["Où sont les toilettes ?","أين دورة المياه؟","","Where is the restroom?"],["Je voudrais de l'eau.","أريد ماءً.","","I would like some water."],["Excusez-moi.","عفوًا / المعذرة.","","Excuse me."]]}
+]},
+en:{code:'en',tts:'en',name:'الإنجليزية',L:[
+ {n:'التحية',i:[["Hello","مرحبًا","Bonjour","Hello"],["Good morning","صباح الخير","Bonjour","Good morning"],["Good evening","مساء الخير","Bonsoir","Good evening"],["Goodbye","إلى اللقاء","Au revoir","Goodbye"],["Thank you","شكرًا","Merci","Thank you"],["Please","من فضلك","S'il vous plaît","Please"]]},
+ {n:'التعارف',i:[["What is your name?","ما اسمك؟","Comment vous appelez-vous ?",""],["My name is Sami.","اسمي سامي.","Je m'appelle Sami.",""],["Nice to meet you.","تشرفت بمعرفتك.","Enchanté.",""],["How are you?","كيف حالك؟","Comment allez-vous ?",""],["I am fine, thank you.","أنا بخير، شكرًا.","Je vais bien, merci.",""],["And you?","وأنت؟","Et vous ?",""]]},
+ {n:'الأرقام من 1 إلى 10',i:[["one","واحد (1)","un",""],["two","اثنان (2)","deux",""],["three","ثلاثة (3)","trois",""],["four","أربعة (4)","quatre",""],["five","خمسة (5)","cinq",""],["six","ستة (6)","six",""],["seven","سبعة (7)","sept",""],["eight","ثمانية (8)","huit",""],["nine","تسعة (9)","neuf",""],["ten","عشرة (10)","dix",""]]},
+ {n:'عبارات مفيدة',i:[["I don't understand.","لا أفهم.","Je ne comprends pas.",""],["Could you repeat that, please?","هل يمكنك أن تعيد من فضلك؟","Pouvez-vous répéter, s'il vous plaît ?",""],["Please speak more slowly.","تكلّم أبطأ من فضلك.","Parlez plus lentement, s'il vous plaît.",""],["Where is the restroom?","أين دورة المياه؟","Où sont les toilettes ?",""],["I would like some water.","أريد ماءً.","Je voudrais de l'eau.",""],["Excuse me.","عفوًا / المعذرة.","Excusez-moi.",""]]}
+]},
+ar:{code:'ar',tts:'ar',name:'العربية',L:[
+ {n:'التحية',i:[["السلام عليكم","","Que la paix soit sur vous","Peace be upon you"],["وعليكم السلام","","Et sur vous la paix","And peace be upon you"],["صباح الخير","","Bonjour","Good morning"],["مساء الخير","","Bonsoir","Good evening"],["شكرًا","","Merci","Thank you"],["من فضلك","","S'il vous plaît","Please"]]},
+ {n:'التعارف',i:[["ما اسمك؟","","Comment vous appelez-vous ?","What is your name?"],["اسمي سامي.","","Je m'appelle Sami.","My name is Sami."],["تشرفت بمعرفتك.","","Enchanté.","Nice to meet you."],["كيف حالك؟","","Comment allez-vous ?","How are you?"],["أنا بخير، الحمد لله.","","Je vais bien, Dieu merci.","I am fine, praise be to God."],["وأنت؟","","Et vous ?","And you?"]]},
+ {n:'الأرقام من 1 إلى 10',i:[["واحد","","un (1)","one (1)"],["اثنان","","deux (2)","two (2)"],["ثلاثة","","trois (3)","three (3)"],["أربعة","","quatre (4)","four (4)"],["خمسة","","cinq (5)","five (5)"],["ستة","","six (6)","six (6)"],["سبعة","","sept (7)","seven (7)"],["ثمانية","","huit (8)","eight (8)"],["تسعة","","neuf (9)","nine (9)"],["عشرة","","dix (10)","ten (10)"]]},
+ {n:'عبارات مفيدة',i:[["لا أفهم.","","Je ne comprends pas.","I don't understand."],["هل يمكنك أن تعيد من فضلك؟","","Pouvez-vous répéter, s'il vous plaît ?","Could you repeat that, please?"],["تكلّم ببطء من فضلك.","","Parlez lentement, s'il vous plaît.","Please speak slowly."],["أين دورة المياه؟","","Où sont les toilettes ?","Where is the restroom?"],["أريد ماءً.","","Je voudrais de l'eau.","I would like some water."],["المعذرة.","","Excusez-moi.","Excuse me."]]}
+]}
+};
+var RECS=[["Alafasy_128kbps","مشاري العفاسي"],["Husary_128kbps","محمود خليل الحصري"],["Abdul_Basit_Murattal_192kbps","عبد الباسط عبد الصمد (مرتل)"],["MaherAlMuaiqly128kbps","ماهر المعيقلي"],["Minshawy_Murattal_128kbps","محمد صديق المنشاوي (مرتل)"]];
+var S={t:1,c:'fr',l:0,ul:'ar',rate:.9,vi:0,q:null};
+var KEY='smt_teach_v1';
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');if(sv.ul)S.ul=sv.ul}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ul:S.ul}))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---- speech ---- */
+var VOICES=[];
+function loadVoices(){
+  var all=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  var code=S.c==='quran'?'ar':LES[S.c].tts;
+  VOICES=all.filter(function(v){return String(v.lang).toLowerCase().indexOf(code)===0}).slice(0,5);
+  renderVoices();
+}
+function renderVoices(){
+  var vs=$('vs');vs.innerHTML='';
+  if(S.c==='quran'){
+    RECS.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent='صوت '+(i+1)+': '+r[1];vs.appendChild(o)});
+    $('vlab').textContent='القارئ';$('rwrap').classList.add('hide');$('vnote').textContent='';
+    vs.selectedIndex=Math.min(S.vi,RECS.length-1);return;
+  }
+  $('vlab').textContent='الصوت';$('rwrap').classList.remove('hide');
+  if(!VOICES.length){var o=document.createElement('option');o.textContent='لا يوجد صوت';vs.appendChild(o);
+    $('vnote').textContent='متصفحك لا يحمل صوتًا لهذه اللغة. جرّب Chrome أو Safari أو Edge، أو ثبّت صوت اللغة من إعدادات الجهاز.';return}
+  VOICES.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent='صوت '+(i+1)+' ('+v.lang+')';vs.appendChild(o)});
+  vs.selectedIndex=Math.min(S.vi,VOICES.length-1);
+  $('vnote').textContent=VOICES.length<5?'عدد الأصوات المتاحة في هذا المتصفح: '+VOICES.length+'.':'';
+}
+function say(text){
+  if(!window.speechSynthesis||!VOICES.length){$('vnote').textContent='لا يمكن التشغيل: لا يوجد صوت لهذه اللغة في هذا المتصفح.';return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);var v=VOICES[Math.min(S.vi,VOICES.length-1)];
+  u.voice=v;u.lang=v.lang;u.rate=S.rate;speechSynthesis.speak(u);
+}
+/* ---- teachers ---- */
+function setTeacher(t,keep){
+  S.t=t;$('tb1').classList.toggle('on',t===1);$('tb2').classList.toggle('on',t===2);$('av').textContent=t;
+  buildCourses();
+  if(!keep){setCourse(t===1?'fr':'ar')}
+  $('hello').textContent=t===1?'مرحبًا، أنا سوتاموتشي 1، معلّمك للفرنسية. اختر درسًا وسأسمعك العبارة ثم نختبر معًا.':'مرحبًا، أنا سوتاموتشي 2، معلّمك للعربية. اختر درسًا.';
+}
+function buildCourses(){
+  var cs=[['fr','الفرنسية'],['ar','العربية']];
+  var h='';cs.forEach(function(c){h+='<button class="chip'+(S.c===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>'});
+  $('courses').innerHTML=h;
+}
+function setCourse(c){
+  if(c==='quran')c='ar';S.c=c;S.l=0;S.vi=0;S.q=null;buildCourses();
+  var q=c==='quran';$('lessonSec').classList.toggle('hide',q);$('quranSec').classList.toggle('hide',!q);
+  $('opts').querySelector('div').classList.toggle('hide',q);
+  try{speechSynthesis.cancel()}catch(e){}stopAll();
+  if(q){renderVoices();initQuran()}else{loadVoices();renderLessons()}
+}
+/* ---- lessons ---- */
+function gloss(it){var u=S.ul;if(u===LES[S.c].code)u='en';if(u==='ar'&&S.c==='ar')u='fr';return it[u==='ar'?1:u==='fr'?2:3]||''}
+function glossOther(it){
+  var tgt=LES[S.c].code,arr=[];
+  [['ar',1],['fr',2],['en',3]].forEach(function(p){if(p[0]!==tgt&&it[p[1]])arr.push(it[p[1]])});return arr}
+function renderLessons(){
+  var C=LES[S.c],h='';
+  C.L.forEach(function(L,i){h+='<button class="chip'+(S.l===i?' on':'')+'" data-l="'+i+'">'+esc(L.n)+'</button>'});
+  $('lessons').innerHTML=h;
+  var L=C.L[S.l],ih='';var isAr=S.c==='ar';
+  L.i.forEach(function(it,k){
+    ih+='<div class="item"><button class="play" data-k="'+k+'" aria-label="تشغيل">▶</button><div class="tx"><div class="t'+(isAr?' ar':'')+'" dir="'+(isAr?'rtl':'ltr')+'">'+esc(it[0])+'</div><div class="g">'+esc(gloss(it))+'</div></div></div>';
+  });
+  $('items').innerHTML=ih;startQuiz();
+}
+function startQuiz(){
+  var L=LES[S.c].L[S.l];S.q={i:0,sc:0,ord:L.i.map(function(_,k){return k}).sort(function(){return Math.random()-.5}),done:false};renderQ();
+}
+function renderQ(){
+  var L=LES[S.c].L[S.l],q=S.q,box=$('quiz');
+  if(q.i>=q.ord.length){box.innerHTML='<div>انتهى الاختبار. نتيجتك: <span class="score">'+q.sc+' من '+q.ord.length+'</span></div><div class="row"><button class="chip" id="again">أعد الاختبار</button></div>';return}
+  var it=L.i[q.ord[q.i]],isAr=S.c==='ar';
+  var right=gloss(it),pool=L.i.filter(function(x){return gloss(x)&&gloss(x)!==right}).map(gloss).sort(function(){return Math.random()-.5}).slice(0,3);
+  var opts=pool.concat([right]).sort(function(){return Math.random()-.5});
+  var h='<div class="g">سؤال '+(q.i+1)+' من '+q.ord.length+'</div><div class="t'+(isAr?' ar':'')+'" dir="'+(isAr?'rtl':'ltr')+'" style="margin:6px 0">'+esc(it[0])+'</div><button class="chip" id="qplay">▶ اسمع</button>';
+  opts.forEach(function(o){h+='<button class="opt" data-o="'+esc(o)+'" data-r="'+(o===right?1:0)+'">'+esc(o)+'</button>'});
+  box.innerHTML=h;
+}
+/* ---- quran ---- */
+var QD=null,QS=1,SHOWN=0,PLAYING=false,CUR=-1;
+function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+function aurl(s,a){return 'https://everyayah.com/data/'+RECS[Math.min(S.vi,RECS.length-1)][0]+'/'+pad(s,3)+pad(a,3)+'.mp3'}
+function initQuran(){
+  if(QD){buildSura();return}
+  $('qnote').textContent='جارٍ تحميل نص المصحف...';
+  fetch('quran.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){QD=d;$('qnote').textContent='';buildSura()}).catch(function(){$('qnote').textContent='تعذّر تحميل نص المصحف. أعد المحاولة لاحقًا.'});
+}
+function buildSura(){
+  var sel=$('sura');if(!sel.options.length){QD.s.forEach(function(s,i){var o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+'. '+s[0];sel.appendChild(o)})}
+  sel.value=QS;renderAyat(true);
+}
+function renderAyat(reset){
+  var v=QD.v[QS-1],box=$('ayat');
+  if(reset){box.innerHTML='';SHOWN=0;stopAll();
+    if(QS!==1&&QS!==9)box.insertAdjacentHTML('beforeend','<div class="item" data-b="1"><button class="play" data-s="1" data-a="1" aria-label="تشغيل">▶</button><div class="tx t ar ay" dir="rtl">'+esc(QD.bism)+'</div></div>')}
+  var n=Math.min(SHOWN+40,v.length),h='';
+  for(var i=SHOWN;i<n;i++)h+='<div class="item" id="ay'+(i+1)+'"><button class="play" data-s="'+QS+'" data-a="'+(i+1)+'" aria-label="تشغيل">▶</button><div class="tx t ar ay" dir="rtl">'+esc(v[i])+' <span class="num">'+(i+1)+'</span></div></div>';
+  box.insertAdjacentHTML('beforeend',h);SHOWN=n;$('more').classList.toggle('hide',SHOWN>=v.length);
+}
+var au=$('au');
+function playAyah(s,a,cb){au.onended=cb||null;au.onerror=function(){$('qnote').textContent='تعذّر تشغيل التلاوة الآن. تحقق من الاتصال.'};au.src=aurl(s,a);var p=au.play();if(p&&p.catch)p.catch(function(){$('qnote').textContent='تعذّر تشغيل التلاوة الآن. تحقق من الاتصال.'})}
+function stopAll(){PLAYING=false;try{au.pause()}catch(e){}CUR=-1;[].forEach.call(document.querySelectorAll('.ay.cur'),function(e){e.classList.remove('cur')})}
+function playSura(i){
+  var v=QD.v[QS-1];if(!PLAYING||i>=v.length){stopAll();return}
+  while(i>=SHOWN){renderAyat(false)}
+  [].forEach.call(document.querySelectorAll('.item.cur'),function(e){e.classList.remove('cur')});
+  var el=$('ay'+(i+1));if(el){el.classList.add('cur');el.scrollIntoView({block:'center',behavior:'smooth'})}
+  playAyah(QS,i+1,function(){playSura(i+1)});
+}
+/* ---- events ---- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.t){setTeacher(+t.dataset.t);return}
+  if(t.dataset.c){setCourse(t.dataset.c);return}
+  if(t.dataset.l!==undefined){S.l=+t.dataset.l;renderLessons();return}
+  if(t.classList.contains('play')&&t.dataset.k!==undefined){var it=LES[S.c].L[S.l].i[+t.dataset.k];say(it[0]);return}
+  if(t.classList.contains('play')&&t.dataset.s){PLAYING=false;playAyah(+t.dataset.s,+t.dataset.a);return}
+  if(t.id==='qplay'){var L=LES[S.c].L[S.l];say(L.i[S.q.ord[S.q.i]][0]);return}
+  if(t.id==='again'){startQuiz();return}
+  if(t.classList.contains('opt')&&!S.q.done){S.q.done=true;var ok=t.dataset.r==='1';t.classList.add(ok?'ok':'no');if(ok)S.q.sc++;
+    else{[].forEach.call(document.querySelectorAll('.opt'),function(o){if(o.dataset.r==='1')o.classList.add('ok')})}
+    setTimeout(function(){S.q.i++;S.q.done=false;renderQ()},1100);return}
+  if(t.id==='playAll'){PLAYING=true;playSura(0);return}
+  if(t.id==='stopAll'){stopAll();return}
+  if(t.id==='more'){renderAyat(false);return}
+});
+$('ul').value=S.ul;
+$('ul').onchange=function(){S.ul=this.value;save();if(S.c!=='quran')renderLessons()};
+$('vs').onchange=function(){S.vi=+this.value;if(S.c==='quran')stopAll()};
+$('rt').onchange=function(){S.rate=+this.value};
+$('sura').onchange=function(){QS=+this.value;renderAyat(true)};
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=function(){if(S.c!=='quran')loadVoices()}}
+setTeacher(1);
+window.__teach={S:S,LES:LES};
+})();
+</script>
+<script src="/smt-label.js?v=1" defer></script></body>
+</html>

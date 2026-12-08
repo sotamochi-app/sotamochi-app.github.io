@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="sota-build" content="b142b2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sotamochi</title>
+<style>
+:root{--teal:#0f6b74;--gold:#e8b93c;--ink:#eaf6f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#0d4048,#04181c 75%);color:var(--ink);min-height:100vh;padding:18px 14px 40px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:21px;text-align:center;margin:8px 0 2px}
+h1 b{color:var(--gold)}
+.sub{text-align:center;opacity:.8;font-size:13px;margin-bottom:16px}
+.card{background:#0b323acc;border:1px solid #1f6f78;border-radius:18px;padding:16px;margin-bottom:14px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:12px 26px;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.btn.ghost{background:#12414b;border:1px solid #2a7d86;font-size:14px;padding:9px 16px;font-weight:700}
+.sessRow{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #1f6f78;border-radius:14px;margin-bottom:8px;background:#0a2b31}
+.sessRow .n{font-size:18px;font-weight:800;color:var(--gold);min-width:30px;text-align:center}
+.sessRow .t{flex:1;font-weight:700;font-size:15px}
+.sessRow .d{font-size:11px;opacity:.6;display:block;font-weight:400}
+.locked{opacity:.45}
+.bar{height:10px;background:#08262c;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd76a);border-radius:6px;transition:width .4s}
+.stepTitle{font-size:19px;font-weight:800;color:var(--gold);margin-bottom:10px}
+.teach p{font-size:16px;line-height:2;margin-bottom:10px}
+.bigRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.word{background:#08262c;border:2px solid #2a7d86;border-radius:16px;padding:12px 16px;text-align:center;cursor:pointer;min-width:120px}
+.word{padding:10px 10px 12px;min-width:132px;position:relative}.word .wi{width:112px;height:112px;object-fit:contain;border-radius:12px;background:#fff;display:block;margin:0 auto 8px;cursor:zoom-in}
+.word .wsay{background:#12414b;border:1px solid #2a7d86;color:#fff;border-radius:10px;margin-top:6px;padding:4px 14px;font-size:16px;cursor:pointer;min-height:36px}
+.vw{position:fixed;inset:0;background:#000a;z-index:99;display:flex;align-items:center;justify-content:center;padding:14px}.vwChip{display:none}
+.vwWin{background:#0b323a;border:2px solid #2a7d86;border-radius:14px;width:min(92vw,560px);max-height:92vh;overflow:auto;box-shadow:0 10px 40px #000a;direction:ltr}
+.vw.max{padding:0}.vw.max .vwWin{width:100vw;height:100vh;max-height:none;border-radius:0}
+.vwBar{display:flex;align-items:center;gap:6px;background:#12414b;padding:6px 8px;position:sticky;top:0}.vwT{flex:1;text-align:center;font-weight:800;direction:ltr}
+.vwb{min-width:44px;min-height:44px;border-radius:10px;border:0;background:#1d5a66;color:#fff;font-size:20px;cursor:pointer}.vwb.x{background:#d11a2a}
+.vwBody{padding:16px;text-align:center}.vwBody img{width:100%;max-width:min(80vw,420px);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px}.vw.max .vwBody img{max-width:min(70vh,80vw)}
+.vwW{font-size:clamp(44px,12vw,92px);font-weight:900;direction:ltr;margin:8px 0 0}.vwM{font-size:clamp(24px,6vw,40px);margin-bottom:10px}
+.vw.min{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-start}.vw.min .vwWin{display:none}.vw.min .vwChip{display:flex;pointer-events:auto;align-items:center;gap:8px;background:#0b323a;border:2px solid #2a7d86;border-radius:14px;padding:6px 12px;font-weight:800;cursor:pointer;margin:0 0 10px 0;box-shadow:0 4px 16px #0008}.vw.min .vwChip img{width:40px;height:40px;background:#fff;border-radius:8px;object-fit:contain}
+#winbar{display:flex;gap:6px;align-items:center;position:sticky;top:0;z-index:50;background:#0b323af0;border:1px solid #2a7d86;border-radius:12px;padding:6px;margin-bottom:10px;direction:ltr}
+#winbar .wb{min-width:46px;min-height:46px;border-radius:10px;border:0;background:#1d5a66;color:#fff;font-size:20px;font-weight:800;cursor:pointer}#winbar .wbc{background:#d11a2a}#winbar .wbs{flex:1}#winbar .wbz{color:#eaf6f7;font-size:13px;min-width:44px;text-align:center}
+.wrap.wmax{max-width:100%!important;width:100%!important}.wrap.wmin>*:not(#winbar){display:none!important}
+@media(min-width:900px){.wrap:not(.wmax):not(.wmin){resize:horizontal;overflow:auto;min-width:360px;max-width:96vw;width:min(640px,96vw)}}
+.word:active{border-color:var(--gold)}
+.word .w{font-size:21px;font-weight:800;display:block;direction:ltr}
+.word .m{font-size:14px;opacity:.85;display:block;margin-top:2px}
+.gram{font-size:15px;line-height:2.1;background:#08262c;border-radius:12px;padding:10px 14px;margin:8px 0;direction:ltr;text-align:left;cursor:pointer}
+.gram b{color:var(--gold)}
+.gramAr{font-size:14px;line-height:1.9;opacity:.9;margin:4px 0 10px}
+.opt{display:block;width:100%;text-align:center;background:#08262c;border:2px solid #2a7d86;color:#fff;border-radius:14px;padding:13px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;margin:8px 0}
+.opt.ok{border-color:#2fae5f;background:#0d3d2a}
+.opt.no{border-color:#c0492f;background:#3d1414}
+.fb{min-height:26px;text-align:center;font-weight:700;margin:4px 0}
+.rowBtns{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.scoreBig{text-align:center;font-size:44px;font-weight:800;color:var(--gold)}
+.credit{text-align:center;font-size:11px;opacity:.5;margin-top:18px}
+.qEn{direction:ltr;text-align:center}
+.ayah{display:flex;align-items:center;gap:10px;background:#08262c;border-radius:12px;padding:10px 14px;margin:6px 0}
+.ayah .atx{flex:1;text-align:right;font-size:21px;line-height:2.2}
+.backLink{display:inline-block;margin-bottom:10px;color:var(--gold);text-decoration:none;font-size:14px}
+.unitHead{font-size:13px;font-weight:800;color:var(--gold);opacity:.9;margin:14px 0 6px}
+</style>
+<script src="/assets/sota-updater.js" defer></script><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body>
+<div class="wrap">
+  <a class='backLink' href='/teach-courses/'>‹ كل المناهج</a>
+  <h1 id="tTitle"></h1>
+  <div class="sub" id="tSub"></div>
+  <div id="app"></div>
+  <div class="credit">Sotamochi · مناهج تعليمية مجانية</div>
+</div>
+<script src="engine.js"></script>
+<script>
+var tid=new URLSearchParams(location.search).get('track')||'en3t1';
+var QB=/^quran/i.test(tid);/*QURAN-HIDE 2026-12-06: audio licence unverified*/
+var s=document.createElement('script');s.src='tracks/'+tid+'.js';
+s.onload=function(){if(!window.TRACK_DEFER)SM_START()};
+s.onerror=function(){document.getElementById('app').innerHTML='<div class="card"><p>هذا المنهج غير متوفر في هذه الحزمة.</p></div>'};
+if(QB)s.onerror();else document.body.appendChild(s);
+</script>
+<script src="/smt-label.js?v=1" defer></script></body>
+</html>

@@ -1,0 +1,103 @@
+{
+ "schema_version": 1,
+ "description": "News items about competitors, public sources only. Platform renders items newest first.",
+ "item_fields": {
+  "id": "string, stable",
+  "date": "YYYY-MM-DD of the post or page",
+  "competitor_id": "id from competitor-analysis.json",
+  "title": "short text",
+  "summary": "1-2 sentences, own words",
+  "source_url": "public link",
+  "found_on": "YYYY-MM-DD when we saw it",
+  "type": "post | project | client | hire | other"
+ },
+ "tracked_sources": [
+  {
+   "competitor_id": "edge-designs",
+   "urls": [
+    "https://edgesa.net/",
+    "https://linkedin.com/company/edge-designs-sa"
+   ]
+  },
+  {
+   "competitor_id": "aml",
+   "urls": [
+    "https://aml.com.sa/"
+   ]
+  },
+  {
+   "competitor_id": "masaahaat",
+   "urls": [
+    "https://masaahaat.com/"
+   ]
+  },
+  {
+   "competitor_id": "er-event",
+   "urls": [
+    "https://erevent.sa/"
+   ]
+  },
+  {
+   "competitor_id": "eventa",
+   "urls": [
+    "https://eventa.com.sa/"
+   ]
+  },
+  {
+   "competitor_id": "events-window",
+   "urls": [
+    "https://eventswindow.com/"
+   ]
+  },
+  {
+   "competitor_id": "go-expo",
+   "urls": [
+    "https://goexpo-sa.com/"
+   ]
+  },
+  {
+   "competitor_id": "the-touch",
+   "urls": [
+    "https://thetouch.sa/"
+   ]
+  },
+  {
+   "competitor_id": "awj",
+   "urls": [
+    "https://awjevent.com/en/"
+   ]
+  },
+  {
+   "competitor_id": "nahtam",
+   "urls": [
+    "https://nahtamsa.com/"
+   ]
+  },
+  {
+   "competitor_id": "zcubes",
+   "urls": [
+    "https://www.zcubes.sa/service"
+   ]
+  },
+  {
+   "competitor_id": "proda",
+   "urls": [
+    "https://proda-sa.com/"
+   ]
+  },
+  {
+   "competitor_id": "anmo",
+   "urls": [
+    "https://anmo.com.sa/"
+   ]
+  },
+  {
+   "competitor_id": "achieve-your-dream",
+   "urls": [
+    "https://linkedin.com/company/achieveydream"
+   ]
+  }
+ ],
+ "items": [],
+ "last_run": null
+}

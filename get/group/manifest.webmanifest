@@ -1,0 +1,47 @@
+{
+ "name": "المجموعة",
+ "short_name": "المجموعة",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "/get/group/",
+ "start_url": "/group/",
+ "scope": "/group/",
+ "display": "standalone",
+ "background_color": "#070b24",
+ "theme_color": "#070b24",
+ "icons": [
+  {
+   "src": "/get/icons/group-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/group-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/get/icons/group-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "مشاركة",
+   "short_name": "مشاركة",
+   "description": "مشاركة",
+   "url": "/group/share/?p=group",
+   "icons": [
+    {
+     "src": "/get/icons/group-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="sota-build" content="b142b2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المناهج التعليمية | Sotamochi</title>
+<style>
+:root{--teal:#0f6b74;--gold:#e8b93c;--ink:#eaf6f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#0d4048,#04181c 75%);color:var(--ink);min-height:100vh;padding:18px 14px 40px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:24px;text-align:center;margin:8px 0 2px}
+h1 b{color:var(--gold)}
+.sub{text-align:center;opacity:.8;font-size:13px;margin-bottom:18px}
+.track{display:block;text-decoration:none;color:inherit;background:#0b323acc;border:1px solid #1f6f78;border-radius:18px;padding:18px;margin-bottom:14px}
+.track:active{border-color:var(--gold)}
+.track .tt{font-size:19px;font-weight:800;margin-bottom:4px}
+.track .ts{font-size:13px;opacity:.8;line-height:1.8}
+.track .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;opacity:.75}
+.bar{height:8px;background:#08262c;border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffd76a);border-radius:6px}
+.credit{text-align:center;font-size:11px;opacity:.5;margin-top:18px}
+</style>
+<script src="/assets/sota-updater.js" defer></script><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body>
+<div class="wrap">
+  <h1>المناهج التعليمية <b>·</b> Sotamochi</h1>
+  <div class="sub">اختر منهجًا وابدأ جلسة وراء جلسة · تقدمك محفوظ على جهازك فقط · مجانًا</div>
+  <div id="list"></div>
+  <div class="credit">Sotamochi · مناهج تعليمية مجانية</div>
+</div>
+<script>
+"use strict";
+const TRACKS=[
+ {id:"en11t1",title:"إنجليزي الصف الأول الثانوي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد ومهارات كتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en10t1",title:"إنجليزي الصف الثاني الثانوي · الترم الأول",sub:"٥ وحدات كاملة: كلمات وقواعد ومهارات كتابة · نطق إنجليزي وشرح عربي",count:20},
+ {id:"en12t1",title:"إنجليزي الصف الثالث الثانوي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وتعبيرات وقواعد · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en7t1",title:"إنجليزي الصف الأول الإعدادي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en8t1",title:"إنجليزي الصف الثاني الإعدادي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en3t1",title:"إنجليزي الصف الثالث الإعدادي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وقراءة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en6t1",title:"إنجليزي الصف السادس الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وقصة وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en5t1",title:"إنجليزي الصف الخامس الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وقصة وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en4t1",title:"إنجليزي الصف الرابع الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وقصة وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en3pt1",title:"إنجليزي الصف الثالث الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وقواعد وقصة وكتابة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en2pt1",title:"إنجليزي الصف الثاني الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وجمل وأرقام · نطق إنجليزي وشرح عربي",count:24},
+ {id:"en1pt1",title:"إنجليزي الصف الأول الابتدائي · الترم الأول",sub:"٦ وحدات كاملة: كلمات وجمل بسيطة · نطق إنجليزي وشرح عربي",count:24},
+ {id:"ar1",title:"تأسيس العربية · الحروف والقراءة",sub:"الحروف الهجائية وأشكالها والحركات والمد وقراءة كلمات وجمل · نطق صوتي",count:16},
+ {id:"fr1",title:"الفرنسية من الصفر · المستوى ١",sub:"حروف وتحيات وأرقام وأيام وعائلة وألوان وأهم فعلين · نطق فرنسي وشرح عربي",count:10}
+];
+let h="";
+TRACKS.forEach(t=>{
+ let done=0;
+ try{const pr=JSON.parse(localStorage.getItem("sm-track-"+t.id)||"{}");done=Object.keys(pr).filter(k=>pr[k]&&pr[k].done).length}catch(_){}
+ const pc=Math.round(done/t.count*100);
+ h+='<a class="track" href="app.html?track='+t.id+'"><div class="tt">'+t.title+'</div><div class="ts">'+t.sub+'</div>'+
+   '<div class="meta"><span>'+t.count+' جلسة</span><span>'+(done?("أنجزت "+done+" من "+t.count):"لم تبدأ بعد")+'</span></div>'+
+   '<div class="bar"><i style="width:'+pc+'%"></i></div></a>'});
+document.getElementById("list").innerHTML=h;
+</script>
+<script src="/smt-label.js?v=1" defer></script></body>
+</html>

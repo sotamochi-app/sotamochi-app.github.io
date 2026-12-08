@@ -1,0 +1,73 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="/smt-links.js"></script><link rel="manifest" href="/manifest.webmanifest"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المكان: مجتمع الشركاء والعملاء</title><meta name="description" content="مجتمع: فيديوهات قصيرة وبث مباشر وملفات تعريف للشركاء والأعضاء.">
+<link rel="canonical" href="https://sotamochi-app.github.io/place/">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#0b2a30;color:#e9f5f6}
+header{position:sticky;top:0;z-index:5;background:#0e5a68;padding:10px 12px;display:flex;align-items:center;justify-content:space-between}
+header b{font-size:18px}nav{display:flex;gap:6px;background:#0b3c46;padding:6px;position:sticky;top:48px;z-index:5}
+nav button{flex:1;border:0;border-radius:10px;padding:10px 4px;font:600 15px inherit;background:#12505c;color:#fff}nav button.on{background:#27ae60}
+main{max-width:520px;margin:auto;padding:8px}.card{background:#fff;color:#14323a;border-radius:14px;padding:12px;margin:10px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;margin:6px 0;font:700 16px system-ui,Tahoma,sans-serif;background:#0e5a68;color:#fff;text-align:center;text-decoration:none}.btn.g{background:#27ae60}.btn.r{background:#c0392b}.btn.s{background:#6c3fc5}
+input,textarea,select{width:100%;padding:10px;margin:4px 0;border:1px solid #ccc;border-radius:10px;font:16px inherit}
+.vid{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:12px 0;scroll-snap-align:start}.vid iframe,.vid video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;border:0;background:#000}
+.meta{padding:8px 10px;background:#12303a;font-size:14px}.badge{display:inline-block;background:#f1c40f;color:#222;border-radius:8px;padding:1px 8px;font-size:12px;margin-inline-start:6px}
+.ai{display:inline-block;background:#f1c40f;color:#222;border-radius:8px;padding:2px 8px;font-size:13px}.m{font-size:13px;opacity:.8}#msg{color:#c0392b;min-height:20px;font-size:14px}
+#chat div{padding:4px 0;border-bottom:1px solid #eee;font-size:14px}.hid{display:none}
+</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<header><b>🌐 المكان</b><span id="who" class="m"></span></header>
+<nav id="nav"><button data-t="feed" class="on">🎬 فيديو</button><button data-t="live">🔴 مباشر</button><button data-t="part">🤝 شركاء</button><button data-t="me">👤 أنا</button></nav>
+<main>
+<section id="t-feed"><div id="feed"></div><div class="card"><b>شارك فيديو</b><div class="m">أرسل رابط فيديو من فيديوهات قصيرة أو يوتيوب أو سناب. يظهر بعد مراجعة الإدارة.</div>
+<input id="vu" placeholder="https://..." inputmode="url"><input id="vt" maxlength="100" placeholder="عنوان قصير"><button class="btn g" id="vs" type="button">إرسال للمراجعة</button><div id="vm" class="m"></div></div></section>
+<section id="t-live" class="hid"><div class="card"><b>🔴 البث المباشر</b> <span class="ai">المضيف ذكاء اصطناعي عند عدم وجود بث بشري</span>
+<div id="liveBox" style="margin-top:8px"></div><div class="m">إن لم يظهر بث الآن فالقناة غير مباشرة حالياً. تابعنا من الروابط:</div>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@babasharr">YouTube @babasharr</a><a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@7babashar">TikTok @7babashar</a><a class="btn" target="_blank" rel="noopener" href="https://www.snapchat.com/add/alharef55">Snapchat alharef55</a>
+<a class="btn s" href="/radio/">🎙️ إذاعة سوتاموتشي (ذكاء اصطناعي)</a></div>
+<div class="card"><b>💬 دردشة</b><div id="chat" style="max-height:240px;overflow:auto;margin:6px 0"></div><div id="chIn"><input id="ct" maxlength="300" placeholder="اكتب رسالة"><button class="btn" id="cs" type="button">إرسال</button></div><div id="cm" class="m"></div></div></section>
+<section id="t-part" class="hid"><div class="card"><b>الشركاء</b><div class="m">أفراد وشركات وخدمات مستقلة. الشريك يظهر بشارة «شريك» بعد موافقة الإدارة.</div><div id="plist">جارٍ التحميل...</div></div>
+<div class="card"><b>أريد أن أكون شريكاً</b><div class="m">تُعلن تفاصيل الرسوم قبل أي تحصيل.</div><button class="btn g" id="pr" type="button">أرسل طلب الشراكة</button><div id="pm" class="m"></div></div></section>
+<section id="t-me" class="hid"><div id="auth" class="card"><b>الدخول</b><button class="btn" id="gg" type="button">الدخول بحساب جوجل</button><input id="em" type="email" placeholder="البريد"><input id="pw" type="password" placeholder="كلمة السر (6 أحرف على الأقل)"><button class="btn g" id="li" type="button">دخول</button><button class="btn s" id="su" type="button">إنشاء حساب</button><div id="msg"></div></div>
+<div id="prof" class="card hid"><b>ملفي</b> <span id="rl" class="badge"></span><input id="pn" maxlength="30" placeholder="الاسم الظاهر (تختاره أنت)"><textarea id="pb" maxlength="160" rows="2" placeholder="نبذة قصيرة"></textarea><input id="pc" maxlength="2" placeholder="الدولة (رمزان مثل SA)"><input id="pz" maxlength="60" placeholder="اسم النشاط (للشركاء)"><input id="pl" maxlength="200" placeholder="رابط https:// (اختياري)"><button class="btn g" id="ps" type="button">حفظ</button><div id="pmm" class="m"></div><button class="btn" id="lo" type="button">خروج</button></div></section>
+</main>
+<script type="module">
+import {initializeApp} from "/fbshim/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut} from "/fbshim/firebase-auth.js";
+import {getFirestore,collection,query,where,orderBy,limit,getDocs,getDoc,doc,setDoc,addDoc,serverTimestamp,onSnapshot} from "/fbshim/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyC5jA1VOL9TjyMBGOatZKe7mg06LA_Z5rc",authDomain:"orbest-5c34a.web.app",projectId:"orbest-5c34a",appId:"1:71661559278:web:ae5469f87a4a7c37f642ff"});
+const auth=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let U=null,role='visitor',unsubChat=null;
+const QMSG='الخدمة مزدحمة الآن. حاول بعد قليل.';
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));['feed','live','part','me'].forEach(t=>$('t-'+t).classList.toggle('hid',t!==b.dataset.t));if(b.dataset.t==='live')startLive();if(b.dataset.t==='part')loadPart()});
+function embed(u){try{const x=new URL(u),h=x.hostname.replace(/^www\.|^m\./,'');let m;
+ if(/youtube\.com$/.test(h)){m=x.pathname.match(/\/(shorts|live)\/([\w-]{6,})/)||null;const id=m?m[2]:x.searchParams.get('v');if(id)return '<iframe loading="lazy" allowfullscreen allow="encrypted-media;picture-in-picture" src="https://www.youtube-nocookie.com/embed/'+esc(id)+'"></iframe>'}
+ if(h==='youtu.be'){const id=x.pathname.slice(1);if(id)return '<iframe loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+esc(id)+'"></iframe>'}
+ if(/tiktok\.com$/.test(h)){m=x.pathname.match(/\/video\/(\d+)/);if(m)return '<iframe loading="lazy" allowfullscreen allow="encrypted-media" src="https://www.tiktok.com/embed/v2/'+m[1]+'"></iframe>'}
+ }catch(e){}return null}
+function card(v){const e=v.url?embed(v.url):null;const body=v.src?'<video controls playsinline preload="none" poster="'+esc(v.poster||'')+'" src="'+esc(v.src)+'"></video>':(e||'<div style="padding:30px;text-align:center"><a class="btn g" target="_blank" rel="noopener" href="'+esc(v.url)+'">▶ شاهد الفيديو</a></div>');
+ return '<div class="vid">'+body+'<div class="meta"><b>'+esc(v.title)+'</b><br><span class="m">'+esc(v.name||v.by||'')+'</span>'+(v.id?' <button data-r="'+esc(v.id)+'" style="float:left;background:none;border:0;color:#f99">إبلاغ</button>':'')+'</div></div>'}
+async function loadFeed(){let h='';try{const j=await (await fetch('feed.json?x='+Date.now())).json();h+=j.items.map(card).join('');$('feed').innerHTML=h}catch(e){}
+ try{let a=null;try{const j=await (await fetch('https://sota-helper.safwatbenali.workers.dev/data/placeVideos')).json();if(j&&j.t)a=j.items}catch(e){}if(!a){const s=await Promise.race([getDocs(query(collection(db,'placeVideos'),where('status','==','ok'),limit(30))),new Promise((_,j)=>setTimeout(j,8000))]);a=s.docs.map(d=>({id:d.id,...d.data()}))}a.sort((x,y)=>((y.createdAt&&y.createdAt.seconds)||0)-((x.createdAt&&x.createdAt.seconds)||0));h+=a.map(card).join('')}catch(e){h+='<div class="m">'+QMSG+'</div>'}
+ $('feed').innerHTML=h||'<div class="m">لا توجد فيديوهات بعد.</div>'}
+$('feed').onclick=async e=>{const id=e.target.dataset&&e.target.dataset.r;if(!id)return;if(!U){alert('سجّل الدخول من «أنا» أولاً');return}try{await addDoc(collection(db,'placeReports'),{vid:id,uid:U.uid,createdAt:serverTimestamp()});e.target.textContent='تم الإبلاغ'}catch(x){alert('تعذر الإبلاغ الآن')}};
+$('vs').onclick=async()=>{const m=$('vm');if(!U){m.textContent='سجّل الدخول من «أنا» أولاً.';return}const u=$('vu').value.trim(),t=$('vt').value.trim();if(!/^https:\/\/([a-z0-9-]+\.)?(tiktok\.com|youtube\.com|youtu\.be|snapchat\.com)\//i.test(u)||t.length<3){m.textContent='الرابط يجب أن يكون من فيديوهات قصيرة أو يوتيوب أو سناب، والعنوان 3 أحرف على الأقل.';return}
+ try{await addDoc(collection(db,'placeVideos'),{uid:U.uid,name:($('pn').value||U.displayName||'عضو').slice(0,40),url:u,title:t.slice(0,100),status:'pending',createdAt:serverTimestamp()});$('vu').value='';$('vt').value='';m.textContent='وصل فيديوك. يظهر بعد موافقة الإدارة.'}catch(e){m.textContent='تعذر الإرسال. تأكد أنك مسجّل الدخول وأن الرابط صحيح.'}};
+function startLive(){if(!$('liveBox').firstChild)$('liveBox').innerHTML='<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" allowfullscreen allow="encrypted-media;picture-in-picture" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCKXSFD3rKAJEKkvjcHK2IVA"></iframe>';
+ if(unsubChat)return;try{unsubChat=onSnapshot(query(collection(db,'liveChat'),orderBy('createdAt','desc'),limit(30)),s=>{const a=s.docs.map(d=>d.data()).filter(d=>d.room==='place').reverse();$('chat').innerHTML=a.map(d=>'<div><b>'+esc(d.name||'عضو')+':</b> '+esc(d.text)+'</div>').join('')||'<div class="m">لا رسائل بعد.</div>';$('chat').scrollTop=1e9},()=>{$('cm').textContent=QMSG})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&unsubChat){unsubChat();unsubChat=null}else if(!document.hidden&&!$('t-live').classList.contains('hid'))startLive()});
+$('cs').onclick=async()=>{const m=$('cm');if(!U){m.textContent='سجّل الدخول من «أنا» لتكتب.';return}const t=$('ct').value.trim();if(!t)return;try{await addDoc(collection(db,'liveChat'),{uid:U.uid,name:($('pn').value||U.displayName||'عضو').slice(0,30),text:t.slice(0,300),room:'place',createdAt:serverTimestamp()});$('ct').value='';m.textContent=''}catch(e){m.textContent='تعذر الإرسال الآن.'}};
+async function loadPart(){const box=$('plist');try{const rs=await getDocs(query(collection(db,'placeRoles'),where('role','==','partner'),limit(30)));if(rs.empty){box.textContent='لا شركاء بعد. كن أول شريك.';return}
+ const out=[];for(const r of rs.docs){const p=await getDoc(doc(db,'placeProfiles',r.id));const d=p.exists()?p.data():{};out.push('<div class="card" style="margin:6px 0;border:1px solid #ddd"><b>'+esc(d.biz||d.name||'شريك')+'</b><span class="badge">شريك</span><div class="m">'+esc(d.bio||'')+'</div>'+(d.link?'<a class="btn" target="_blank" rel="noopener nofollow" href="'+esc(d.link)+'">زيارة</a>':'')+'</div>')}box.innerHTML=out.join('')}catch(e){box.textContent=QMSG}}
+$('pr').onclick=async()=>{const m=$('pm');if(!U){m.textContent='سجّل الدخول من «أنا» أولاً.';return}try{await addDoc(collection(db,'proposals'),{kind:'support',text:('طلب شراكة: '+($('pz').value||$('pn').value||U.displayName||'')+' | '+($('pl').value||'')+' | '+U.uid).slice(0,300),app:'place',day:new Date().toISOString().slice(0,10)});m.textContent='وصل طلبك. تراجعه الإدارة.'}catch(e){m.textContent='تعذر الإرسال الآن.'}};
+const AM=e=>{const c=e&&e.code||'';return c.includes('wrong')||c.includes('invalid')?'البريد أو كلمة السر غير صحيحة.':c.includes('email-already')?'هذا البريد مسجّل. اضغط دخول.':c.includes('weak')?'كلمة السر ضعيفة (6 أحرف على الأقل).':c.includes('popup')?'أُغلقت نافذة جوجل.':'تعذر الدخول الآن. حاول مرة أخرى.'};
+$('gg').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$('msg').textContent=AM(e)}};
+$('li').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('msg').textContent=AM(e)}};
+$('su').onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('msg').textContent=AM(e)}};
+$('lo').onclick=()=>signOut(auth);
+$('ps').onclick=async()=>{const m=$('pmm'),n=$('pn').value.trim();if(n.length<2){m.textContent='اكتب اسماً من حرفين على الأقل.';return}
+ try{await setDoc(doc(db,'placeProfiles',U.uid),{uid:U.uid,name:n.slice(0,30),bio:$('pb').value.slice(0,160),country:$('pc').value.toUpperCase().slice(0,2),icon:'',biz:$('pz').value.slice(0,60),link:$('pl').value.trim(),updatedAt:serverTimestamp()});m.textContent='تم الحفظ.'}catch(e){m.textContent='تعذر الحفظ. الرابط يجب أن يبدأ بـ https://'}};
+onAuthStateChanged(auth,async u=>{U=u;$('auth').classList.toggle('hid',!!u);$('prof').classList.toggle('hid',!u);$('who').textContent=u?(u.displayName||u.email||''):'زائر';role=u?'member':'visitor';$('rl').textContent=u?'عضو':'زائر';
+ if(u){try{const r=await getDoc(doc(db,'placeRoles',u.uid));if(r.exists()&&r.data().role){role=r.data().role;$('rl').textContent=role==='partner'?'شريك':role==='admin'?'مدير':'عضو'}}catch(e){}
+ try{const p=await getDoc(doc(db,'placeProfiles',u.uid));if(p.exists()){const d=p.data();$('pn').value=d.name||'';$('pb').value=d.bio||'';$('pc').value=d.country||'';$('pz').value=d.biz||'';$('pl').value=d.link||''}else $('pn').value=u.displayName||''}catch(e){}}});
+loadFeed();
+</script><script>window.SEVEN_APP='place'</script><script src="/stats.js?v=4"></script>
+<script src="/menu.js?v=12" defer></script><script src="/smt-label.js?v=1" defer></script></body></html>

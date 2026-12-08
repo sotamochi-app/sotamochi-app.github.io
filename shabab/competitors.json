@@ -1,0 +1,332 @@
+{
+ "generated": "2026-12-08",
+ "note": "Rank uses only company-stated years active (self-reported, not audited), tiebreak stated projects. No reviews data found for these firms. Companies with no stated age are listed unranked, not placed low. Street addresses were not verified unless shown.",
+ "criteria": [
+  "years_stated (self-reported on own site or LinkedIn)",
+  "projects_stated (tiebreak)"
+ ],
+ "ranking_national": [
+  "edge-designs",
+  "aml",
+  "masaahaat",
+  "er-event",
+  "eventa",
+  "the-touch",
+  "events-window",
+  "go-expo",
+  "achieve-your-dream"
+ ],
+ "ranking_by_city": {
+  "Riyadh": [
+   "aml",
+   "eventa",
+   "events-window",
+   "achieve-your-dream"
+  ],
+  "Jeddah": [
+   "edge-designs",
+   "the-touch"
+  ]
+ },
+ "unranked": [
+  "awj",
+  "nahtam",
+  "zcubes",
+  "proda",
+  "anmo"
+ ],
+ "competitors": [
+  {
+   "id": "edge-designs",
+   "name": "EDGE DESIGNS",
+   "links": [
+    "https://edgesa.net/",
+    "https://linkedin.com/company/edge-designs-sa"
+   ],
+   "address": "Own factory in Jeddah (street address not verified)",
+   "base_city": "Jeddah",
+   "years_stated": 24,
+   "years_basis": "site says 'Twenty four years of it' (another Edge domain says 23 years)",
+   "projects_stated": null,
+   "achievements": "Exhibition stands, fit-out and brand production from own factory in Jeddah to anywhere in Saudi Arabia",
+   "sources": [
+    "https://edgesa.net/",
+    "https://edgedesigns-sa.com/"
+   ]
+  },
+  {
+   "id": "aml",
+   "name": "AML",
+   "links": [
+    "https://aml.com.sa/"
+   ],
+   "address": "Headquartered in Riyadh; facilities in Riyadh and Jeddah (street address not verified)",
+   "base_city": "Riyadh",
+   "years_stated": 20,
+   "years_basis": "site: 20+ years of expertise",
+   "projects_stated": 500,
+   "achievements": "500+ projects across the GCC incl. LEAP, Big 5, Cityscape, Black Hat, Saudi Agriculture; branding, events, exhibition production",
+   "sources": [
+    "https://aml.com.sa/"
+   ]
+  },
+  {
+   "id": "masaahaat",
+   "name": "Masaahaat",
+   "links": [
+    "https://masaahaat.com/"
+   ],
+   "address": null,
+   "base_city": null,
+   "years_stated": 20,
+   "years_basis": "site: launched 2006 (2026 minus 2006)",
+   "projects_stated": null,
+   "achievements": "Live events and experiential marketing agency with exhibition and production",
+   "sources": [
+    "https://masaahaat.com/"
+   ]
+  },
+  {
+   "id": "er-event",
+   "name": "ER Event",
+   "links": [
+    "https://erevent.sa/"
+   ],
+   "address": null,
+   "base_city": null,
+   "years_stated": 18,
+   "years_basis": "site: Saudi company 'since 2008'",
+   "projects_stated": null,
+   "achievements": "Planning and operating exhibitions, conferences, festivals, concerts",
+   "sources": [
+    "https://erevent.sa/"
+   ]
+  },
+  {
+   "id": "eventa",
+   "name": "Eventa",
+   "links": [
+    "https://eventa.com.sa/"
+   ],
+   "address": "Riyadh (street address not verified); info@eventa.com.sa, +966530266688",
+   "base_city": "Riyadh",
+   "years_stated": 15,
+   "years_basis": "site: 15+ years",
+   "projects_stated": 500,
+   "achievements": "500+ delivered projects, 150+ clients; stand design/build and event management",
+   "sources": [
+    "https://eventa.com.sa/"
+   ]
+  },
+  {
+   "id": "events-window",
+   "name": "Events Window",
+   "links": [
+    "https://eventswindow.com/"
+   ],
+   "address": "Riyadh-based (street address not verified)",
+   "base_city": "Riyadh",
+   "years_stated": 14,
+   "years_basis": "site: since 2012 (site also says 'over 15 years', inconsistent; used 2012)",
+   "projects_stated": null,
+   "achievements": "5 industry awards, 38 specialists, 62 active partners; clients incl. Ministry of Health, Capital Market Authority, King Abdulaziz Public Library, Royal Commission for Riyadh City; stands for World Defense Show and Saudi HORECA",
+   "sources": [
+    "https://eventswindow.com/"
+   ]
+  },
+  {
+   "id": "go-expo",
+   "name": "Go Expo",
+   "links": [
+    "https://goexpo-sa.com/"
+   ],
+   "address": null,
+   "base_city": null,
+   "years_stated": 10,
+   "years_basis": "site: 'over a decade'",
+   "projects_stated": null,
+   "achievements": "Events and exhibitions in Saudi Arabia, Bahrain and Syria",
+   "sources": [
+    "https://goexpo-sa.com/"
+   ]
+  },
+  {
+   "id": "the-touch",
+   "name": "The Touch",
+   "links": [
+    "https://thetouch.sa/"
+   ],
+   "address": "Head office in Jeddah (street address not verified); info@thetouch.sa",
+   "base_city": "Jeddah",
+   "years_stated": 15,
+   "years_basis": "site: 'in Saudi Arabia since 2011'",
+   "projects_stated": 350,
+   "achievements": "350+ projects (per site title); own factory, installs and runs events",
+   "sources": [
+    "https://thetouch.sa/",
+    "https://thetouch.sa/event-management-company-in-jeddah/"
+   ]
+  },
+  {
+   "id": "awj",
+   "name": "AWJ Exhibitions & Conferences",
+   "links": [
+    "https://awjevent.com/en/"
+   ],
+   "address": "Riyadh (street address not verified)",
+   "base_city": "Riyadh",
+   "years_stated": null,
+   "years_basis": "company age not stated (12+ years is corporate gifting only)",
+   "projects_stated": null,
+   "achievements": "3,000+ visitors in one event, 3,000+ sqm delivered; clients incl. Ministry of Education, Agricultural Development Fund, Savvy Games Group",
+   "sources": [
+    "https://awjevent.com/en/"
+   ]
+  },
+  {
+   "id": "nahtam",
+   "name": "NAHTAM",
+   "links": [
+    "https://nahtamsa.com/"
+   ],
+   "address": "Riyadh-based",
+   "base_city": "Riyadh",
+   "years_stated": null,
+   "years_basis": "not stated",
+   "projects_stated": null,
+   "achievements": "Stand design, corporate events, activations; logos shown: Aramco, Ministry of Investment, Al Rajhi Bank, HSBC and others",
+   "sources": [
+    "https://nahtamsa.com/"
+   ]
+  },
+  {
+   "id": "zcubes",
+   "name": "Zcubes",
+   "links": [
+    "https://www.zcubes.sa/service"
+   ],
+   "address": "Sahafa, Riyadh; info@zcubes-sa.com",
+   "base_city": "Riyadh",
+   "years_stated": null,
+   "years_basis": "not stated",
+   "projects_stated": null,
+   "achievements": "End-to-end event agency for exhibitions and events",
+   "sources": [
+    "https://www.zcubes.sa/service"
+   ]
+  },
+  {
+   "id": "proda",
+   "name": "PRODA",
+   "links": [
+    "https://proda-sa.com/"
+   ],
+   "address": null,
+   "base_city": null,
+   "years_stated": null,
+   "years_basis": "figures on site show 0+ (not readable)",
+   "projects_stated": null,
+   "achievements": "Exhibition stands and events; project shown: IENA 2026 stand",
+   "sources": [
+    "https://proda-sa.com/"
+   ]
+  },
+  {
+   "id": "anmo",
+   "name": "Anmo",
+   "links": [
+    "https://anmo.com.sa/"
+   ],
+   "address": "info@anmo.com.sa",
+   "base_city": null,
+   "years_stated": null,
+   "years_basis": "not stated",
+   "projects_stated": null,
+   "achievements": "Stand design and build, tents; several client projects shown",
+   "sources": [
+    "https://anmo.com.sa/ar/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/"
+   ]
+  },
+  {
+   "id": "achieve-your-dream",
+   "name": "مؤسسة تحقيق حلمك (Achieve Your Dream)",
+   "links": [
+    "https://linkedin.com/company/achieveydream"
+   ],
+   "address": "Salah Al-Din Al-Ayyubi Rd, King Abdulaziz Dist., Riyadh RHAA8042",
+   "base_city": "Riyadh",
+   "years_stated": 4,
+   "years_basis": "LinkedIn: founded 2022",
+   "projects_stated": null,
+   "achievements": "Nespresso launch events Jeddah Jan 2024 (own claim); 3 staff on LinkedIn",
+   "sources": [
+    "https://linkedin.com/company/achieveydream",
+    "https://maps.yango.com/en-sa/org/163243270441/"
+   ]
+  }
+ ],
+ "sources_market": [
+  "https://www.kenresearch.com/industry-reports/saudi-arabia-mice-market",
+  "https://www.mordorintelligence.com/industry-reports/saudi-arabia-mice-industry"
+ ],
+ "request_types": [
+  {
+   "type": "incoming_request",
+   "label": "Incoming service request",
+   "fits": "Client asks for exhibition booth design, event/conference organization, 3D/AR/VR, photo, animation or cinematic video",
+   "fields": [
+    "name",
+    "phone/email",
+    "service",
+    "city",
+    "event date",
+    "budget range (optional)",
+    "notes"
+   ]
+  },
+  {
+   "type": "quote_request",
+   "label": "Quote request",
+   "fits": "Client asks for a price for a defined event or booth; she answers with a quote",
+   "fields": [
+    "service",
+    "size/visitors",
+    "date",
+    "city",
+    "deliverables"
+   ]
+  },
+  {
+   "type": "outgoing_request",
+   "label": "Outgoing request / proposal",
+   "fits": "She sends a proposal or an offer to a prospective client or a supplier request (printing, construction, hire)",
+   "fields": [
+    "recipient",
+    "subject",
+    "scope",
+    "timeline"
+   ]
+  },
+  {
+   "type": "reply",
+   "label": "Reply",
+   "fits": "Answers to incoming and quote requests, kept in one thread",
+   "fields": [
+    "thread",
+    "message",
+    "attachments"
+   ]
+  },
+  {
+   "type": "booking_visit",
+   "label": "Meeting / site visit request",
+   "fits": "Client or she asks for a meeting or venue visit",
+   "fields": [
+    "date options",
+    "place",
+    "attendees"
+   ]
+  }
+ ],
+ "caution": "Platform must not show any money flow or any claim that Safwat owns or represents the establishment until he confirms."
+}

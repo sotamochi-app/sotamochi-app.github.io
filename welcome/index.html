@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عضويتك المحجوزة · سوتاموتشي</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#071426;color:#eaf2ff;font-family:system-ui,Tahoma,sans-serif;padding:18px;box-sizing:border-box}
+.card{max-width:440px;width:100%;background:#0f1b33;border:1px solid #354767;border-radius:20px;padding:26px 22px;text-align:center}
+h1{font-size:22px;margin:0 0 8px;color:#7ee2a8}
+p{font-size:15px;line-height:1.8;color:#d4dceb;margin:8px 0}
+.name{font-size:19px;font-weight:800;color:#fff}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#19b45a;color:#fff;font:800 18px inherit;cursor:pointer}
+.btn:disabled{opacity:.6}
+.small{font-size:12.5px;color:#9fb0d0;margin-top:14px}
+.ok{color:#7ee2a8;font-weight:700}
+a.seta{color:#85c1e9}
+</style>
+<style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body>
+<div class="card">
+<h1 id="t">عضويتك المجانية محجوزة</h1>
+<p id="who" class="name"></p>
+<p id="msg">عضويتك مجانية ومحجوزة باسمك في سوتاموتشي وSeta Tok وسوتافلاي. اضغط زرًا واحدًا لتفعيلها، بدون أي كتابة.</p>
+<button class="btn" id="go">فعّل عضويتي الآن</button>
+<p id="st" class="small"></p>
+<p class="small">العرض مجاني خلال فترة تشجيعية؛ وتُعلن لاحقًا شروط جديدة.</p>
+</div>
+<script>
+var KEY="AIzaSyC5jA1VOL9TjyMBGOatZKe7mg06LA_Z5rc";
+var DB="https://sotamochi-data.safwatbenali.workers.dev/v1/projects/orbest-5c34a/databases/(default)/documents";
+function dec(p){try{return decodeURIComponent(escape(atob(p.replace(/-/g,"+").replace(/_/g,"/"))))}catch(e){return""}}
+var q=new URLSearchParams(location.search);
+var NAME=dec(q.get("n")||"")||"ضيفنا الكريم";
+var EMAIL=dec(q.get("e")||"");
+document.getElementById("who").textContent=NAME;
+var btn=document.getElementById("go"),st=document.getElementById("st");
+btn.onclick=async function(){
+ btn.disabled=true; st.textContent="جارٍ التفعيل...";
+ try{
+  var em="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+"@sotamochi.invalid";
+  var pw=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+"S1!";
+  var r=await fetch("https://sotamochi-data.safwatbenali.workers.dev/idt/accounts:signUp?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})});
+  var j=await r.json(); if(!j.idToken)throw new Error(j.error&&j.error.message||"signup");
+  try{localStorage.setItem("sota_id",JSON.stringify({email:em,password:pw,uid:j.localId,name:NAME}))}catch(e){}
+  var doc={fields:{name:{stringValue:NAME},contactEmail:{stringValue:EMAIL},memberOf:{arrayValue:{values:[{stringValue:"sotamochi"},{stringValue:"seta"},{stringValue:"sotafly"}]}},freeMembership:{booleanValue:true},source:{stringValue:"reserved-membership"},createdAt:{stringValue:new Date().toISOString()}}};
+  var w=await fetch(DB+"/users/"+j.localId,{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+j.idToken},body:JSON.stringify(doc)});
+  if(!w.ok)throw new Error("firestore");
+  document.getElementById("t").textContent="تم التفعيل";
+  document.getElementById("msg").innerHTML='<span class="ok">أهلًا بك رسميًا عضوًا معنا في سوتاموتشي وSeta Tok وسوتافلاي. العضوية مجانية.</span>';
+  btn.style.display="none";
+  st.innerHTML='ابدأ من <a class="seta" href="/">الصفحة الرئيسية</a> أو <a class="seta" href="/apps/sotafly/">سوق سوتافلاي</a>';
+ }catch(e){
+  btn.disabled=false; st.textContent="تعذر التفعيل الآن. حاول مرة أخرى بعد قليل.";
+ }
+};
+</script>
+<script src="/assets/sota-feed.js" defer></script>
+<script src="/smt-label.js?v=1" defer></script></body>
+</html>
+<!--cb-20261203-0658-->

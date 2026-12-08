@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوتاموتشي هب — Sotamochi Hub | سوق المنتجات الرقمية</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Arial, sans-serif; }
+  body { background:#f7f3ee; color:#2d2a26; }
+  a { text-decoration:none; color:inherit; }
+  .topbar { background:#2d2a26; color:#fff; padding:14px 36px; display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .logo { display:flex; flex-direction:column; line-height:1.05; }
+  .logo .ar { font-size:26px; font-weight:800; color:#f5a25d; }
+  .logo .en { font-size:11px; letter-spacing:2.5px; color:#e8dfd4; }
+  .smt-badge { border:1.5px solid #f5a25d; color:#f5a25d; border-radius:999px; padding:5px 14px; font-size:12px; font-weight:700; letter-spacing:1px; white-space:nowrap; direction:ltr; }
+  .nav { display:flex; gap:22px; font-size:14.5px; color:#e8dfd4; align-items:center; flex-wrap:wrap; }
+  .nav a:hover { color:#f5a25d; }
+  .a11y-toggle { border:1.5px solid #f5a25d; border-radius:999px; padding:6px 14px; color:#f5a25d; font-weight:700; background:none; cursor:pointer; font-size:14px; display:flex; align-items:center; gap:6px; }
+  .a11y-toggle:hover { background:#f5a25d; color:#2d2a26; }
+  .searchwrap { background:#fff; padding:18px 36px; border-bottom:1px solid #eee2d5; }
+  form#smtF { max-width:900px; margin:0 auto; background:#fff; border:2px solid #333; border-radius:30px; height:46px; display:flex; align-items:center; padding:0 10px 0 16px; gap:8px; }
+  form#smtF input { flex:1; border:0; background:transparent; font-size:16px; outline:none; color:#111; }
+  form#smtF button { border:0; background:none; cursor:pointer; display:flex; padding:2px; }
+  .hero { background:linear-gradient(135deg,#fdf1e3 0%,#f9d9bd 55%,#f5b98a 100%); padding:42px 48px 38px; position:relative; overflow:hidden; }
+  .hero h1 { font-size:34px; font-weight:800; margin-bottom:8px; }
+  .hero p { font-size:17px; color:#5c554d; max-width:680px; }
+  .hero .badges { display:flex; gap:12px; margin-top:20px; flex-wrap:wrap; }
+  .hero .badge { background:rgba(255,255,255,.75); border:1.5px solid #e8b48c; border-radius:999px; padding:8px 18px; font-size:14px; font-weight:700; color:#8a4b1f; }
+  .hero .slogan { position:absolute; left:48px; top:46px; text-align:left; font-size:13px; font-weight:700; color:#8a4b1f; letter-spacing:.5px; direction:ltr; }
+  .circle { position:absolute; border-radius:50%; background:rgba(255,255,255,.28); }
+  .cats { background:#fff; padding:16px 48px; display:flex; gap:12px; border-bottom:1px solid #eee2d5; flex-wrap:wrap; }
+  .chip { border:1.5px solid #e8b48c; color:#8a4b1f; border-radius:999px; padding:8px 20px; font-size:14px; font-weight:700; background:#fdf7f0; cursor:pointer; }
+  .chip.active { background:#f5a25d; color:#2d2a26; border-color:#f5a25d; }
+  .section { padding:34px 48px 10px; }
+  .section h2 { font-size:21px; font-weight:800; margin-bottom:4px; }
+  .section .sub { font-size:14px; color:#8a7f72; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:22px; }
+  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(90,60,30,.08); border:1px solid #f0e5d8; display:flex; flex-direction:column; }
+  .cover { height:190px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .cover .ct { position:absolute; bottom:12px; right:14px; left:14px; text-align:center; font-weight:800; font-size:16px; text-shadow:0 1px 0 rgba(255,255,255,.6); }
+  .cbody { padding:14px 16px 16px; display:flex; flex-direction:column; gap:7px; flex:1; }
+  .cname { font-size:15.5px; font-weight:800; }
+  .cseller { font-size:12.5px; font-weight:700; }
+  .cseller.ours { color:#c06a1e; }
+  .cseller.ext { color:#4a7a8c; }
+  .csource { font-size:11px; color:#8a7f72; font-weight:700; direction:ltr; text-align:right;  padding:6px 12px 0; }
+  .ctags { display:flex; gap:6px; flex-wrap:wrap;  padding:6px 12px 10px; }
+  .ctag { background:#fdf1e3; color:#8a4b1f; font-size:11.5px; font-weight:700; border-radius:6px; padding:3px 9px; }
+  .cbtn { margin-top:auto; background:#2d2a26; color:#f5a25d; text-align:center; border-radius:10px; padding:10px; font-size:14px; font-weight:800; cursor:pointer; display:block; }
+  .cbtn.free { background:#f5a25d; color:#2d2a26; }
+  .cbtn:hover { opacity:.88; }
+  .sn-gate { margin:38px 48px 0; background:linear-gradient(135deg,#e8f3e4,#cde6cd); border:1.5px solid #9ec49e; border-radius:18px; padding:26px 34px; display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+  .sn-gate .ic { background:#fff; border-radius:14px; width:74px; height:74px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .sn-gate .txt { flex:1; min-width:260px; }
+  .sn-gate h3 { font-size:20px; font-weight:800; color:#2d4a2d; margin-bottom:5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sn-gate .badge2 { background:#2d4a2d; color:#d8ecd8; font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 12px; white-space:nowrap; }
+  .sn-gate p { font-size:14px; color:#3f5c3f; }
+  .sn-gate .go { background:#2d4a2d; color:#fff; font-weight:800; font-size:14.5px; border-radius:10px; padding:13px 24px; white-space:nowrap; display:inline-block; }
+  .sellers { margin:38px 48px; background:#2d2a26; border-radius:18px; padding:30px 36px; display:flex; align-items:center; gap:30px; flex-wrap:wrap; }
+  .sellers .txt { flex:1; min-width:260px; }
+  .sellers h3 { color:#f5a25d; font-size:21px; font-weight:800; margin-bottom:6px; }
+  .sellers p { color:#e8dfd4; font-size:14.5px; }
+  .sellers .btn { background:#f5a25d; color:#2d2a26; font-weight:800; font-size:15px; border-radius:10px; padding:13px 30px; white-space:nowrap; display:inline-block; }
+  .owner { margin:0 48px 38px; background:#fff; border:1.5px solid #f0e5d8; border-radius:18px; padding:26px 34px; display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+  .owner .photo-slot { width:96px; height:96px; border-radius:50%; border:2px dashed #d8c4ac; background:#fdf7f0; display:flex; align-items:center; justify-content:center; text-align:center; font-size:11px; color:#b39a7d; font-weight:700; flex-shrink:0; overflow:hidden; }
+  .owner .photo-slot img { width:100%; height:100%; object-fit:cover; }
+  .owner h3 { font-size:18px; font-weight:800; margin-bottom:4px; }
+  .owner p { font-size:14px; color:#8a7f72; }
+  .footer { background:#211e1b; color:#8d8478; text-align:center; padding:20px; font-size:12.5px; line-height:1.9; }
+  .footer b { color:#f5a25d; }
+  #noresult { display:none; padding:30px 48px; font-size:15px; color:#8a7f72; }
+  /* Accessibility mode: large text, high contrast, simple layout */
+  body.a11y { font-size:120%; background:#ffffff; }
+  body.a11y .circle, body.a11y .hero .slogan { display:none; }
+  body.a11y .hero { background:#fff3e0; }
+  body.a11y .topbar { background:#000; }
+  body.a11y h1 { font-size:44px; }
+  body.a11y .hero p { font-size:22px; }
+  body.a11y .chip, body.a11y .a11y-toggle { font-size:18px; padding:12px 24px; }
+  body.a11y .cname { font-size:19px; }
+  body.a11y .cbtn { font-size:18px; padding:14px; }
+  body.a11y .section h2 { font-size:28px; }
+  body.a11y .grid { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); }
+  body.a11y .card { border:2px solid #2d2a26; }
+  @media (max-width:760px) {
+    .hero, .cats, .section, .searchwrap { padding-right:20px; padding-left:20px; }
+    .sn-gate, .sellers, .owner { margin-right:20px; margin-left:20px; }
+    .hero .slogan { position:static; display:block; margin-bottom:14px; }
+  }
+
+  /* brand + large readable text (accessibility first) */
+  .brandbar { background:#fff; border-bottom:4px solid #f5a25d; padding:16px 20px 12px; }
+  .brandbar .row { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; direction:ltr; max-width:1100px; margin:0 auto; }
+  .brandbar .bn-en { font-size:46px; font-weight:900; line-height:1.15; direction:ltr; text-align:left; letter-spacing:1px; }
+  .brandbar .bn-en small { font-size:46px; color:#1a1a1a; font-weight:900; }
+  .brandbar .bn-ar { font-size:46px; font-weight:900; line-height:1.3; direction:rtl; text-align:right; background:linear-gradient(90deg,#0f8f86,#2f6fd6,#7a4cd8,#ef6c57,#f2a900,#2e9e5b,#2f6fd6); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+  .brandbar .line { max-width:1100px; margin:8px auto 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; direction:ltr; font-size:21px; font-weight:800; color:#1a1a1a; }
+  .brandbar .line .l { text-align:left; direction:ltr; }
+  .brandbar .line .r { text-align:right; direction:rtl; margin-left:auto; }
+  .brandbar .bn-ar { margin-left:auto; }
+  .intro { background:#fffaf2; border-bottom:3px solid #e8b48c; padding:20px; }
+  .intro .box { max-width:1100px; margin:0 auto; display:flex; gap:26px; flex-wrap:wrap; }
+  .intro .col { flex:1; min-width:280px; font-size:19px; line-height:1.8; color:#1a1a1a; }
+  .intro .col h2 { font-size:25px; font-weight:900; margin-bottom:6px; color:#000; }
+  .intro .col ul { padding-inline-start:24px; }
+  .intro .col li { margin-bottom:4px; }
+  .intro .en { direction:ltr; text-align:left; }
+  .intro .ar { direction:rtl; text-align:right; }
+  body { font-size:18px; color:#1a1a1a; }
+  .hero p { font-size:21px; color:#2d2a26; max-width:760px; }
+  .hero h1 { font-size:38px; }
+  .hero .badge { font-size:17px; color:#6b3512; }
+  .section h2 { font-size:27px; }
+  .section .sub { font-size:18px; color:#4a4036; }
+  .chip { font-size:17px; padding:10px 22px; color:#6b3512; }
+  .cname { font-size:20px; line-height:1.5; }
+  .cseller { font-size:16px; }
+  .cseller.ours { color:#9a4a0c; }
+  .cseller.ext { color:#2f5a6b; }
+  .csource { font-size:14px; color:#4a4036; }
+  .ctag { font-size:15px; color:#6b3512; }
+  .cbtn { font-size:18px; padding:14px; }
+  .nav { font-size:18px; color:#fff; }
+  .a11y-toggle { font-size:17px; }
+  .sn-gate p, .sellers p, .owner p { font-size:18px; }
+  .sn-gate p { color:#1f3a1f; }
+  .owner p, #noresult { color:#4a4036; }
+  .footer { font-size:15px; color:#c9c0b4; }
+  form#smtF { height:54px; } form#smtF input { font-size:19px; }
+  @media(max-width:600px){ .brandbar .bn-en,.brandbar .bn-ar,.brandbar .bn-en small{font-size:34px} .brandbar .line{font-size:17px} }
+
+  .cmark { text-align:center; margin:4px 0; }
+  .cmark img { width:150px; max-width:60%; height:auto; border-radius:10px; border:1px solid #e8d8c4; }
+  .ccode { display:inline-block; direction:ltr; background:#2d2a26; color:#ffd9a8; font:800 16px/1.2 monospace; letter-spacing:1px; border-radius:6px; padding:5px 12px; align-self:flex-end; }
+  .curl { direction:ltr; text-align:left; font-size:14px; color:#0b5f58; word-break:break-all; text-decoration:underline; font-weight:700; }
+  .card .st { display:flex; gap:4px; direction:ltr; } .card .st button { border:0; background:none; font-size:32px; line-height:1; color:#bdbdbd; cursor:pointer; padding:2px 4px; } .card .st button.on { color:#f2a900; }
+  .card .ok { color:#1e6b3a; font-size:15px; min-height:20px; font-weight:700; }
+
+  .aud { display:flex; flex-wrap:wrap; gap:6px; }
+  .audb { display:inline-flex; align-items:center; gap:6px; background:#f4efe8; border:2px solid #cdbba3; border-radius:999px; padding:3px 12px 3px 4px; font-size:15px; font-weight:800; color:#1a1a1a; }
+  .audb img { width:34px; height:34px; border-radius:8px; }
+  .legend { background:#fff; border-bottom:2px solid #eee2d5; padding:12px 20px; }
+  .legend .row { max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:18px; font-weight:800; }
+  .legend .row .t { color:#4a4036; }
+</style>
+<style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body><a id="hub-back" href="/" style="display:inline-flex;align-items:center;gap:6px;margin:8px 12px 0;padding:8px 14px;min-height:44px;border-radius:22px;background:#f5a25d;color:#000;font:800 16px system-ui,sans-serif;text-decoration:none;direction:ltr">&larr; Home / الرئيسية</a><div id="marketRate" style="max-width:760px;margin:6px auto 10px;padding:10px 14px;background:#fff;border:1px solid #cfd8e3;border-radius:14px;color:#1c2a33;font-family:system-ui,Tahoma,Arial,sans-serif;direction:ltr"><b style="font-size:17px">Rate the Sotamochi market / قيّم سوق سوتاموتشي</b><div class="sr-stats" style="font-size:14px;margin:4px 0"></div><div class="ok" aria-live="polite" style="font-size:14px"></div></div><a id="ayd-top" href="/shabab/" style="display:block;margin:10px auto;max-width:720px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#031a17,#0a3a33);border:2px solid #22d3ee;border-radius:18px;padding:14px 16px;box-shadow:0 0 18px rgba(34,211,238,.45);direction:ltr;text-align:left;position:relative;z-index:50"><span style="display:flex;align-items:center;gap:12px"><img src="/shabab/icon-192.png" alt="" width="56" height="56" style="border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px #fff;flex:none"><span style="flex:1"><b style="display:block;font:900 19px/1.2 system-ui,sans-serif">Achieve Your <span style="color:#22d3ee">Dream Establishment</span></b><span style="display:block;font:700 15px system-ui,sans-serif;margin-top:3px">Saadi Al-Ghamdi</span></span><span style="background:#22d3ee;color:#00201c;font:900 15px system-ui,sans-serif;border-radius:22px;padding:10px 16px;flex:none">Open &rarr;</span></span></a>
+
+<div class="brandbar" id="brandbar">
+  <div class="row"><div class="bn-en" lang="en" aria-label="Sotamochi Hub"><span style="color:#0f8f86">S</span><span style="color:#2f6fd6">o</span><span style="color:#7a4cd8">t</span><span style="color:#ef6c57">a</span><span style="color:#f2a900">m</span><span style="color:#2e9e5b">o</span><span style="color:#2f6fd6">c</span><span style="color:#7a4cd8">h</span><span style="color:#ef6c57">i</span><small>&nbsp;Hub</small></div><div class="bn-ar" lang="ar">سوتاموتشي هب</div></div>
+  <div class="line"><div class="l" lang="en">Sotamochi Hub · safwat salem · SMT Technique</div><div class="r" lang="ar">سوتاموتشي هب · صفوت سالم · سيميتي تكنيك</div></div>
+</div>
+<header class="topbar">
+  
+  <nav class="nav">
+    <a href='/hub/'>الرئيسية</a>
+    <a href="#cats">الفئات</a>
+    <a href='/hub/gate'>البوابة</a>
+    <a href='/hub/sell'>كن بائعًا</a>
+    <button class="a11y-toggle" id="a11yBtn" aria-pressed="false" title="وضع الإتاحة: خط أكبر وتباين أعلى">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4.6" r="2.2"/><path d="M4.5 9.5c5 1.5 10 1.5 15 0"/><path d="M12 10.5v4l-2.8 6"/><path d="M12 14.5l2.8 6"/></svg>
+      وضع الإتاحة
+    </button>
+  </nav>
+</header>
+
+<div class="legend" id="legend"><div class="row"><span class="t">من هذا لمن؟ · Who is it for?</span><span class="audb"><img src="/assets/badges/special-needs.svg" alt="" width="34" height="34"><span>ذوو الاحتياجات الخاصة · Special needs</span></span><span class="audb"><img src="/assets/badges/elderly.svg" alt="" width="34" height="34"><span>كبار السن · Elderly</span></span><span class="audb"><img src="/assets/badges/members.svg" alt="" width="34" height="34"><span>الأعضاء · Members</span></span></div></div>
+<section class="intro" id="intro" aria-label="What is this page">
+ <div class="box">
+  <div class="col ar" lang="ar"><h2>ما هي هذه الصفحة؟</h2><p>هذا هو سوق سوتاموتشي هب. تجد هنا:</p><ul><li><b>منتجات سوتاموتشي الأصلية:</b> كتب وبطاقات وأدوات جاهزة للطلب.</li><li><b>بائعون حول العالم:</b> منتجات من صنّاع مستقلين.</li><li><b>بوابة ذوي الاحتياجات الخاصة وكبار السن:</b> خطوط أكبر وتصميم أبسط.</li><li><b>سابقة أعمال:</b> تطبيقات تعمل الآن وتجربها بنفسك.</li><li><b>البحث:</b> اكتب أو تكلم أو صوّر، وبأي لغة.</li></ul></div>
+  <div class="col en" lang="en"><h2>What is this page?</h2><p>This is the Sotamochi Hub market. You will find:</p><ul><li><b>Original Sotamochi products:</b> books, cards and tools ready to order.</li><li><b>Sellers around the world:</b> products from independent makers.</li><li><b>Gate for special needs and elderly users:</b> larger text and a simpler design.</li><li><b>Our work:</b> apps that run now, so you can try them yourself.</li><li><b>Search:</b> type, speak or take a photo, in any language.</li></ul></div>
+ </div>
+</section>
+<div class="searchwrap">
+  <form id="smtF" role="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input type="search" id="q" autocomplete="off" placeholder="ابحث في سوتاموتشي هب — Search Sotamochi Hub">
+    <button type="button" id="micBtn" title="بحث بالصوت"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285f4" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 6 0z"></path><path fill="#34a853" d="M17 11a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"></path></svg></button>
+    <button type="button" id="scanBtn" title="بحث بالصورة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path stroke="#ea4335" d="M4 9V6a2 2 0 0 1 2-2h3"></path><path stroke="#4285f4" d="M15 4h3a2 2 0 0 1 2 2v3"></path><path stroke="#34a853" d="M20 15v3a2 2 0 0 1-2 2h-3"></path><path stroke="#fbbc04" d="M9 20H6a2 2 0 0 1-2-2v-3"></path><circle cx="12" cy="12" r="3.2" stroke="#4285f4"></circle></svg></button>
+    <button type="submit" title="بحث SMT"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#7a4cd8" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></button>
+  </form>
+</div>
+
+<section class="hero">
+  <div class="circle" style="width:300px;height:300px;left:-80px;bottom:-140px"></div>
+  <div class="circle" style="width:160px;height:160px;left:220px;top:-70px"></div>
+  <div class="slogan">SOTAMOCHI معك أينما كنت<br>في كل مكان وزمان</div>
+  <h1>سوق المنتجات الرقمية</h1>
+  <p>كتب وأغاني ومجلات وأدوات تعليمية من سوتاموتشي ومن صُنّاع حول العالم — بجودة موثوقة وتسليم فوري.</p>
+  <div class="badges">
+    <div class="badge">✓ مجاني للبائعين</div>
+    <div class="badge">✓ تسليم فوري بالبريد</div>
+    <div class="badge">✓ قسم خاص لذوي الاحتياجات الخاصة وكبار السن</div>
+    <div class="badge">★ بحث واحد يشمل هب وكل متاجرنا المسجلة — بالصوت أو بالصورة، وبأي لغة</div>
+  </div>
+</section>
+
+<div class="cats" id="cats"></div>
+<p id="noresult">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو اسألنا عبر البريد.</p>
+
+<section id="market" aria-label="سوق سوتاموتشي"><style>#market{max-width:760px;margin:24px auto;padding:0 10px;color:#1c2a33;line-height:1.7;font-family:system-ui,Tahoma,Arial,sans-serif}
+#market .mk-head{background:#0f3d5c;color:#fff;border-radius:16px;padding:16px;text-align:center}
+#market .mk-head h2{margin:0 0 6px;font-size:22px;color:#fff}
+#market .free{display:inline-block;background:#f0d9a0;color:#0b1426;border-radius:999px;padding:4px 16px;font-weight:800;margin:6px 0}
+#market .c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 4px #0002}
+#market h2{font-size:18px;margin:0 0 6px}#market .m{font-size:14px;color:#566}
+#market a{color:#0f3d5c}#market .u{direction:ltr;font-size:13px;color:#0f8f86;word-break:break-all;display:block;text-align:start}
+#market .st{display:flex;gap:4px;margin:6px 0;direction:ltr}#market .st button{border:0;background:none;font-size:30px;line-height:1;color:#c9c9c9;cursor:pointer;padding:2px 4px}
+#market .st button.on{color:#f2a900}#market .st button:focus-visible{outline:3px solid #0f8f86}
+#market .ok{color:#1e8449;font-size:14px;min-height:20px}#market textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font:16px inherit;box-sizing:border-box}
+#market .btn{display:inline-block;border:0;border-radius:12px;padding:11px 20px;font:700 16px system-ui,Tahoma,sans-serif;background:#0f3d5c;color:#fff;text-decoration:none;cursor:pointer}
+#market .mk-mark{float:inline-end;margin:0 0 6px 10px}#market .mk-mark img{width:56px;height:auto;border-radius:10px;display:block}#market .hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+html[lang=ar] #market [data-l=en],html:not([lang=ar]) #market [data-l=ar]{display:none!important}
+</style><div data-market-note="1" style="margin:14px 0;padding:16px 18px;background:#fff7e0;border:3px solid #f5a25d;border-radius:16px;color:#1a1a1a;font:700 21px/1.7 system-ui,Tahoma,Arial,sans-serif"><p lang="ar" dir="rtl" style="margin:0 0 10px;text-align:right">العرض في السوق مجاني. كل بائع يعرض منتجاته ويبيعها بحرية وبدون أي عمولة. وسوتاموتشي تبيع منتجاتها الرقمية في نفس السوق.</p><p lang="en" dir="ltr" style="margin:0;text-align:left">Listing is free. Every seller shows and sells their own products freely, with no commission. Sotamochi also sells its own digital products here.</p></div><div class="mk-head"><h2><span data-l="ar">سوق سوتاموتشي: منتجاتنا الرقمية</span><span data-l="en">Sotamochi market: our digital products</span></h2><div class="free"><span data-l="ar">مجاني لمدة أسبوع</span><span data-l="en">Free for one week</span></div><div style="font-size:14px">SMT Technique · Sotamochi</div></div><div class="c m"><span data-l="ar">قيّم كل منتج بالنجوم، واكتب اقتراحك في الصندوق أسفل الصفحة. لا نجمع أسماء ولا بيانات تواصل، فقط عدد النجوم والنص، لنعرف المشكلات ونطوّر ونصلح.</span><span data-l="en">Rate each product with stars and write your suggestion in the box at the bottom. We collect no names or contact details, only the star count and the text, so we can learn the problems, develop and fix.</span></div>
+
+<h2 id="family" style="margin-top:18px;scroll-margin-top:70px"><span data-l="ar">عائلة سيتا (Seta Family) — أعمالنا السابقة ونماذجنا</span><span data-l="en">Seta Family: our previous works and models</span></h2>
+<div class="c m"><span data-l="ar">نماذج رقمية بنيناها بأسماء أصحابها، كلها بنفس محرك سيتا. الأسماء والحالات كما في سجل الأعمال. الشخصيات الظاهرة فيها شخصيات افتراضية.</span><span data-l="en">Digital models we built under their owners' names, all on the same Seta engine. Names and statuses as in the works register. The characters in them are virtual characters.</span></div>
+<section class="c"><h2 style="font-size:16px">سيتا توك (Seta Tok) — النموذج الأساس</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-002</p><img class="fpv" src="/seta/brand-opener.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">منصة الفيديو القصير</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/seta/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/seta/</span></section><section class="c"><h2 style="font-size:16px">بارليه (Parlez)</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-004</p><img class="fpv" src="/apps/french/og-parlez-v1.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا لتعليم الفرنسية</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/apps/french/parlez/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/apps/french/parlez/</span></section><section class="c"><h2 style="font-size:16px">مارو توك اقرأ</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-005</p><img class="fpv" src="/maro/opener.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا للقرآن</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> قيد التجهيز</p><a href="/maro/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/maro/</span></section><section class="c"><h2 style="font-size:16px">سمتايا توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-006</p><p class="m">نسخة الطالب من سيتا</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> مخطط</p></section><section class="c"><h2 style="font-size:16px">ماميز توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-011</p><img class="fpv" src="/mamiz/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — مجموعة الأمهات</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/mamiz/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/mamiz/</span></section><section class="c"><h2 style="font-size:16px">بابي توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-026</p><img class="fpv" src="/papy/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — مجموعة الآباء</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/papy/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/papy/</span></section><section class="c"><h2 style="font-size:16px">جراند با</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-025</p><p class="m">نسخة من سيتا</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> محجوز</p></section><section class="c"><h2 style="font-size:16px">الفلاح توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-014</p><img class="fpv" src="/falah/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الفلاحون</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/falah/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/falah/</span></section><section class="c"><h2 style="font-size:16px">سعدى توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-015</p><img class="fpv" src="/shabab/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الشباب</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/shabab/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/shabab/</span></section><section class="c"><h2 style="font-size:16px">بنات توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-016</p><img class="fpv" src="/banat/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — البنات</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/banat/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/banat/</span></section><section class="c"><h2 style="font-size:16px">موظف توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-017</p><img class="fpv" src="/muwazzaf/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الموظفون</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/muwazzaf/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/muwazzaf/</span></section><section class="c"><h2 style="font-size:16px">خريجي الجامعات توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-018</p><img class="fpv" src="/graduates/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الخريجون</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/graduates/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/graduates/</span></section><section class="c"><h2 style="font-size:16px">بيبي توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-019</p><img class="fpv" src="/baby/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الأطفال الرضع</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/baby/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/baby/</span></section><section class="c"><h2 style="font-size:16px">أسفين يا صلاح توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-020</p><img class="fpv" src="/asfin-salah/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/asfin-salah/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/asfin-salah/</span></section><section class="c"><h2 style="font-size:16px">أسفين يا مدام توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-021</p><img class="fpv" src="/asfin-madam/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/asfin-madam/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/asfin-madam/</span></section><section class="c"><h2 style="font-size:16px">HOMHOM للمعاشات</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-022</p><img class="fpv" src="/homhom/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — أصحاب المعاشات</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/homhom/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/homhom/</span></section><section class="c"><h2 style="font-size:16px">سوبر توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-023</p><img class="fpv" src="/super/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — لمن لهم احتياجات خاصة</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/super/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/super/</span></section><section class="c"><h2 style="font-size:16px">فنون توك</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-024</p><img class="fpv" src="/funun/brand-opener.png" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">نسخة من سيتا — الفنون</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/funun/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/funun/</span></section><section class="c"><h2 style="font-size:16px">قرآن كريم · Quran Kareem (منصة)</h2><p class="fcode m" dir="ltr" style="font-size:12px;color:#9fb0d0;margin:4px 0">SG-PF-027</p><img class="fpv" src="/apps/quran/og-quran-v3.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:240px;max-height:150px;object-fit:cover;border-radius:10px;margin:8px 0"><p class="m">منصة تحفيظ وتجويد ولغة عربية</p><p class="m"><b><span data-l="ar">الحالة:</span><span data-l="en">Status:</span></b> منشور</p><a href="/apps/quran/"><span data-l="ar">افتح</span><span data-l="en">Open</span></a> <span class="u">https://sotamochi-app.github.io/apps/quran/</span></section><section class="c" id="sg"><h2><span data-l="ar">اقتراحاتك</span><span data-l="en">Your suggestions</span></h2><form id="sgf" autocomplete="off"><textarea name="m" required minlength="3" maxlength="600" rows="4" aria-label="suggestion"></textarea><input class="hp" name="hp" tabindex="-1" aria-hidden="true"><button class="btn" type="submit" style="margin-top:8px"><span data-l="ar">أرسل</span><span data-l="en">Send</span></button> <span id="sgm" class="ok"></span></form></section>
+</section>
+<section class="section" id="oursSection">
+  <p style="margin:8px 0"><a href="#family" style="display:inline-block;background:#0e7c66;color:#fff;border-radius:18px;padding:8px 16px;font-weight:700;text-decoration:none">عائلة سيتا (Seta Family) ↓</a></p>
+  <h2>كل المنتجات (<span id="prodCount"></span>)</h2>
+  <div class="sub">كل منتج في بطاقة واحدة: الاسم والكود وعلامة SMT والرابط</div>
+  <div class="grid" id="oursGrid"></div>
+</section>
+
+<section class="section" id="extSection">
+  <h2>من بائعين حول العالم</h2>
+  <div class="sub">صُنّاع مستقلون يعرضون مجانًا</div>
+  <div class="grid" id="extGrid"></div>
+</section>
+
+<div class="sn-gate">
+  <div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2d4a2d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.2" r="1.9" fill="#2d4a2d" stroke="none"/><path d="M13 7v5h5l2.5 5.5"/><path d="M13 9.5h4"/><path d="M15.8 15.4a4.6 4.6 0 1 1-6-5.2"/></svg></div>
+  <div class="txt">
+    <h3><img src="/assets/badges/special-needs.svg" alt="" width="40" height="40" style="border-radius:8px"><img src="/assets/badges/elderly.svg" alt="" width="40" height="40" style="border-radius:8px">بوابة ذوي الاحتياجات الخاصة وكبار السن <span class="badge2">قسم مستقل بمعايير خاصة</span></h3>
+    <p>صفحة دخول خاصة: خطوط أكبر، تباين أعلى، تصميم أبسط، ومحتوى مصمم بعناية حقيقية — بطاقات تواصل، صفحات تلوين بخطوط سميكة، وأدوات تعليمية.</p><p style="font-weight:800;color:#1b5e20;margin-top:6px">الإعاقة ليست في الجسد، الإعاقة هي فقر الفكرة</p>
+  </div>
+  <a class='go' href='/hub/gate'>ادخل البوابة ←</a>
+</div>
+
+
+<section class="section" id="portfolioSection">
+  <h2>سابقة أعمال — أعمالنا الحقيقية</h2>
+  <div class="sub">مشاريع منشورة وتعمل الآن، يمكنك تجربتها بنفسك</div>
+  <div class="grid" id="portfolioGrid"></div>
+</section>
+
+<div class="sellers">
+  <div class="txt">
+    <h3>هل تصنع منتجات رقمية؟</h3>
+    <p>اعرضها في سوتاموتشي هب مجانًا — بلا رسوم تسجيل وبلا اشتراك. نرحب خاصة بصُنّاع محتوى ذوي الاحتياجات الخاصة وكبار السن.</p>
+  </div>
+  <a class='btn' href='/hub/sell'>سجّل كبائع مجانًا</a>
+</div>
+
+<div class="owner">
+  <div class="photo-slot" id="ownerPhoto">صورة<br>صفوت سالم</div>
+  <div>
+    <h3>صفوت سالم — Safwat Salem, Sotamochi</h3>
+    <p>مؤسس سوتاموتشي. كل منتجات سوتاموتشي هنا تحمل شارة «من منتجات سوتا موتشي».</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <b>سوتاموتشي هب</b> — Sotamochi Hub · SMT Technique · SOTAMOCHI معك أينما كنت في كل مكان وزمان<br>
+  للطلب والاستفسار: <a href="mailto:sotamotchi@gmail.com" style="color:#f5a25d">sotamotchi@gmail.com</a>
+</footer>
+
+<script>window.__smx=window.__smx||(document.documentElement.lang==="ar"?"ar":"en");(function(){var EP="https://sota-leads.safwatbenali.workers.dev/lead",ar=window.__smx==="ar";function send(o){return fetch(EP,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({name:"",contact:"",hp:"",page:location.host+location.pathname},o))})}
+[].forEach.call(document.querySelectorAll("section[data-id]"),function(sec){var id=sec.getAttribute("data-id"),k="smx-r-"+id,ok=sec.querySelector(".ok"),bs=sec.querySelectorAll(".st button");function paint(n){[].forEach.call(bs,function(b){b.classList.toggle("on",+b.getAttribute("data-s")<=n)})}var prev=0;try{prev=+localStorage.getItem(k)||0}catch(e){}if(prev){paint(prev);ok.textContent=ar?"تم تسجيل تقييمك. شكرا لك.":"Your rating is saved. Thank you."}
+[].forEach.call(bs,function(b){b.onclick=function(){var n=+b.getAttribute("data-s");try{if(localStorage.getItem(k))return}catch(e){}paint(n);ok.textContent=ar?"جارٍ الإرسال...":"Sending...";send({product:"feedback",type:"rating",message:"gallery rating product="+id+" stars="+n}).then(function(r){if(r.ok){try{localStorage.setItem(k,String(n))}catch(e){}ok.textContent=ar?"تم تسجيل تقييمك. شكرا لك.":"Your rating is saved. Thank you."}else{paint(0);ok.textContent=r.status==429?(ar?"محاولات كثيرة، جرّب لاحقا.":"Too many tries, try later."):(ar?"تعذر الإرسال.":"Could not send.")}}).catch(function(){paint(0);ok.textContent=ar?"تعذر الإرسال.":"Could not send."})}})});
+var f=document.getElementById("sgf"),m=document.getElementById("sgm");f.addEventListener("submit",function(e){e.preventDefault();m.style.color="#555";m.textContent=ar?"جارٍ الإرسال...":"Sending...";send({product:"feedback",type:"suggestion",message:"gallery suggestion "+f.m.value,hp:f.hp.value}).then(function(r){if(r.ok){m.style.color="#1e8449";m.textContent=ar?"وصل اقتراحك. شكرا لك.":"Received. Thank you.";f.reset()}else{m.style.color="#c0392b";m.textContent=r.status==429?(ar?"محاولات كثيرة، جرّب لاحقا.":"Too many tries, try later."):(ar?"تعذر الإرسال.":"Could not send.")}}).catch(function(){m.style.color="#c0392b";m.textContent=ar?"تعذر الإرسال.":"Could not send."})})})();</script><script src="hub.js"></script>
+
+<script src="/smt-label.js?v=1" defer></script><script src="/share.js?v=1" defer></script><script src="/perms.js?v=3" defer></script><script src="/smt-store.js?v=1" defer></script><script src="/member-mark.js?v=2" defer></script><script src="/seller-policy.js?v=2" defer></script><script src="/seller-box.js?v=2" defer></script><script src="/feedback/sm-feedback.js" defer></script><script src="/owner-badge.js" defer></script><script src="/assets/sota-rate.js" defer></script></body>
+</html>

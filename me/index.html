@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عالمي · Sotamochi Me</title>
+<style>
+:root{--teal:#0f8f86;--gold:#e8b93c;--ink:#0b1d22}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:'Noto Kufi Arabic',system-ui,Tahoma,Arial,sans-serif;background:#07272e;color:#fff}
+#c{position:fixed;inset:0;display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(1200px 700px at 50% -10%,#0e4a52,#07272e 70%);z-index:10;padding:18px;text-align:center}
+h1{font-size:clamp(26px,7vw,44px);font-weight:800;letter-spacing:.5px}
+h1 b{color:var(--gold)}
+.sub{opacity:.85;font-size:clamp(13px,3.6vw,16px);max-width:560px;line-height:1.9}
+.card{background:#0d3942cc;border:1px solid #1f6f78;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;align-items:center;backdrop-filter:blur(4px)}
+#face{width:104px;height:104px;border-radius:50%;background:#12414b center/cover;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+input[type=text]{background:#0a2c33;border:1px solid #2a7d86;color:#fff;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;width:200px;text-align:center}
+input[type=range]{width:180px;accent-color:var(--gold)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:12px 22px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#12414b;border:1px solid #2a7d86}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.modes .btn{min-width:104px;font-size:15px;padding:12px 14px}
+#hud{position:fixed;top:10px;inset-inline:10px;display:none;justify-content:space-between;z-index:5;pointer-events:none}
+#hud .p{background:#07272ecc;border:1px solid #1f6f78;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+#back{position:fixed;bottom:12px;inset-inline-start:12px;z-index:6;pointer-events:auto}
+#tip{position:fixed;bottom:14px;inset-inline:0;text-align:center;font-size:13px;opacity:.8;z-index:5;pointer-events:none}
+.hidden{display:none!important}
+small.note{opacity:.65;font-size:12px}
+</style>
+<style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="ov" id="start">
+  <h1>عالمي <b>·</b> Sotamochi Me</h1>
+  <div class="sub">أنت البطل بصورتك واسمك. الصورة تبقى على جهازك فقط، ويمكنك تبديلها بصورة ابنك أو ابنتك أو أي شخص معك.</div>
+  <div class="card">
+    <div id="face" title="اختر صورتك">📷</div>
+    <input type="file" id="photo" accept="image/*" class="hidden">
+    <div class="row"><input type="text" id="pname" maxlength="20" placeholder="اسمك"></div>
+    <div class="row"><span>عمر اللاعب</span><input type="range" id="age" min="10" max="60" step="5" value="20"><b id="ageV">20</b></div>
+    <div class="row" id="chars"></div>
+  </div>
+  <div class="modes">
+    <button class="btn" data-m="plane">✈️ طائرة</button>
+    <button class="btn" data-m="car">🏎️ سباق سيارة</button>
+    <button class="btn" data-m="ball">⚽ كرة قدم</button>
+  </div>
+  <small class="note">نموذج أولي · المستوى يتدرّج مع العمر من 10 إلى 60</small>
+</div>
+
+<div id="hud"><span class="p" id="hScore">0</span><span class="p" id="hName"></span><span class="p" id="hLives">❤❤❤</span></div>
+<button id="back" class="btn ghost hidden">← رجوع</button>
+<div id="tip" class="hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const CHARS=[
+ {id:'me',n:'البطل (أنت)',cloth:0x0f8f86,acc:null},
+ {id:'pilot',n:'الطيار',cloth:0x274b73,acc:'cap'},
+ {id:'racer',n:'السائق',cloth:0xb03a3a,acc:'visor'},
+ {id:'player',n:'لاعب الكرة',cloth:0x1d7a3f,acc:'band'}];
+const S={photo:null,name:'بطلنا',age:20,mode:null,char:CHARS[0]};
+const TIPS={plane:'اسحب لتوجيه الطائرة عبر الحلقات',car:'اسحب يمينًا ويسارًا لتفادي السيارات',ball:'اسحب نحو المرمى واترك لتسديد الكرة'};
+
+/* photo + inputs */
+$('face').onclick=()=>$('photo').click();
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{S.photo=r.result;$('face').style.backgroundImage=`url(${r.result})`;$('face').textContent='';try{localStorage.setItem('sm-me-photo',r.result)}catch(_){}};r.readAsDataURL(f)};
+$('pname').oninput=e=>{S.name=e.target.value.trim()||'بطلنا';try{localStorage.setItem('sm-me-name',S.name)}catch(_){}};
+$('age').oninput=e=>{S.age=+e.target.value;$('ageV').textContent=S.age};
+try{const p=localStorage.getItem('sm-me-photo');if(p){S.photo=p;$('face').style.backgroundImage=`url(${p})`;$('face').textContent=''}
+    const n=localStorage.getItem('sm-me-name');if(n){S.name=n;$('pname').value=n}}catch(_){}
+
+/* three setup */
+let R,SC,CAM,clock,anim=null;
+function init3(){
+  R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  SC=new THREE.Scene();SC.background=new THREE.Color(0x0a3942);
+  SC.fog=new THREE.Fog(0x0a3942,30,120);
+  CAM=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,300);
+  const amb=new THREE.AmbientLight(0xffffff,.85);SC.add(amb);
+  const sun=new THREE.DirectionalLight(0xfff2d0,.9);sun.position.set(6,14,8);SC.add(sun);
+  clock=new THREE.Clock();
+  addEventListener('resize',()=>{CAM.aspect=innerWidth/innerHeight;CAM.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+  R.setSize(innerWidth,innerHeight);
+}
+/* the 3D person: photo on the face, name above */
+function makePerson(scale=1){
+  const g=new THREE.Group();
+  const ch=S.char||CHARS[0];
+  const skin=new THREE.MeshStandardMaterial({color:0xf2c894});
+  const cloth=new THREE.MeshStandardMaterial({color:ch.cloth});
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.6,6,14),cloth);body.position.y=.95;g.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.30,24,20),skin);head.position.y=1.75;g.add(head);
+  if(S.photo){const tex=new THREE.TextureLoader().load(S.photo);
+    const face=new THREE.Mesh(new THREE.CircleGeometry(.24,28),new THREE.MeshBasicMaterial({map:tex}));
+    face.position.set(0,1.75,.18);g.add(face)}
+  if(ch.acc==='cap'){const cap=new THREE.Mesh(new THREE.SphereGeometry(.31,20,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x123340}));cap.position.y=1.80;g.add(cap)}
+  if(ch.acc==='visor'){const v=new THREE.Mesh(new THREE.TorusGeometry(.30,.05,8,20,Math.PI),new THREE.MeshStandardMaterial({color:0xe8b93c}));v.position.set(0,1.82,.1);v.rotation.x=.5;g.add(v)}
+  if(ch.acc==='band'){const bnd=new THREE.Mesh(new THREE.TorusGeometry(.29,.04,8,20),new THREE.MeshStandardMaterial({color:0xffffff}));bnd.position.y=1.86;bnd.rotation.x=Math.PI/2;g.add(bnd)}
+  const legM=new THREE.MeshStandardMaterial({color:0x17323b});
+  [-.14,.14].forEach(x=>{const l=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.4,4,10),legM);l.position.set(x,.35,0);g.add(l)});
+  [-.42,.42].forEach(x=>{const a=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.4,4,10),cloth);a.position.set(x,1.15,0);a.rotation.z=x>0?-.35:.35;g.add(a)});
+  const cv=document.createElement('canvas');cv.width=256;cv.height=64;const cx=cv.getContext('2d');
+  cx.font='700 40px system-ui';cx.textAlign='center';cx.fillStyle='#fff';cx.strokeStyle='#07272e';cx.lineWidth=8;
+  cx.strokeText(S.name,128,46);cx.fillText(S.name,128,46);
+  const tag=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));
+  tag.scale.set(1.7,.42,1);tag.position.y=2.35;g.add(tag);
+  g.scale.setScalar(scale);return g;
+}
+function ground(color,len=200,w=40){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,len),new THREE.MeshStandardMaterial({color}));
+  m.rotation.x=-Math.PI/2;m.position.z=-len/2+20;SC.add(m);return m}
+/* difficulty from age 10..60 */
+const diff=()=>1+(60-S.age)/50*1.2; // younger = faster pace
+
+/* ============ PLANE ============ */
+function gamePlane(){
+  ground(0x0d4a54); 
+  const me=makePerson(1);me.position.set(0,4,0);SC.add(me);
+  const wing=new THREE.Mesh(new THREE.BoxGeometry(3.2,.08,.7),new THREE.MeshStandardMaterial({color:0xe8b93c}));
+  wing.position.set(0,1.2,0);me.add(wing);
+  const rings=[];for(let i=0;i<14;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(2.2,.22,10,26),new THREE.MeshStandardMaterial({color:0xe8b93c,emissive:0x513d05}));
+    r.position.set((Math.random()*2-1)*7,3+Math.random()*6,-30-i*22);SC.add(r);rings.push(r)}
+  let score=0,lives=3,done=false;
+  const st={x:0,y:4};
+  return{tip:TIPS.plane,
+    drag(dx,dy){st.x=Math.max(-8,Math.min(8,st.x-dx*.02));st.y=Math.max(1,Math.min(10,st.y-dy*.02))},
+    step(dt){const sp=14*diff();
+      me.position.x+= (st.x-me.position.x)*.08;me.position.y+=(st.y-me.position.y)*.08;
+      me.rotation.z=(st.x-me.position.x)*-.25;
+      rings.forEach(r=>{r.position.z+=sp*dt;
+        if(r.position.z>6){r.position.z-=14*22;r.position.x=(Math.random()*2-1)*7;r.position.y=3+Math.random()*6;r.material.color.set(0xe8b93c)}
+        if(!r.userData.hit&&Math.abs(r.position.z)<1){
+          const d=Math.hypot(me.position.x-r.position.x,me.position.y+1-r.position.y);
+          if(d<2){score+=10;r.userData.hit=true;r.material.color.set(0x2effa8)}
+          else if(!r.userData.counted){lives--;r.userData.counted=true}
+          r.userData.hit=true;r.userData.counted=true}
+        if(r.position.z>5)r.userData={}});
+      CAM.position.set(me.position.x*.6,me.position.y+3.2,9);CAM.lookAt(me.position.x*.8,me.position.y+1,-10);
+      return{score,lives,done:lives<=0}},
+    end(){}}
+}
+/* ============ CAR ============ */
+function gameCar(){
+  ground(0x11181d,260,26);
+  for(let i=0;i<3;i++){const line=new THREE.Mesh(new THREE.PlaneGeometry(.18,260),new THREE.MeshBasicMaterial({color:0x33505a}));
+    line.rotation.x=-Math.PI/2;line.position.set(-3.3+i*3.3,.01,-100);SC.add(line)}
+  const me=makePerson(1);me.position.set(0,0,2);SC.add(me);
+  const carM=new THREE.MeshStandardMaterial({color:0xc94f4f});
+  const cars=[];for(let i=0;i<10;i++){const c=new THREE.Group();
+    const b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.7,3.2),carM);b.position.y=.55;c.add(b);
+    const t=new THREE.Mesh(new THREE.BoxGeometry(1.5,.55,1.6),new THREE.MeshStandardMaterial({color:0x7ea6b8}));t.position.set(0,1.1,-.2);c.add(t);
+    c.position.set([-3.3,0,3.3][i%3],0,-40-i*26-Math.random()*14);SC.add(c);cars.push(c)}
+  let lane=0,score=0,lives=3,done=false,cool=0;
+  const LANES=[-3.3,0,3.3];
+  return{tip:TIPS.car,
+    drag(dx){if(dx>26){lane=Math.min(1,lane+1)}else if(dx<-26){lane=Math.max(-1,lane-1)}},
+    step(dt){const sp=18*diff();score+=Math.round(sp*dt);
+      me.position.x+=(LANES[lane+1]-me.position.x)*.15;me.rotation.y=(LANES[lane+1]-me.position.x)*-.2;
+      cool-=dt;
+      cars.forEach(c=>{c.position.z+=sp*dt;
+        if(c.position.z>10){c.position.z-=260;c.position.x=LANES[Math.floor(Math.random()*3)]}
+        if(cool<=0&&Math.abs(c.position.z-2)<2.2&&Math.abs(c.position.x-me.position.x)<1.4){lives--;cool=1.2;me.position.y=.6}});
+      me.position.y+=(0-me.position.y)*.2;
+      CAM.position.set(me.position.x*.5,6.5,10);CAM.lookAt(me.position.x*.7,1,-14);
+      return{score,lives,done:lives<=0}},
+    end(){}}
+}
+/* ============ FOOTBALL ============ */
+function gameBall(){
+  ground(0x1d7a3f,90,60);
+  const me=makePerson(1);me.position.set(0,0,10);SC.add(me);
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(.32,20,16),new THREE.MeshStandardMaterial({color:0xffffff}));
+  ball.position.set(0,.32,8);SC.add(ball);
+  const goal=new THREE.Group();
+  const post=new THREE.MeshStandardMaterial({color:0xffffff});
+  [-.1].forEach(()=>{});
+  const bar=(w,h,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.14),post);m.position.set(x,y,z);goal.add(m)};
+  bar(7.4,.16,0,2.6,0);bar(.16,2.6,-3.6,1.3,0);bar(.16,2.6,3.6,1.3,0);
+  goal.position.z=-16;SC.add(goal);
+  const keeper=makePerson(1.05);keeper.position.set(0,0,-16);SC.add(keeper);
+  let goals=0,tries=5,done=false,flying=null,kd=1;
+  return{tip:TIPS.ball,
+    drag(dx,dy){if(flying)return;flying={x:Math.max(-4.5,Math.min(4.5,-dx*.012)),y:Math.max(.3,Math.min(2.6,-dy*.012))}},
+    step(dt){kd-=.5*dt;
+      if(kd<=0){keeper.position.x=(Math.random()*2-1)*2.6;kd=1.2+Math.random()*1.2}
+      if(flying){const t=Math.min(1,(flying.t=(flying.t||0)+dt*1.9));
+        ball.position.x=flying.x*t;ball.position.y=.32+(flying.y-.32)*t+Math.sin(t*Math.PI)*1.1;
+        ball.position.z=8-24*t;
+        if(t>=1){const inGoal=Math.abs(flying.x)<3.5&&flying.y<2.6;
+          const saved=Math.abs(flying.x-keeper.position.x)<1.1;
+          if(inGoal&&!saved)goals++;
+          tries--;ball.position.set(0,.32,8);flying=null;done=tries<=0}}
+      CAM.position.set(0,4.5,17);CAM.lookAt(0,1.4,-16);
+      me.rotation.y=Math.PI;
+      return{score:goals,lives:tries,done,livesLabel:'⚽'.repeat(Math.max(0,tries))}},
+    end(){}}
+}
+/* ============ shell ============ */
+let G=null,lastDrag=null;
+function start(mode){S.mode=mode;
+  if(!R)init3();
+  SC.clear();SC.add(new THREE.AmbientLight(0xffffff,.85));
+  const sun=new THREE.DirectionalLight(0xfff2d0,.9);sun.position.set(6,14,8);SC.add(sun);
+  G=mode==='plane'?gamePlane():mode==='car'?gameCar():gameBall();
+  $('start').classList.add('hidden');$('hud').style.display='flex';$('back').classList.remove('hidden');
+  $('tip').textContent=G.tip;$('tip').classList.remove('hidden');
+  $('hName').textContent=S.name+' · عمر '+S.age;
+  if(anim)cancelAnimationFrame(anim);loop();
+}
+function loop(){anim=requestAnimationFrame(loop);
+  const dt=Math.min(.05,clock.getDelta());
+  const r=G.step(dt);
+  $('hScore').textContent='النقاط '+r.score;
+  $('hLives').textContent=r.livesLabel||'❤'.repeat(Math.max(0,r.lives));
+  if(r.done){G=null;$('tip').textContent='انتهت الجولة! نقاطك '+r.score;
+    setTimeout(()=>{$('start').classList.remove('hidden');$('hud').style.display='none';$('back').classList.add('hidden');$('tip').classList.add('hidden')},1800);
+    R.render(SC,CAM);return}
+  R.render(SC,CAM)}
+function ptr(ev){const p=ev.touches?ev.touches[0]:ev;return{x:p.clientX,y:p.clientY}}
+function down(e){if(!G)return;lastDrag=ptr(e)}
+function move(e){if(!G||!lastDrag)return;const p=ptr(e);G.drag(p.x-lastDrag.x,p.y-lastDrag.y);
+  if(S.mode==='ball')lastDrag=null;else lastDrag=p;
+  if(e.cancelable)e.preventDefault()}
+addEventListener('mousedown',down);addEventListener('mousemove',move);
+addEventListener('touchstart',down,{passive:true});addEventListener('touchmove',move,{passive:false});
+addEventListener('keydown',e=>{if(!G)return;
+  if(e.key==='ArrowLeft')G.drag(-40,0);if(e.key==='ArrowRight')G.drag(40,0);
+  if(e.key==='ArrowUp')G.drag(0,-40);if(e.key==='ArrowDown')G.drag(0,40)});
+CHARS.forEach(c=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=c.n;
+  b.style.padding='8px 14px';b.style.fontSize='13px';
+  b.onclick=()=>{S.char=c;document.querySelectorAll('#chars .btn').forEach(x=>x.style.borderColor='#2a7d86');b.style.borderColor='#e8b93c'};
+  $('chars').appendChild(b)});
+document.querySelectorAll('.modes .btn').forEach(b=>b.onclick=()=>start(b.dataset.m));
+$('back').onclick=()=>{G=null;$('start').classList.remove('hidden');$('hud').style.display='none';$('back').classList.add('hidden');$('tip').classList.add('hidden');if(anim)cancelAnimationFrame(anim)};
+window.__game={start,S};
+</script>
+<script src="/smt-label.js?v=1" defer></script></body>
+</html>

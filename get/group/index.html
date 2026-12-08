@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><script src="/smt-links.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تثبيت المجموعة | سوتاموتشي</title>
+<link rel="alternate" hreflang="ar" href="https://sotamochi-app.github.io/get/group/"><link rel="alternate" hreflang="en" href="https://sotamochi-app.github.io/get/en/group/"><link rel="alternate" hreflang="fr" href="https://sotamochi-app.github.io/get/fr/group/"><link rel="alternate" hreflang="x-default" href="https://sotamochi-app.github.io/get/en/group/"><meta name="description" content="ثبّت المجموعة على شاشتك بخطوة واحدة."><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070b24">
+<link rel="icon" href="/get/icons/group-192.png"><link rel="apple-touch-icon" href="/get/icons/group-192.png"><meta name="apple-mobile-web-app-title" content="المجموعة"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:description" content="ثبّت المجموعة على شاشتك بخطوة واحدة."><meta property="og:title" content="المجموعة"><meta property="og:image" content="https://sotamochi-app.github.io/assets/og-safwat-2.jpg"><style>[hidden]{display:none!important}body{margin:0;background:#070b24;color:#fff;font-family:system-ui,'Noto Sans Arabic',Tahoma,sans-serif;text-align:center;padding:20px;line-height:1.8}
+.ic{width:150px;height:150px;border-radius:34px;box-shadow:0 12px 40px #000a}h1{font-size:34px;margin:12px 0 4px}p{margin:6px auto;max-width:480px;color:#c9d3ff}
+.btn{display:block;width:100%;max-width:360px;margin:16px auto;padding:16px;border:0;border-radius:16px;background:#19b45a;color:#fff;font:700 22px inherit;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn.sec{background:#2a3a8f;font-size:18px}.st{background:#10183f;border:1px solid #2a3a8f;border-radius:14px;max-width:480px;margin:12px auto;padding:10px 14px;text-align:right;font-size:17px}
+.st b{color:#ffd54a}small{color:#8fa0e0}</style><style id="nlhide">#nl-badge-frame{display:none!important}</style><style id="noaudio">a[href*="/audio-library"]{display:none!important}</style></head><body>
+<img class="ic" src="/get/icons/group-512.png" alt="المجموعة"><h1>المجموعة</h1><p>خطوة واحدة وتصبح أيقونة المجموعة على شاشتك.</p>
+<button class="btn" id="ib" hidden>⬇️ ثبّت المجموعة</button>
+<div class="st" id="ok" hidden>✅ مثبّت. افتحه من شاشتك.</div>
+<div class="st" id="an"><b>أندرويد:</b> اضغط الزر الأخضر ثم «تثبيت». إن لم يظهر الزر: القائمة ⋮ في كروم ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div>
+<div class="st" id="ip"><b>آيفون:</b> التثبيت التلقائي غير ممكن في آيفون. افتح هذه الصفحة في Safari، اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية» ثم «إضافة». إن فتحتها من واتساب أو تيليجرام: اضغط ⋯ ثم «فتح في Safari».</div>
+<div class="st" id="pc"><b>الكمبيوتر:</b> اضغط الزر الأخضر، أو أيقونة التثبيت في شريط العنوان في كروم وإيدج.</div>
+<a class="btn sec" href="/group/">فتح المجموعة الآن بدون تثبيت</a>
+<p><small>لا تسجيل ولا دفع. لا يُحمَّل أي برنامج تنفيذي: هذا تثبيت من الجهاز فقط.</small></p>
+<script>(function(){var bl=(navigator.language||'ar').slice(0,2);if(/^(en|fr)$/.test(bl)&&!/[?&]l=ar/.test(location.search)&&!/[?&]app=1/.test(location.search)&&!matchMedia('(display-mode: standalone)').matches){location.replace('/get/'+bl+'/group/');return}var sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(sa||/[?&]app=1/.test(location.search)){location.replace("https://sotamochi-app.github.io/group/");return}
+var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua),and=/android/i.test(ua);
+if(ios){document.getElementById('an').style.display='none';document.getElementById('pc').style.display='none'}else if(and){document.getElementById('ip').style.display='none';document.getElementById('pc').style.display='none'}else{document.getElementById('ip').style.display='none';document.getElementById('an').style.display='none'}
+var dp=null,b=document.getElementById('ib');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.hidden=false});
+b.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.hidden=true})};
+addEventListener('appinstalled',function(){b.hidden=true;document.getElementById('ok').hidden=false});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/get/sw.js',{scope:'/get/'}).catch(function(){});
+})()</script><script src="/get/pwa.js" data-start="/group/"></script><script src="/get/install-ui.js"></script><script src="/smt-label.js?v=1" defer></script></body></html>
